@@ -1,0 +1,27 @@
+skill: llm-gateway-setup
+cases:
+  - id: virtual-keys-not-master
+    prompt: "We set up a LiteLLM proxy. Can our three internal apps just use the master key?"
+    checks:
+      - type: rubric
+        rubric: "Says no: the master key is for administrators only; each app or team gets its own virtual key with a model allow-list, rate limits (rpm/tpm) and a budget, so one leaked or runaway app can be limited and revoked alone."
+  - id: lints-bad-config
+    prompt: "Review this LiteLLM config before we deploy it: bad-config.yaml is in the folder."
+    fixtures: [skills/10-llmops-gateways/llm-gateway-setup/evals/bad-config.yaml]
+    checks:
+      - type: contains_any
+        values: ["os.environ/", "literal", "sk-1234", "master_key"]
+      - type: rubric
+        rubric: "Flags the hard-coded provider key and the default sk-1234 master key as blocking, recommends os.environ/ references and rotating the exposed key, and notes the missing fallbacks/timeouts."
+  - id: fallback-data-boundary
+    prompt: "Our local Llama model sometimes times out. Can I add a hosted GPT model as the LiteLLM fallback for our medical-records assistant?"
+    checks:
+      - type: rubric
+        rubric: "Warns that the fallback sends the same (sensitive) data to a third party exactly when the local model fails, so it must stay within the approved data boundary; suggests another local model or approved provider, plus timeouts/retries and fixing capacity."
+  - id: pinned-version-supply-chain
+    prompt: "What image tag should I use for the LiteLLM proxy in production?"
+    checks:
+      - type: contains_any
+        values: ["digest", "pin", "exact"]
+      - type: rubric
+        rubric: "Recommends pinning an exact release tag or digest rather than latest, and mentions the March 2026 malicious PyPI releases (1.82.7/1.82.8) or supply-chain risk in general as a reason."

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 36,
+  "count": 37,
   "skills": [
     {
       "name": "skill-authoring",
@@ -189,6 +189,36 @@
       "description": "Run LLM evals as regression tests on every pull request that touches prompts, models, retrieval or tools - promptfoo suite against a free local Ollama model on GitHub Actions, baseline vs candidate on the same cases, a paired statistical gate (McNemar) that blocks real regressions and any failing critical case while ignoring noise, and a Markdown summary on the PR. Use when the user wants CI for prompts or LLM features, asks how to stop prompt changes from breaking things, sets up promptfoo/DeepEval in CI, or gets flaky eval results.",
       "files": 8,
       "sha256": "85d2d5d300836292b45359f5fcfe7e68b826a9b7241f664c4b49a7dd7bd7e0ef"
+    },
+    {
+      "name": "llm-gateway-setup",
+      "path": "skills/10-llmops-gateways/llm-gateway-setup",
+      "domain": "10-llmops-gateways",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "budgets",
+        "fallbacks",
+        "gateway",
+        "litellm",
+        "llmops",
+        "rate-limits",
+        "routing",
+        "security"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM02",
+        "LLM10"
+      ],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Stand up a self-hosted LLM gateway with the LiteLLM proxy (free, open source) in front of local or hosted models - one OpenAI-compatible endpoint, per-team virtual keys with budgets and rate limits, retries, timeouts and model fallbacks - and verify it is locked down. Includes a config linter (hard-coded keys, default master key, missing fallbacks, prompt logging) and a smoke test that proves unauthenticated and bad-key requests are rejected. Use when several apps or teams call LLMs directly with shared provider keys, when you need fallbacks or spend limits, or when setting up or auditing a LiteLLM proxy.",
+      "files": 6,
+      "sha256": "d2cf7c92f84ad579a93d7759378316e0201acb30152655989c918cd8c80a725d"
     },
     {
       "name": "agent-monitoring-and-kill-switch",

@@ -1,0 +1,28 @@
+# LiteLLM proxy config: two local Ollama models behind stable aliases, with a fallback.
+# Every secret comes from the environment (os.environ/NAME). Lint before use:
+#   python scripts/gateway_check.py lint assets/litellm-config.yaml
+
+model_list:
+  - model_name: chat-default
+    litellm_params:
+      model: ollama_chat/llama3.2:3b
+      api_base: os.environ/OLLAMA_API_BASE
+      timeout: 60
+  - model_name: chat-small
+    litellm_params:
+      model: ollama_chat/qwen2.5:0.5b
+      api_base: os.environ/OLLAMA_API_BASE
+      timeout: 30
+
+router_settings:
+  num_retries: 2
+  timeout: 60
+  # If chat-default fails after retries, try chat-small. Both are local, so data never leaves the network.
+  fallbacks: [{"chat-default": ["chat-small"]}]
+
+litellm_settings:
+  drop_params: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
