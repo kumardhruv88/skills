@@ -1,0 +1,20 @@
+/* Fixture for slop_scan.py: values come from tokens; components only reference them. */
+:root {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
+  --color-bg: #faf7f2; --color-surface: #ffffff; --color-text: #1c1917; --color-text-muted: #57534e;
+  --color-accent: #b45309; --color-on-accent: #ffffff; --color-border: #e7e5e4;
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-4: 1rem; --space-6: 1.5rem; --space-8: 2rem; --space-16: 4rem;
+  --radius: 4px;
+  --dur: 200ms;
+}
+body { margin: 0; font-family: var(--font-body); color: var(--color-text); background: var(--color-bg); line-height: 1.5; }
+h1, h2 { font-family: var(--font-display); font-weight: 700; line-height: 1.1; }
+.site-header { display: flex; justify-content: space-between; padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--color-border); }
+.hero { display: grid; gap: var(--space-8); padding: var(--space-16) var(--space-6); }
+@media (min-width: 48rem) { .hero { grid-template-columns: 1.2fr 1fr; align-items: center; } }
+.hero img { width: 100%; height: auto; border-radius: var(--radius); }
+.button { display: inline-block; padding: 12px 20px; background: var(--color-accent); color: var(--color-on-accent); border-radius: var(--radius); font-weight: 700; transition: background-color var(--dur); }
+.class-list { padding-left: var(--space-6); }
+.visit { padding: var(--space-8) var(--space-6); background: var(--color-surface); }
+@media (prefers-reduced-motion: reduce) { :root { --dur: 0ms; } }

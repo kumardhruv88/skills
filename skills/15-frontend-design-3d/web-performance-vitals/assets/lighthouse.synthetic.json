@@ -1,0 +1,25 @@
+{
+  "_synthetic": "SYNTHETIC example, not a real Lighthouse run. A minimal subset of the Lighthouse result (LHR) structure for testing vitals_report.py: real reports have many more audits, details and timing fields.",
+  "lighthouseVersion": "12.0.0-synthetic",
+  "requestedUrl": "https://example.com/",
+  "finalDisplayedUrl": "https://example.com/",
+  "fetchTime": "2026-12-19T09:00:00.000Z",
+  "configSettings": {"formFactor": "mobile"},
+  "categories": {
+    "performance": {"id": "performance", "title": "Performance", "score": 0.62}
+  },
+  "audits": {
+    "first-contentful-paint": {"id": "first-contentful-paint", "title": "First Contentful Paint", "score": 0.7, "scoreDisplayMode": "numeric", "numericValue": 1900, "numericUnit": "millisecond", "displayValue": "1.9 s"},
+    "largest-contentful-paint": {"id": "largest-contentful-paint", "title": "Largest Contentful Paint", "score": 0.45, "scoreDisplayMode": "numeric", "numericValue": 3400, "numericUnit": "millisecond", "displayValue": "3.4 s"},
+    "total-blocking-time": {"id": "total-blocking-time", "title": "Total Blocking Time", "score": 0.5, "scoreDisplayMode": "numeric", "numericValue": 450, "numericUnit": "millisecond", "displayValue": "450 ms"},
+    "cumulative-layout-shift": {"id": "cumulative-layout-shift", "title": "Cumulative Layout Shift", "score": 0.6, "scoreDisplayMode": "numeric", "numericValue": 0.18, "numericUnit": "unitless", "displayValue": "0.18"},
+    "speed-index": {"id": "speed-index", "title": "Speed Index", "score": 0.6, "scoreDisplayMode": "numeric", "numericValue": 3600, "numericUnit": "millisecond", "displayValue": "3.6 s"},
+    "prioritize-lcp-image": {"id": "prioritize-lcp-image", "title": "Preload Largest Contentful Paint image", "score": 0, "scoreDisplayMode": "metricSavings", "metricSavings": {"LCP": 800}, "details": {"type": "opportunity", "headings": [], "items": [], "overallSavingsMs": 800}},
+    "render-blocking-resources": {"id": "render-blocking-resources", "title": "Eliminate render-blocking resources", "score": 0, "scoreDisplayMode": "metricSavings", "metricSavings": {"FCP": 600, "LCP": 600}, "details": {"type": "opportunity", "headings": [], "items": [], "overallSavingsMs": 600}},
+    "unused-javascript": {"id": "unused-javascript", "title": "Reduce unused JavaScript", "score": 0, "scoreDisplayMode": "metricSavings", "metricSavings": {"LCP": 450, "FCP": 0}, "details": {"type": "opportunity", "headings": [], "items": [], "overallSavingsMs": 450, "overallSavingsBytes": 182000}},
+    "unsized-images": {"id": "unsized-images", "title": "Image elements do not have explicit width and height", "score": 0, "scoreDisplayMode": "metricSavings", "metricSavings": {"CLS": 0.12}, "details": {"type": "table", "headings": [], "items": []}},
+    "modern-image-formats": {"id": "modern-image-formats", "title": "Serve images in modern formats", "score": 0.5, "scoreDisplayMode": "numeric", "details": {"type": "opportunity", "headings": [], "items": [], "overallSavingsMs": 300, "overallSavingsBytes": 96000}},
+    "font-display": {"id": "font-display", "title": "All text remains visible during webfont loads", "score": 1, "scoreDisplayMode": "metricSavings", "metricSavings": {"FCP": 0}},
+    "uses-http2": {"id": "uses-http2", "title": "Use HTTP/2", "score": null, "scoreDisplayMode": "notApplicable"}
+  }
+}

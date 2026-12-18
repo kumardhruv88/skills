@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 70,
+  "count": 74,
   "skills": [
     {
       "name": "skill-authoring",
@@ -2052,6 +2052,34 @@
       "sha256": "f831d432308452d14f366f5dfd6ed0355473797cd1daf15b7f6a64d09f3d7ede"
     },
     {
+      "name": "anti-slop-design-review",
+      "path": "skills/15-frontend-design-3d/anti-slop-design-review",
+      "domain": "15-frontend-design-3d",
+      "type": "review",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "css",
+        "design",
+        "design-critique",
+        "frontend",
+        "review",
+        "tailwind",
+        "ui"
+      ],
+      "requires": [
+        "design-direction"
+      ],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Review a web UI for the generic \"AI-generated\" or template look with evidence, not taste - default purple/indigo gradients, everything centred, card soup of identical rounded-2xl/shadow-xl boxes, emoji as bullets and icons, stock hero copy, lorem ipsum and placeholder images, too many fonts, weights, colours, radii and shadows, and off-grid spacing. Includes a standard-library scanner that counts these signals in HTML/CSS/JSX/TSX/Vue/Svelte source with file:line evidence, scores them and fails CI above a threshold; deliberate choices from the design brief can be allowed. Use when the user says a site or app \"looks AI-made\", \"looks generic\", \"looks like a template\", asks for a design review or critique, or before shipping a generated landing page or dashboard.",
+      "files": 5,
+      "sha256": "3d57d99ac3c99cd2eb227c982406c029cce69ce6f8c288fc5e67768b12604c13"
+    },
+    {
       "name": "design-direction",
       "path": "skills/15-frontend-design-3d/design-direction",
       "domain": "15-frontend-design-3d",
@@ -2101,6 +2129,94 @@
       "description": "Verify a web page in a real headless browser before calling UI work done. Checks console and page errors, failed requests, broken images, horizontal overflow and small tap targets at mobile, tablet and desktop widths, runs an axe-core accessibility scan and saves screenshots. Use when the user asks to test, check or QA a website or UI, after building or changing a page, when layout \"breaks on mobile\", or before a release or demo.",
       "files": 2,
       "sha256": "eb8f0806e4f03037d793beccfdf505f8254c6fce163e78b17b51d1275d658ca6"
+    },
+    {
+      "name": "design-system-generation",
+      "path": "skills/15-frontend-design-3d/design-system-generation",
+      "domain": "15-frontend-design-3d",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "color",
+        "css",
+        "design",
+        "design-system",
+        "design-tokens",
+        "frontend",
+        "oklch",
+        "tailwind",
+        "typography"
+      ],
+      "requires": [
+        "accessibility-audit",
+        "design-direction"
+      ],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Turn a chosen design direction into a small, checked design system - colour roles with declared contrast pairs, an OKLCH tonal palette from one seed colour, a modular type scale, a 4/8-pt spacing scale, radii, shadows and motion durations - exported as W3C Design Tokens (DTCG 2025.10) JSON, CSS custom properties and a Tailwind v4 @theme block. Includes a standard-library script that generates the tokens and checks any tokens file for WCAG contrast, missing roles, near-duplicate colours and off-grid spacing. Use when the user asks for design tokens, a colour palette or theme from a brand colour, a type or spacing scale, CSS variables, a Tailwind theme, a style guide, or says the UI has \"too many greys\" or inconsistent spacing.",
+      "files": 4,
+      "sha256": "d2253252c74a43f77cffeabc123c9447c4fc3eb11d47ebc6d397c66c9cda5430"
+    },
+    {
+      "name": "responsive-and-mobile-layout",
+      "path": "skills/15-frontend-design-3d/responsive-and-mobile-layout",
+      "domain": "15-frontend-design-3d",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "accessibility",
+        "container-queries",
+        "css",
+        "frontend",
+        "layout",
+        "mobile",
+        "responsive"
+      ],
+      "requires": [
+        "design-qa-in-browser"
+      ],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Build and fix layouts that work on phones first - mobile-first CSS with min-width breakpoints, fluid type with clamp(), container queries for components, touch targets (WCAG 2.2 SC 2.5.8 minimum 24x24 CSS px, 44-48px recommended), safe areas with env(safe-area-inset-*), dvh/svh/lvh instead of 100vh, responsive images (srcset/sizes, width/height, aspect-ratio) and no horizontal scroll, tested with free tools (Playwright device emulation, browser devtools). Includes a standard-library linter for HTML/CSS/JSX that flags blocked zoom, missing viewport meta, fixed widths, 100vw/100vh traps, images without dimensions, tiny fonts, small tap targets and desktop-first media queries. Use when a page breaks or scrolls sideways on mobile, text is tiny on phones, buttons are hard to tap, content hides under the notch or browser toolbar, or the user asks to make a site responsive or mobile-friendly.",
+      "files": 5,
+      "sha256": "baa0fbe5926573517079aa0c045e25da015c2e85865a790f272a4176522ff168"
+    },
+    {
+      "name": "web-performance-vitals",
+      "path": "skills/15-frontend-design-3d/web-performance-vitals",
+      "domain": "15-frontend-design-3d",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "cls",
+        "core-web-vitals",
+        "frontend",
+        "inp",
+        "lcp",
+        "lighthouse",
+        "performance",
+        "web-vitals"
+      ],
+      "requires": [
+        "design-qa-in-browser"
+      ],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Measure and fix Core Web Vitals - LCP (good <= 2.5 s), INP (<= 200 ms) and CLS (<= 0.1) at the 75th percentile of real page loads - using free tools (Lighthouse CLI, PageSpeed Insights, the web-vitals JS library, Chrome DevTools Performance panel, CrUX), keeping lab and field data apart, and applying the fixes that move each metric (LCP image priority and preload, render-blocking CSS/fonts, code splitting and less JavaScript, long tasks, image dimensions and reserved space). Includes a standard-library script that reads a Lighthouse JSON report and/or a web-vitals JSONL field log, computes p75 per metric, rates good/needs-improvement/poor, ranks Lighthouse opportunities and fails a performance budget. Use when a site is slow, Lighthouse or PageSpeed scores are low, Search Console reports poor Core Web Vitals, or the user asks about LCP, INP, CLS, page speed or a performance budget in CI.",
+      "files": 4,
+      "sha256": "7eb3c895973a141906e41b3684dd5c1db45e2b9f0535e6e9c8d302e08070b919"
     }
   ]
 }

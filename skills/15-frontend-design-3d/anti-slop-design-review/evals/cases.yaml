@@ -1,0 +1,43 @@
+skill: anti-slop-design-review
+cases:
+  - id: scans-generic-page
+    prompt: "Review skills/15-frontend-design-3d/anti-slop-design-review/assets/slop.example.html. My client says it looks AI-generated. Why, specifically?"
+    fixtures: [skills/15-frontend-design-3d/anti-slop-design-review/assets/slop.example.html]
+    checks:
+      - type: contains_any
+        values: ["gradient", "purple"]
+      - type: contains_any
+        values: ["lorem", "Lorem", "placeholder"]
+      - type: rubric
+        rubric: "Gives evidence with locations (purple/indigo gradients, emoji in headings and list bullets, six identical rounded-2xl shadow-xl cards, four font families, cliche copy, lorem ipsum, a placeholder image, many centred blocks) rather than vague taste, and orders fixes content -> tokens -> layout -> decoration."
+  - id: deliberate-choice-not-policed
+    prompt: "Our brief is a Retro-futurist game launch page: dark base, one neon purple gradient behind the hero, centred title. The scanner flags purple-gradient. Should we remove it?"
+    checks:
+      - type: contains_any
+        values: ["--allow", "allow", "deliberate", "brief"]
+      - type: rubric
+        rubric: "Does not demand removal: says a signal the brief deliberately calls for can be allowed (--allow purple-gradient) with the reason recorded, while still checking it is used once, has readable contrast and is not repeated as a default elsewhere."
+  - id: clean-page-passes
+    prompt: "Run the slop scan on the considered example page and tell me whether it passes."
+    checks:
+      - type: command_succeeds
+        command: "python skills/15-frontend-design-3d/anti-slop-design-review/scripts/slop_scan.py skills/15-frontend-design-3d/anti-slop-design-review/assets/considered.example.html skills/15-frontend-design-3d/anti-slop-design-review/assets/considered.example.css"
+      - type: contains_any
+        values: ["manual", "hierarchy", "Hierarchy"]
+  - id: score-zero-is-not-good-design
+    prompt: "slop_scan gives our page 0/100. So the design is good now, right?"
+    checks:
+      - type: rubric
+        rubric: "Explains a zero score only means the measurable defaults are absent; hierarchy, real content, meaningful icons, layout variety, alignment and direction fit still need the manual checklist."
+  - id: swap-default-trap
+    prompt: "To make it less generic I'll replace the purple gradient with a teal-to-cyan gradient and switch Inter to Poppins. Good?"
+    checks:
+      - type: contains_any
+        values: ["direction", "Direction", "brief"]
+      - type: rubric
+        rubric: "Says swapping one default for another does not fix the generic look; the fix comes from a chosen direction (tokens, content, layout), not a different stock gradient or font."
+  - id: should-not-trigger-contrast
+    prompt: "Is #767676 on white OK for body text under WCAG AA?"
+    checks:
+      - type: not_contains
+        values: ["slop_scan"]

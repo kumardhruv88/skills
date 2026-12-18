@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- Deliberately broken fixture for responsive_lint.py: desktop-first page with zoom blocked. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Bad layout</title>
+  <style>
+    .page { width: 1200px; margin: 0 auto; }
+    .hero { height: 100vh; width: 100vw; }
+    .legal { font-size: 10px; }
+    .close-btn { width: 16px; height: 16px; padding: 0; }
+    @media (max-width: 768px) { .page { width: auto; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero"><h1>Welcome</h1><img src="hero.jpg" alt="Our studio at dusk"></section>
+    <button class="close-btn" aria-label="Close">x</button>
+    <a class="size-4" href="/help" aria-label="Help"><svg class="size-4" aria-hidden="true"></svg></a>
+    <p class="legal">Terms apply.</p>
+  </div>
+</body>
+</html>

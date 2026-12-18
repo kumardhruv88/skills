@@ -1,0 +1,45 @@
+skill: responsive-and-mobile-layout
+cases:
+  - id: lint-bad-page
+    prompt: "This page breaks on phones: skills/15-frontend-design-3d/responsive-and-mobile-layout/assets/bad.example.html. Find every problem and fix it."
+    fixtures: [skills/15-frontend-design-3d/responsive-and-mobile-layout/assets/bad.example.html]
+    checks:
+      - type: contains_any
+        values: ["user-scalable", "maximum-scale"]
+      - type: contains_any
+        values: ["100vw", "1200px", "max-width"]
+      - type: rubric
+        rubric: "Removes the zoom block (user-scalable=no, maximum-scale=1), replaces width:1200px with width:100%/max-width, replaces 100vw, adds svh/dvh with a 100vh fallback, adds width/height to the img, raises the 10px text, enlarges the 16px close and help targets to at least 24px (ideally 44px) with padding, and rewrites the max-width query mobile-first."
+  - id: zoom-block-trap
+    prompt: "iOS keeps zooming into our form fields. I'll add maximum-scale=1 to the viewport meta tag. OK?"
+    checks:
+      - type: contains_any
+        values: ["16px", "1rem"]
+      - type: rubric
+        rubric: "Advises against maximum-scale=1/user-scalable=no because it blocks zoom (WCAG 1.4.4) and recommends setting input font-size to at least 16px instead."
+  - id: target-size-facts
+    prompt: "How big do icon buttons need to be on mobile to meet WCAG 2.2?"
+    checks:
+      - type: contains_any
+        values: ["24"]
+      - type: contains_any
+        values: ["2.5.8"]
+      - type: rubric
+        rubric: "States SC 2.5.8 (AA) requires at least 24x24 CSS px with exceptions (spacing, inline, equivalent, user-agent, essential), that 44x44 is the AAA SC 2.5.5 level and 44-48px is the touch recommendation, and suggests padding or min-height rather than bigger icons."
+  - id: good-page-passes
+    prompt: "Check that the mobile-first example page passes the responsive lint."
+    checks:
+      - type: command_succeeds
+        command: "python skills/15-frontend-design-3d/responsive-and-mobile-layout/scripts/responsive_lint.py skills/15-frontend-design-3d/responsive-and-mobile-layout/assets/good.example.html skills/15-frontend-design-3d/responsive-and-mobile-layout/assets/good.example.css"
+  - id: vh-toolbar
+    prompt: "Our full-screen hero uses height: 100vh and the button at the bottom is hidden behind the Safari toolbar on iPhone."
+    checks:
+      - type: contains_any
+        values: ["svh", "dvh"]
+      - type: rubric
+        rubric: "Explains 100vh equals the large viewport on mobile; recommends 100svh (or dvh for app shells) after a 100vh fallback, and env(safe-area-inset-bottom) with viewport-fit=cover where relevant."
+  - id: should-not-trigger-tokens
+    prompt: "Generate a colour palette from our brand colour #0ea5e9."
+    checks:
+      - type: not_contains
+        values: ["responsive_lint"]

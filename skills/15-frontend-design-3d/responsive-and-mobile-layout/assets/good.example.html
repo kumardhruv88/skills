@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Fixture for responsive_lint.py: mobile-first page that passes. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Good layout</title>
+  <link rel="stylesheet" href="good.example.css">
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <h1>Bake your first sourdough</h1>
+      <img src="hero-800.jpg" srcset="hero-400.jpg 400w, hero-800.jpg 800w, hero-1600.jpg 1600w"
+           sizes="(min-width: 60rem) 50vw, 100vw" width="1600" height="1067" alt="Students shaping dough">
+    </section>
+    <button class="icon-button" aria-label="Close"><svg width="16" height="16" aria-hidden="true"></svg></button>
+  </main>
+</body>
+</html>

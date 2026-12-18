@@ -1,0 +1,49 @@
+skill: design-system-generation
+cases:
+  - id: tokens-from-brand-colour
+    prompt: "Our brand colour is #b45309. Give me design tokens (colours, type scale, spacing) as CSS variables for our cafe website."
+    checks:
+      - type: contains_any
+        values: ["--color-", "--space-", "custom propert"]
+      - type: contains_any
+        values: ["4.5", "contrast"]
+      - type: rubric
+        rubric: "Produces role-named tokens (bg, surface, text, text-muted, accent, on-accent, focus) from a tonal palette of the seed, a modular type scale with body >= 16px, a 4- or 8-pt spacing scale, and states the contrast of the text/background pairs (or runs tokens.py check) rather than guessing."
+  - id: catches-bad-token-file
+    prompt: "Check skills/15-frontend-design-3d/design-system-generation/assets/tokens.bad.json before we hand it to the developers."
+    fixtures: [skills/15-frontend-design-3d/design-system-generation/assets/tokens.bad.json]
+    checks:
+      - type: contains_any
+        values: ["2.85", "text-muted"]
+      - type: contains_any
+        values: ["focus-ring", "focus ring"]
+      - type: rubric
+        rubric: "Reports the 2.85:1 muted text failure, the missing focus-ring role, the near-identical text/heading inks and the 13px off-grid spacing value, and proposes fixes (darker palette step, add focus-ring, merge or alias heading to text, snap to 12 or 16px)."
+  - id: generator-example-passes
+    prompt: "Generate a token set from #b45309 and prove it passes the checks."
+    checks:
+      - type: command_succeeds
+        command: "python skills/15-frontend-design-3d/design-system-generation/scripts/tokens.py check skills/15-frontend-design-3d/design-system-generation/assets/tokens.example.json"
+      - type: contains_any
+        values: ["OKLCH", "oklch", "OKLab"]
+  - id: dtcg-format-question
+    prompt: "What format should our design tokens JSON use so tools can share it? Is there a standard?"
+    checks:
+      - type: contains_any
+        values: ["DTCG", "Design Tokens Community Group", "Design Tokens Format"]
+      - type: regex
+        pattern: "\\$value|\\$type"
+      - type: rubric
+        rubric: "Recommends the W3C Design Tokens Community Group format (stable version 2025.10, a Community Group report rather than a W3C Standard) with $value/$type, groups and {alias} references, colour objects with colorSpace/components, and dimensions as {value, unit}."
+  - id: hsl-ramp-trap
+    prompt: "I'll make my palette by taking hsl(260, 80%, L) for L = 10%, 20%, ... 90%. That gives even steps, right?"
+    checks:
+      - type: contains_any
+        values: ["OKLCH", "oklch", "perceptual"]
+      - type: rubric
+        rubric: "Explains HSL lightness is not perceptually uniform, so equal HSL steps look uneven and give unpredictable contrast; recommends OKLCH-based ramps with gamut clipping and checking contrast with the script."
+  - id: should-not-trigger-perf
+    prompt: "Our LCP is 4.2 seconds on mobile. How do we fix it?"
+    checks:
+      - type: not_contains
+        values: ["tokens.py"]

@@ -1,0 +1,28 @@
+{
+  "$description": "Deliberately flawed tokens for tokens.py check: low-contrast muted text, a missing focus-ring role, two near-identical inks and an off-grid spacing value.",
+  "color": {
+    "$type": "color",
+    "bg": {"$value": {"colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff"}},
+    "surface": {"$value": "{color.bg}"},
+    "text": {"$value": {"colorSpace": "srgb", "components": [0.1098, 0.098, 0.0902], "hex": "#1c1917"}},
+    "heading": {"$value": {"colorSpace": "srgb", "components": [0.1137, 0.102, 0.0941], "hex": "#1d1a18"}},
+    "text-muted": {"$value": {"colorSpace": "srgb", "components": [0.6, 0.6, 0.6], "hex": "#999999"}},
+    "border": {"$value": {"colorSpace": "srgb", "components": [0.898, 0.898, 0.898], "hex": "#e5e5e5"}},
+    "accent": {"$value": {"colorSpace": "oklch", "components": [0.55, 0.2, 290]}},
+    "on-accent": {"$value": "{color.bg}"}
+  },
+  "space": {
+    "$type": "dimension",
+    "1": {"$value": {"value": 4, "unit": "px"}},
+    "2": {"$value": {"value": 8, "unit": "px"}},
+    "3": {"$value": {"value": 13, "unit": "px"}},
+    "4": {"$value": {"value": 1, "unit": "rem"}}
+  },
+  "$extensions": {
+    "org.aiforge.contrast": [
+      {"fg": "color.text", "bg": "color.bg", "use": "text"},
+      {"fg": "color.text-muted", "bg": "color.bg", "use": "text"},
+      {"fg": "color.on-accent", "bg": "color.accent", "use": "text"}
+    ]
+  }
+}

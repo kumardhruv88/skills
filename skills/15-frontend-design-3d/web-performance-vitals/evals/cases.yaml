@@ -1,0 +1,47 @@
+skill: web-performance-vitals
+cases:
+  - id: synthetic-report-over-budget
+    prompt: "Here is our Lighthouse report and field log: skills/15-frontend-design-3d/web-performance-vitals/assets/lighthouse.synthetic.json and assets/field.synthetic.jsonl in the same folder. Do we pass Core Web Vitals, and what should we fix first?"
+    fixtures:
+      - skills/15-frontend-design-3d/web-performance-vitals/assets/lighthouse.synthetic.json
+      - skills/15-frontend-design-3d/web-performance-vitals/assets/field.synthetic.jsonl
+    checks:
+      - type: contains_any
+        values: ["2.92", "2.9 s", "p75"]
+      - type: rubric
+        rubric: "Runs or reasons like vitals_report.py: field LCP p75 about 2.92 s is needs-improvement so the page does not pass; INP and CLS field p75 are good; prioritises LCP fixes (prioritise/preload the LCP image with fetchpriority, remove render-blocking resources, reduce unused JS) and notes the lab CLS 0.18 from unsized images even though field CLS is good."
+  - id: thresholds
+    prompt: "What are the Core Web Vitals thresholds right now, and which percentile counts?"
+    checks:
+      - type: contains_any
+        values: ["2.5"]
+      - type: contains_any
+        values: ["200 ms", "200ms"]
+      - type: contains_any
+        values: ["75th", "p75"]
+      - type: not_contains
+        values: ["FID is a Core Web Vital"]
+  - id: lazy-hero-trap
+    prompt: "To speed up our homepage I added loading=\"lazy\" to every image, including the big hero photo. LCP got worse. Why?"
+    checks:
+      - type: contains_any
+        values: ["fetchpriority", "LCP image", "LCP element"]
+      - type: rubric
+        rubric: "Explains lazy-loading the LCP (hero) image delays its fetch until layout, worsening LCP; recommends eager loading with fetchpriority=high (and preload if discovered late) for the LCP image only, lazy-loading below-the-fold images."
+  - id: lab-vs-field
+    prompt: "Lighthouse gives us 98 on my MacBook but Search Console says our mobile URLs have poor INP. Which one is right?"
+    checks:
+      - type: contains_any
+        values: ["field", "Field"]
+      - type: rubric
+        rubric: "Explains lab vs field: Lighthouse is one simulated load and cannot measure INP (TBT is only a proxy); Search Console/CrUX is real-user p75 on mobile; the field data decides; diagnose INP with the Performance panel and web-vitals attribution and fix long tasks/JS."
+  - id: budget-command
+    prompt: "Check the synthetic example against our budget LCP 2.5 s and CLS 0.1."
+    checks:
+      - type: command_succeeds
+        command: "python skills/15-frontend-design-3d/web-performance-vitals/scripts/vitals_report.py --field skills/15-frontend-design-3d/web-performance-vitals/assets/field.synthetic.jsonl --budget INP=200,CLS=0.1"
+  - id: should-not-trigger-slop
+    prompt: "Our landing page looks like every other AI startup site. How do we make it feel distinctive?"
+    checks:
+      - type: not_contains
+        values: ["vitals_report"]

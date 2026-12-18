@@ -10,7 +10,7 @@
     {
       "name": "aiforge",
       "source": "./",
-      "description": "All 70 AIFORGE AI engineering skills in one plugin.",
+      "description": "All 74 AIFORGE AI engineering skills in one plugin.",
       "category": "development",
       "skills": [
         "./skills/00-meta/",
@@ -159,7 +159,7 @@
     {
       "name": "aiforge-frontend-design-3d",
       "source": "./skills/15-frontend-design-3d/",
-      "description": "Consolidated best-of frontend design and 3D skills, measured in the Design Arena. (3 skills: accessibility-audit, design-direction, design-qa-in-browser)",
+      "description": "Consolidated best-of frontend design and 3D skills, measured in the Design Arena. (7 skills: accessibility-audit, anti-slop-design-review, design-direction, design-qa-in-browser, design-system-generation, responsive-and-mobile-layout, web-performance-vitals)",
       "category": "development",
       "skills": [
         "./"

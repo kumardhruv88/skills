@@ -1,0 +1,11 @@
+/* Fixture for responsive_lint.py: mobile-first base, min-width enhancements, fluid type, safe areas. */
+:root { --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); --step-4: clamp(2rem, 1.5rem + 2.5vw, 3.5rem); }
+body { margin: 0; font-size: var(--step-0); padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right)); }
+h1 { font-size: var(--step-4); line-height: 1.1; }
+.page { width: 100%; max-width: 72rem; margin-inline: auto; }
+.hero { min-height: 100vh; min-height: 100svh; display: grid; gap: 1.5rem; container-type: inline-size; }
+.hero img { max-width: 100%; height: auto; }
+.icon-button { min-width: 44px; min-height: 44px; padding: 14px; }
+.legal { font-size: 0.875rem; }
+@media (min-width: 48rem) { .hero { grid-template-columns: 1fr 1fr; } }
+@container (min-width: 40rem) { .hero h1 { max-width: 20ch; } }
