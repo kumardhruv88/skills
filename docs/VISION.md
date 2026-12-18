@@ -19,7 +19,7 @@ the full lifecycle of AI systems:
 ```
  data & analytics → ML & deep learning → LLMs from scratch → post-training → GPU & distributed
         → inference & serving → RAG → evals → LLMOps & gateways → AI security → agents & MCP
-        → AI platform infra
+        → AI platform infra        + frontend design & 3D (consolidated, measured)
 ```
 
 It comes with the tooling that makes skills trustworthy: a linter, a security scanner, an eval harness
@@ -54,7 +54,7 @@ and a cross-platform installer.
 
 ## What success looks like (12 months)
 
-- 120+ skills across 13 domains, **at least 40 at Gold tier** with published eval uplift.
+- 200+ skills across 16 domains, **at least 40 at Gold tier** with published eval uplift.
 - Installable in one command on Windows, macOS and Linux.
 - Coverage reports against the OWASP LLM Top 10 and Agentic Top 10.
 - An active contributor community, with a clear review process and domain maintainers.

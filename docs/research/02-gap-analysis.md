@@ -24,7 +24,7 @@ Legend: ● well covered, ◐ partial, ○ missing or weak. "Best existing" name
 | Domain | Best existing | Coverage | Our opportunity |
 |---|---|---|---|
 | General SDLC workflows | superpowers, mattpocock | ● | **Out of scope** |
-| Frontend / React | vercel-labs | ● | **Out of scope** |
+| Frontend / React / design | ui-ux-pro-max, taste-skill, vercel-labs | ● but fragmented, unmeasured | **Consolidate + measure** (domain 15, Design Arena; see [06](06-frontend-design-skills.md)) |
 | Library how-tos (vLLM, DeepSpeed…) | Orchestra | ● | Do not duplicate; link instead |
 | Training **diagnosis** (NaN, OOM, divergence) | — | ○ | Triage playbooks |
 | VRAM / compute budgeting | scattered | ○ | Calculators + decision skills |
@@ -82,7 +82,7 @@ real production incidents:
 
 ## 6. Explicit non-goals (summary; see [SCOPE.md](../SCOPE.md))
 
-- No general web or app development skills.
+- No general web or app development skills (frontend *design* is the exception: consolidated in domain 15).
 - No vendor-locked or paid-only workflows (managed cloud ML platforms, paid APIs required).
 - No "awesome list". We author and verify skills; we do not just link to them.
 - No offensive tooling aimed at systems the user does not own.
