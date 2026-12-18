@@ -22,10 +22,10 @@ from typing import Dict, List
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from common import REPO_ROOT, FrontmatterError, find_skill_dirs, load_skill, rel  # noqa: E402
+from common import REPO_ROOT, FrontmatterError, find_skill_dirs, is_ignored, load_skill, rel  # noqa: E402
 
 INDEX_PATH = REPO_ROOT / "registry" / "index.json"
-EXCLUDED_DIRS = {"evals", "__pycache__", "node_modules", ".git"}
+EXCLUDED_DIRS = {"evals"}  # plus common.IGNORE, which the installer also skips
 SCHEMA_VERSION = 1
 
 
@@ -37,7 +37,7 @@ def installable_files(skill_dir: Path) -> List[Path]:
         if not p.is_file():
             continue
         parts = p.relative_to(skill_dir).parts
-        if any(part in EXCLUDED_DIRS for part in parts[:-1]) or p.suffix == ".pyc":
+        if any(part in EXCLUDED_DIRS for part in parts[:-1]) or any(is_ignored(part) for part in parts):
             continue
         files.append(p)
     return files

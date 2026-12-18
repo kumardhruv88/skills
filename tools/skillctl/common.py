@@ -10,6 +10,7 @@ Anything more complex is reported as a parse error rather than guessed at.
 
 from __future__ import annotations
 
+import fnmatch
 import os
 import re
 from dataclasses import dataclass, field
@@ -24,6 +25,16 @@ SPEC_KEYS = ("name", "description", "license", "compatibility", "allowed-tools",
 
 # Folders under the repo that may contain skills.
 SKILL_ROOTS = ("skills", "workflows")
+
+# Files and folders that are never part of an installed skill. Shared by index.py (checksums) and
+# install.py (copying) so the two always agree. Matched case-insensitively against each path component.
+IGNORE = (".DS_Store", "Thumbs.db", "desktop.ini", "__pycache__", "*.pyc", "node_modules", ".git")
+
+
+def is_ignored(name: str, extra: Tuple[str, ...] = ()) -> bool:
+    """True if a single path component matches IGNORE (or the extra patterns)."""
+    low = name.lower()
+    return any(fnmatch.fnmatchcase(low, pat.lower()) for pat in IGNORE + tuple(extra))
 
 
 class FrontmatterError(ValueError):
@@ -47,15 +58,37 @@ class Skill:
         return meta if isinstance(meta, dict) else {}
 
 
+def _closing_quote(value: str) -> int:
+    """Index of the quote that closes value[0], or -1. Handles \\" in double and '' in single quotes."""
+    q = value[0]
+    i = 1
+    while i < len(value):
+        c = value[i]
+        if q == '"' and c == "\\":
+            i += 2
+            continue
+        if c == q:
+            if q == "'" and value[i + 1:i + 2] == "'":
+                i += 2
+                continue
+            return i
+        i += 1
+    return -1
+
+
 def _unquote(value: str) -> str:
     value = value.strip()
-    if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
-        inner = value[1:-1]
-        if value[0] == '"':
-            inner = inner.replace('\\"', '"').replace("\\\\", "\\")
-        else:
-            inner = inner.replace("''", "'")
-        return inner
+    if len(value) >= 2 and value[0] in ("'", '"'):
+        end = _closing_quote(value)
+        rest = value[end + 1:].strip() if end > 0 else None
+        # accept `"value"` and `"value"  # comment`; '#' inside the quotes is kept
+        if rest is not None and (rest == "" or rest.startswith("#")):
+            inner = value[1:end]
+            if value[0] == '"':
+                inner = inner.replace('\\"', '"').replace("\\\\", "\\")
+            else:
+                inner = inner.replace("''", "'")
+            return inner
     # strip trailing comments on bare values: "foo  # comment"
     return re.sub(r"\s+#.*$", "", value)
 
