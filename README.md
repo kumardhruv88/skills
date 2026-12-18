@@ -16,7 +16,7 @@ Works with Claude Code · Codex CLI · Gemini CLI · Cursor · GitHub Copilot ·
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-![Status](https://img.shields.io/badge/status-v0.1%20in%20progress-orange)
+![Status](https://img.shields.io/badge/status-v0.2-orange)
 [![CI](https://github.com/kumardhruv88/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/kumardhruv88/skills/actions/workflows/ci.yml)
 
 ---
@@ -82,6 +82,23 @@ Full backlog: **[docs/CATALOG.md](docs/CATALOG.md)**
 | [`design-direction`](skills/15-frontend-design-3d/design-direction/) | 15-frontend | Commit to a visual direction and tokens so UI doesn't look generic |
 | [`accessibility-audit`](skills/15-frontend-design-3d/accessibility-audit/) | 15-frontend | WCAG 2.2 AA audit: axe + manual checks + offline contrast checker |
 | [`design-qa-in-browser`](skills/15-frontend-design-3d/design-qa-in-browser/) | 15-frontend | Headless-browser QA at 3 widths: errors, overflow, broken images, axe, screenshots |
+| [`ai-threat-modeling`](skills/11-ai-security/ai-threat-modeling/) 🛡 | 11-security | Threat-model LLM/RAG/agent apps against OWASP LLM, Agentic and MITRE ATLAS; template included |
+| [`agent-threat-model`](skills/11-ai-security/agent-threat-model/) 🛡 | 11-security | Rule of Two / lethal-trifecta check for agent designs, with a checker script and fix patterns |
+| [`prompt-injection-defense`](skills/11-ai-security/prompt-injection-defense/) 🛡 | 11-security | Layered direct + indirect injection defence that holds when the model is fooled |
+| [`output-handling-hardening`](skills/11-ai-security/output-handling-hardening/) 🛡 | 11-security | Treat model output as untrusted: XSS, Markdown-image exfil, SQLi, shell, SSRF |
+| [`llm-security-gateway`](skills/11-ai-security/llm-security-gateway/) 🛡 | 11-security | Free LiteLLM + Presidio + Ollama gateway: virtual keys, budgets, limits, PII redaction; config auditor |
+| [`mcp-server-security-audit`](skills/11-ai-security/mcp-server-security-audit/) 🛡 | 11-security | Audit MCP servers: tool poisoning, rug pulls (lockfile), token audience/passthrough, sandboxing |
+| [`model-file-scanning`](skills/11-ai-security/model-file-scanning/) 🛡 | 11-security | Offline pickle-opcode scanner for model files; safe loading and hub pinning |
+| [`rag-access-control`](skills/08-rag/rag-access-control/) 🛡 | 08-rag | Tenant isolation and document ACLs enforced before ranking, for 6 vector stores |
+| [`rag-golden-dataset`](skills/08-rag/rag-golden-dataset/) | 08-rag | RAG eval sets with reference contexts, doc ids and unanswerable questions |
+| [`golden-dataset-curation`](skills/09-evals/golden-dataset-curation/) | 09-evals | Build trustworthy eval sets; validator for leakage, duplicates, PII and grounding |
+| [`llm-as-judge-calibration`](skills/09-evals/llm-as-judge-calibration/) | 09-evals | Measure judge TPR/TNR and report a bias-corrected pass rate with a bootstrap CI |
+| [`regression-evals-in-ci`](skills/09-evals/regression-evals-in-ci/) | 09-evals | promptfoo + Ollama on every PR with a paired McNemar regression gate |
+
+Security skills are tested against **intentionally vulnerable apps** in [fixtures/](fixtures/): every
+`check.py` fails on the vulnerable app and passes on a correct fix (proved in CI with reference solutions).
+OWASP coverage is tracked automatically: [reports/coverage/owasp.md](reports/coverage/owasp.md)
+(currently 9/10 LLM Top 10 and 7/10 Agentic Top 10).
 
 Machine-readable catalogue with checksums: [registry/index.json](registry/index.json).
 
@@ -117,6 +134,20 @@ Agents: `claude`, `agents` (shared `.agents/skills`), `codex`, `gemini`, `copilo
 layout, so Vercel's `npx skills add kumardhruv88/skills` works too (verified: it finds all skills). Or copy any folder
 from `skills/` into your agent's skills directory.
 
+## Measure whether a skill helps
+
+Every skill ships eval cases. The harness runs them **with and without** the skill and reports the uplift
+with 95% confidence intervals, for free with a local model or with any CLI agent:
+
+```bash
+pip install pyyaml
+python tools/skillctl/eval.py --validate                                         # check all eval files
+python tools/skillctl/eval.py --skill prompt-injection-defense --adapter ollama --model llama3.2 --runs 3
+python tools/skillctl/eval.py --skill rag-access-control --adapter command --command "claude -p {prompt}"
+```
+
+Reports are written to `reports/evals/`.
+
 ## Try the Design Arena
 
 ```bash
@@ -141,7 +172,7 @@ See [arena/README.md](arena/README.md) to benchmark your agent with and without 
 | Version | Milestone |
 |---|---|
 | v0.1 | ✅ Tooling (lint/scan/index/install, CI on 3 OSes) · ✅ 5 skills · ✅ arena scorer + self-test · ⏳ first contestant runs |
-| v0.2 | 🛡 AI-security flagship batch + golden-dataset/eval skills + eval harness → 25 skills |
+| v0.2 | ✅ 8 security skills · ✅ 4 eval skills · ✅ 5 vulnerable fixtures · ✅ eval harness · ✅ OWASP coverage report · ⏳ uplift reports, 8 more skills → 25 |
 | v0.3 | 🎙 Voice agents + LLMOps gateways |
 | v0.4 | Training diagnostics, GPU, serving, build-your-own-LLM path |
 | v0.5 | Breadth, public arena leaderboard, MCP discovery server, docs site |
