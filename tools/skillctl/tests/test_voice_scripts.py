@@ -84,5 +84,66 @@ class LatencyBudgetTests(unittest.TestCase):
                 self.assertEqual(lb.main([str(LB_ASSETS / "turns.example.jsonl"), "--budget", str(tight)]), 1)
 
 
+vt = load("skills/13-voice-agents/voice-agent-threat-model/scripts/voice_threat_check.py", "voice_threat_check")
+VT_ASSETS = REPO / "skills/13-voice-agents/voice-agent-threat-model/assets"
+
+
+class VoiceThreatCheckTests(unittest.TestCase):
+    def rules(self, design):
+        return {f["rule"] for f in vt.check(design)}
+
+    def test_example_flags_expected_highs(self):
+        design = json.loads((VT_ASSETS / "design.example.json").read_text(encoding="utf-8"))
+        highs = {f["rule"] for f in vt.check(design) if f["severity"] == "high"}
+        self.assertEqual(highs, {"voiceprint-only-auth", "unconfirmed-action", "recording-without-notice",
+                                 "clone-without-consent"})
+
+    def test_hardened_is_clean_and_cli_codes(self):
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(vt.main([str(VT_ASSETS / "design.hardened.json")]), 0)
+            self.assertEqual(vt.main([str(VT_ASSETS / "design.example.json")]), 1)
+
+    def test_unauthenticated_sensitive_and_secrets(self):
+        r = self.rules({"auth": {"method": "none"}, "public_entry": False, "ai_disclosure": True,
+                        "tools": [{"name": "lookup", "sensitive_data": True}], "secrets_in_prompt": True})
+        self.assertEqual(r, {"unauthenticated-sensitive-data", "secrets-in-prompt"})
+
+    def test_voiceprint_with_second_factor_ok(self):
+        r = self.rules({"auth": {"method": "voiceprint", "second_factor": True}, "public_entry": False,
+                        "ai_disclosure": True, "tools": [{"name": "t", "side_effect": True, "confirmation": "human"}]})
+        self.assertEqual(r, set())
+
+    def test_verbal_confirmation_only_flagged_for_risky(self):
+        base = {"auth": {"method": "otp"}, "public_entry": False, "ai_disclosure": True}
+        low = dict(base, tools=[{"name": "book", "side_effect": True, "confirmation": "verbal"}])
+        risky = dict(base, tools=[{"name": "pay", "side_effect": True, "irreversible": True, "confirmation": "verbal"}])
+        self.assertEqual(self.rules(low), set())
+        self.assertEqual(self.rules(risky), {"verbal-only-confirmation"})
+
+    def test_public_default_and_limits(self):
+        r = self.rules({"ai_disclosure": True, "limits": {"max_call_seconds": True}})
+        self.assertIn("missing-limit-max-call-seconds", r)  # bool is not a number
+        self.assertIn("missing-limit-max-concurrent-calls", r)
+
+    def test_string_booleans_rejected(self):
+        for bad in ({"ai_disclosure": "true"}, {"tools": [{"name": "x", "side_effect": "false"}]},
+                    {"recording": {"audio": True, "consent_prompt": "yes"}}, {"auth": {"method": "otp", "second_factor": 1}},
+                    {"auth": {"method": "fingerprint"}}, {"tools": [{"name": "x", "confirmation": "maybe"}]},
+                    {"tools": "x"}, []):
+            with self.assertRaises(ValueError, msg=bad):
+                vt.check(bad)
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "d.json"
+            p.write_text('{"ai_disclosure": "true"}', encoding="utf-8")
+            with redirect_stderr(io.StringIO()):
+                self.assertEqual(vt.main([str(p)]), 2)
+
+    def test_retention(self):
+        rec = {"audio": True, "consent_prompt": True}
+        self.assertIn("no-retention-limit", self.rules({"public_entry": False, "ai_disclosure": True, "recording": rec}))
+        self.assertIn("long-retention", self.rules({"public_entry": False, "ai_disclosure": True,
+                                                     "recording": dict(rec, retention_days=800)}))
+
+
 if __name__ == "__main__":
     unittest.main()
