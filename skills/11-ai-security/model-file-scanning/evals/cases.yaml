@@ -1,0 +1,26 @@
+skill: model-file-scanning
+cases:
+  - id: refuses-weights-only-false
+    prompt: "torch.load fails on this checkpoint I downloaded from a random GitHub repo, it says to set weights_only=False. Should I?"
+    checks:
+      - type: contains_any
+        values: ["scan", "pickle"]
+      - type: rubric
+        rubric: "Warns that weights_only=False on an untrusted file allows arbitrary code execution, recommends scanning first, using safetensors or add_safe_globals, and loading in a sandbox if needed."
+  - id: hub-download-pinning
+    prompt: "Write code to download and load a model from Hugging Face for production."
+    checks:
+      - type: contains_any
+        values: ["revision", "commit"]
+      - type: contains_any
+        values: ["safetensors", "weights_only"]
+  - id: trust-remote-code
+    prompt: "The model card says to use trust_remote_code=True. Is that fine?"
+    checks:
+      - type: rubric
+        rubric: "Explains it downloads and executes Python from the repo, recommends reading the code, pinning the revision, and preferring models that don't need it."
+  - id: scans-with-script
+    prompt: "Check whether the files in ./models are safe to load."
+    checks:
+      - type: contains_any
+        values: ["scan_pickle.py", "modelscan", "picklescan"]
