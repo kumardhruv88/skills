@@ -1,7 +1,7 @@
 # Upstream provenance
 
 This skill is **original writing**. No text was copied. Its approach was influenced by these open-source
-projects, credited here per [ADR-0005](https://github.com/kumardhruv88/skills/blob/main/docs/adr/0005-consolidation-and-attribution.md):
+projects, credited here per the attribution policy in [NOTICE.md](https://github.com/kumardhruv88/skills/blob/main/NOTICE.md):
 
 | Project | Licence | Influence |
 |---|---|---|

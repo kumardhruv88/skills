@@ -9,4 +9,4 @@ its upstream sources in `references/upstream.md`. This file aggregates them.
 |---|---|---|---|
 | _none yet_ | | | |
 
-Policy: [ADR-0005](docs/adr/0005-consolidation-and-attribution.md).
+Policy: only MIT, Apache-2.0, BSD or CC-BY content is adapted. Each adapted file keeps the upstream licence notice, the skill lists its sources in `references/upstream.md`, and the change is summarised in the table above. Content under other licences (GPL, non-commercial, unlicensed) is linked, never copied.

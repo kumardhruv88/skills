@@ -57,4 +57,4 @@ Covered: **10/10**
 
 - none
 
-Want to close a gap? See [CONTRIBUTING.md](../../CONTRIBUTING.md) and the planned skills in [docs/CATALOG.md](../../docs/CATALOG.md).
+Want to close a gap? See [CONTRIBUTING.md](../../CONTRIBUTING.md).

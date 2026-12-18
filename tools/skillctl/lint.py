@@ -8,7 +8,7 @@ Usage:
     python tools/skillctl/lint.py --strict PATH       # warnings fail too
 
 Exit code: 0 = clean, 1 = errors (or warnings with --strict), 2 = usage problem.
-See docs/SKILL-FORMAT.md for the rules enforced here.
+See CONTRIBUTING.md (skill format) for the rules enforced here.
 """
 
 from __future__ import annotations
@@ -192,7 +192,7 @@ def lint_skill(skill_dir: Path) -> Report:
     # ---- evals --------------------------------------------------------------
     cases_file = skill_dir / "evals" / "cases.yaml"
     if not cases_file.is_file():
-        report.add("error", "evals-missing", "evals/cases.yaml is required (docs/QUALITY.md)", rel(skill_dir))
+        report.add("error", "evals-missing", "evals/cases.yaml is required (see CONTRIBUTING.md)", rel(skill_dir))
     else:
         try:
             text = cases_file.read_text(encoding="utf-8")

@@ -15,8 +15,7 @@ Available (each with eval cases; `voice-agent-evaluation` is tested against `fix
 - [voice-cloning-and-spoofing-defense](voice-cloning-and-spoofing-defense/SKILL.md): No voice-only auth: single-use challenge phrases, out-of-band verification.
 - [voice-agent-evaluation](voice-agent-evaluation/SKILL.md): Scripted caller scenarios with attack cases and Wilson-CI gates; tested on `vuln-voice`.
 
-Design notes: [docs/domains/voice-agents.md](../../docs/domains/voice-agents.md).
 Claude Code: `/plugin install aiforge-voice-agents --marketplace kumardhruv88/skills`
 
-More planned skills and priorities: see [docs/CATALOG.md](../../docs/CATALOG.md).
+Want a skill that is not here? [Open a skill proposal](https://github.com/kumardhruv88/skills/issues/new?template=skill-proposal.yml).
 Want to write one? See [CONTRIBUTING.md](../../CONTRIBUTING.md).

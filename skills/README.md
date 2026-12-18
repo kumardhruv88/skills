@@ -1,6 +1,6 @@
 # Skills
 
-One folder per domain; one folder per skill inside it. Format: [docs/SKILL-FORMAT.md](../docs/SKILL-FORMAT.md).
+One folder per domain; one folder per skill inside it. Format and quality rules: [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 | Domain | Focus |
 |---|---|

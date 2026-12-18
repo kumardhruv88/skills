@@ -1,4 +1,4 @@
-# AIFORGE: AI Engineering Skills
+<div align="center">
 
 ```text
  █████╗ ██╗███████╗ ██████╗ ██████╗  ██████╗ ███████╗
@@ -9,279 +9,558 @@
 ╚═╝  ╚═╝╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚══════╝
 ```
 
-**The single, tested, free and open-source library of AI-engineering skills for coding agents.**
+# AIFORGE: AI Engineering Skills
 
-Works with Claude Code · Codex CLI · Gemini CLI · Cursor · GitHub Copilot · OpenCode · any
-[Agent Skills](https://agentskills.io)-compatible agent.
+**Tested, free and open-source skills that make coding agents good at AI engineering.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-![Status](https://img.shields.io/badge/status-v0.2-orange)
+RAG · evals · fine-tuning · serving · GPUs · AI security · agents & MCP · voice agents · data analytics · frontend & 3D
+
 [![CI](https://github.com/kumardhruv88/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/kumardhruv88/skills/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Skills](https://img.shields.io/badge/skills-86-8A2BE2)
+![OWASP LLM](https://img.shields.io/badge/OWASP%20LLM%20Top%2010-10%2F10-success)
+![OWASP Agentic](https://img.shields.io/badge/OWASP%20Agentic%20Top%2010-10%2F10-success)
+![Python](https://img.shields.io/badge/python-3.10%2B-3776AB)
+![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+**Works with** Claude Code · OpenAI Codex CLI · Gemini CLI · Cursor · GitHub Copilot · OpenCode · any
+[Agent Skills](https://agentskills.io)-compatible agent
+
+[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Install](#-installation) · [Catalogue](#-skill-catalogue) · [How it's tested](#-how-every-skill-is-tested) · [Contributing](#-contributing)
+
+</div>
 
 ---
 
-## Why this exists
+## ✨ What is AIFORGE?
 
-AI-engineering knowledge for agents is **scattered** across hundreds of small repos, written in different
-formats, often **vendor-locked**, and almost never **verified**. Meanwhile developers ask agents to build RAG
-systems, fine-tune models, serve LLMs, build voice agents and secure them. Those are exactly the tasks where
-agents make expensive, silent mistakes.
+AIFORGE is a library of **86 Agent Skills**: folders of instructions, scripts and eval cases that a coding
+agent loads on demand when your task needs them. Ask your agent to *"evaluate our RAG pipeline"*, *"will
+Llama 8B fit on a T4?"* or *"is this MCP server safe?"*, and it picks up the matching skill: a tested
+procedure, the traps to avoid, and a deterministic script that checks the result.
 
-This repo brings that knowledge together in one place, with four rules:
+Coding agents already know the APIs. What they lack is **judgment**: how to diagnose a NaN loss, why your
+A/B test has a sample-ratio mismatch, why a RAG answer leaked another tenant's document. AIFORGE encodes that
+judgment and proves it with tests.
 
-| Rule | Meaning |
+| | |
 |---|---|
-| 🧠 **Judgment over docs** | Skills encode diagnosis, trade-offs and verification, not API docs the model already knows |
-| 🆓 **Free and local-first** | Laptop, free Colab/Kaggle GPU or free CI. Nothing paid is ever required |
-| 📏 **Evidence or it didn't happen** | Every skill ships evals; tiers (🥉🥈🥇) are earned by measured uplift |
-| 🛡 **Secure by default** | Every skill that touches models, data, tools or input includes security steps mapped to OWASP/ATLAS |
+| 🧠 **Judgment, not docs** | Diagnosis, trade-offs, decision tables and verification steps, not API reference the model already knows |
+| 🆓 **100% free and local-first** | Runs on a laptop, a free Colab/Kaggle GPU or free CI. Nothing paid is ever required |
+| 🧪 **Every skill is tested** | 78 stdlib-Python helper scripts, 800+ unit tests, eval cases for every skill, CI on Windows, macOS and Linux |
+| 🛡 **Secure by default** | 28 security skills mapped to OWASP LLM 2025, OWASP Agentic 2026 and MITRE ATLAS, proven against deliberately vulnerable apps |
+| 🔌 **Install anywhere** | `npx`, Claude Code plugins, `npx skills`, a Python installer or an MCP discovery server |
+| 📦 **Zero dependencies** | Skill scripts use only the Python standard library. No API keys, no telemetry |
 
-## What's inside (planned: 16 domains, ~215 skills)
+---
 
-| # | Domain | Highlights |
-|---|---|---|
-| 00 | Skill engineering | Author, evaluate and security-review skills |
-| 01 | Data analytics & dashboards | A/B tests done right, metric definitions, honest dashboards (DuckDB, Evidence, Metabase, Superset) |
-| 02 | ML engineering | Leakage audits, baselines, error analysis, MLflow |
-| 03 | Deep learning | **Diagnostics**: NaN loss, GPU OOM, training sanity checks |
-| 04 | LLMs from scratch | **Build your own LLM** on free hardware: tokenizer → transformer → pretraining → eval |
-| 05 | LLM post-training | LoRA/QLoRA on a free T4, DPO, GRPO, regression checks |
-| 06 | GPU & distributed | VRAM estimation, parallelism strategy, profiling |
-| 07 | Inference & serving | Serving-stack and quantisation decisions, load testing |
-| 08 | RAG | **Golden datasets**, hybrid retrieval, failure triage, access control |
-| 09 | Evals | Error analysis, **LLM-judge calibration**, CI regression evals |
-| 10 | LLMOps & gateways | **Self-hosted LLM gateways**, tracing, cost budgets |
-| 11 | 🛡 **AI security** (flagship) | Threat modelling, prompt injection, agents & MCP, supply chain, **security gateways**, red teaming; mapped to OWASP LLM 2025, OWASP Agentic 2026, MITRE ATLAS |
-| 12 | Agents & MCP | Build MCP servers, tool design, memory, orchestration |
-| 13 | 🎙 **Voice agents** | Pipelines (Pipecat/LiveKit), turn-taking, telephony, **multilingual**, **voice security** |
-| 14 | AI platform infra | Local Kubernetes serving, registries, CI/CD for ML |
-| 15 | 🎨 **Frontend design & 3D** | Best-of consolidation of the most-starred design skills, **measured in the Design Arena** |
+## 🚀 Quick start
 
-Full backlog: **[docs/CATALOG.md](docs/CATALOG.md)**
-
-## What makes it different
-
-- **🛡 Full-lifecycle AI security.** Model, data, RAG, tools/MCP, agents, gateway, supply chain, coding agents
-  and voice. Built on frontier-lab patterns (DeepMind CaMeL, Meta's *Agents Rule of Two*, prompt-injection
-  design patterns) and the OWASP and MITRE frameworks. → [docs/domains/ai-security.md](docs/domains/ai-security.md)
-- **🎙 Voice agents end to end.** Almost no agent skills cover voice today. →
-  [docs/domains/voice-agents.md](docs/domains/voice-agents.md)
-- **📊 The topics teams skip.** Golden datasets, judge calibration, security gateways, output handling,
-  denial-of-wallet, model-file supply chain. → [docs/domains/rag-and-evals.md](docs/domains/rag-and-evals.md)
-- **🎨 Design Arena.** The same website briefs built with no skill, with upstream skills and with ours, then
-  scored by Playwright + axe-core + Lighthouse + human votes. →
-  [docs/domains/frontend-and-3d.md](docs/domains/frontend-and-3d.md)
-
-## Available now
-
-| Skill | Domain | What it does |
-|---|---|---|
-| [`skill-security-review`](skills/00-meta/skill-security-review/) 🛡 | 00-meta | Vet a third-party skill/plugin before installing; ships a standalone offline scanner |
-| [`skill-authoring`](skills/00-meta/skill-authoring/) | 00-meta | Write skills that trigger reliably and ship with evals |
-| [`design-direction`](skills/15-frontend-design-3d/design-direction/) | 15-frontend | Commit to a visual direction and tokens so UI doesn't look generic |
-| [`accessibility-audit`](skills/15-frontend-design-3d/accessibility-audit/) | 15-frontend | WCAG 2.2 AA audit: axe + manual checks + offline contrast checker |
-| [`design-qa-in-browser`](skills/15-frontend-design-3d/design-qa-in-browser/) | 15-frontend | Headless-browser QA at 3 widths: errors, overflow, broken images, axe, screenshots |
-| [`ai-threat-modeling`](skills/11-ai-security/ai-threat-modeling/) 🛡 | 11-security | Threat-model LLM/RAG/agent apps against OWASP LLM, Agentic and MITRE ATLAS; template included |
-| [`agent-threat-model`](skills/11-ai-security/agent-threat-model/) 🛡 | 11-security | Rule of Two / lethal-trifecta check for agent designs, with a checker script and fix patterns |
-| [`prompt-injection-defense`](skills/11-ai-security/prompt-injection-defense/) 🛡 | 11-security | Layered direct + indirect injection defence that holds when the model is fooled |
-| [`output-handling-hardening`](skills/11-ai-security/output-handling-hardening/) 🛡 | 11-security | Treat model output as untrusted: XSS, Markdown-image exfil, SQLi, shell, SSRF |
-| [`llm-security-gateway`](skills/11-ai-security/llm-security-gateway/) 🛡 | 11-security | Free LiteLLM + Presidio + Ollama gateway: virtual keys, budgets, limits, PII redaction; config auditor |
-| [`mcp-server-security-audit`](skills/11-ai-security/mcp-server-security-audit/) 🛡 | 11-security | Audit MCP servers: tool poisoning, rug pulls (lockfile), token audience/passthrough, sandboxing |
-| [`model-file-scanning`](skills/11-ai-security/model-file-scanning/) 🛡 | 11-security | Offline pickle-opcode scanner for model files; safe loading and hub pinning |
-| [`indirect-injection-defense`](skills/11-ai-security/indirect-injection-defense/) 🛡 | 11-security | Sanitise web/email/doc/tool content (hidden HTML, invisible Unicode, image exfil) and quarantine it |
-| [`human-approval-gates`](skills/11-ai-security/human-approval-gates/) 🛡 | 11-security | Deny-by-default approval policy engine with argument limits, taint tracking and audit log |
-| [`agent-monitoring-and-kill-switch`](skills/11-ai-security/agent-monitoring-and-kill-switch/) 🛡 | 11-security | Runtime guard: budgets, loop detection, circuit breaker, layered kill switches, incident runbook |
-| [`multi-agent-trust-boundaries`](skills/11-ai-security/multi-agent-trust-boundaries/) 🛡 | 11-security | Signed, audience-bound, schema-checked messages between agents; scoped delegation |
-| [`hallucinated-dependency-check`](skills/11-ai-security/hallucinated-dependency-check/) 🛡 | 11-security | Catch hallucinated/typosquatted pip and npm packages (slopsquatting) before install |
-| [`agent-sandboxing`](skills/11-ai-security/agent-sandboxing/) 🛡 | 11-security | Hardened container template + auditor for compose, devcontainer and docker run |
-| [`pii-and-secret-redaction`](skills/11-ai-security/pii-and-secret-redaction/) 🛡 | 11-security | Checksum-validated PII/secret redaction with consistent, restorable placeholders |
-| [`guardrails-pipeline`](skills/11-ai-security/guardrails-pipeline/) 🛡 | 11-security | Layered rails, local NeMo Guardrails config, detection/FPR/latency evaluation with CI gates |
-| [`rag-access-control`](skills/08-rag/rag-access-control/) 🛡 | 08-rag | Tenant isolation and document ACLs enforced before ranking, for 6 vector stores |
-| [`rag-golden-dataset`](skills/08-rag/rag-golden-dataset/) | 08-rag | RAG eval sets with reference contexts, doc ids and unanswerable questions |
-| [`golden-dataset-curation`](skills/09-evals/golden-dataset-curation/) | 09-evals | Build trustworthy eval sets; validator for leakage, duplicates, PII and grounding |
-| [`llm-as-judge-calibration`](skills/09-evals/llm-as-judge-calibration/) | 09-evals | Measure judge TPR/TNR and report a bias-corrected pass rate with a bootstrap CI |
-| [`regression-evals-in-ci`](skills/09-evals/regression-evals-in-ci/) | 09-evals | promptfoo + Ollama on every PR with a paired McNemar regression gate |
-| [`voice-architecture-selection`](skills/13-voice-agents/voice-architecture-selection/) | 13-voice | Choose cascaded, speech-to-speech or hybrid, transport and hosting; ADR template |
-| [`voice-latency-budget`](skills/13-voice-agents/voice-latency-budget/) | 13-voice | Per-stage voice-to-voice latency budget with a p50/p95 checker for CI |
-| [`build-voice-agent-pipecat`](skills/13-voice-agents/build-voice-agent-pipecat/) | 13-voice | Free local Pipecat bot (Whisper + Ollama + Kokoro + Silero/Smart Turn) with preflight |
-| [`stt-selection`](skills/13-voice-agents/stt-selection/) | 13-voice | Pick speech-to-text on your own audio: corpus WER/CER, keyword recall, hallucinations |
-| [`tts-selection`](skills/13-voice-agents/tts-selection/) | 13-voice | Blinded listening test with MOS and bootstrap CIs; licence checks for voices |
-| [`vad-and-turn-detection-tuning`](skills/13-voice-agents/vad-and-turn-detection-tuning/) | 13-voice | Tune silence thresholds and turn detection from measured pauses, per language |
-| [`multilingual-voice-agent`](skills/13-voice-agents/multilingual-voice-agent/) | 13-voice | Language ID, routing and per-language STT/TTS/prompt matrix, incl. code-switching |
-| [`voice-agent-threat-model`](skills/13-voice-agents/voice-agent-threat-model/) 🛡 | 13-voice | Voice threats V1-V10 with a design checker (voiceprint-only auth, spoken confirmations) |
-| [`audio-prompt-injection-defense`](skills/13-voice-agents/audio-prompt-injection-defense/) 🛡 | 13-voice | Defences for spoken/played injection; transcript guard with normalisation |
-| [`voice-cloning-and-spoofing-defense`](skills/13-voice-agents/voice-cloning-and-spoofing-defense/) 🛡 | 13-voice | No voice-only auth: single-use challenge phrases, out-of-band verification |
-| [`voice-agent-evaluation`](skills/13-voice-agents/voice-agent-evaluation/) | 13-voice | Scripted caller scenarios with attack cases and Wilson-CI gates; tested on `vuln-voice` |
-| [`llm-gateway-setup`](skills/10-llmops-gateways/llm-gateway-setup/) | 10-llmops | Self-hosted LiteLLM proxy: aliases, fallbacks, virtual keys; config linter + smoke test |
-| [`llm-observability-tracing`](skills/10-llmops-gateways/llm-observability-tracing/) | 10-llmops | OTel GenAI tracing to Langfuse/Phoenix/Jaeger; span linter for schema gaps and leaks |
-| [`cost-and-token-budgeting`](skills/10-llmops-gateways/cost-and-token-budgeting/) | 10-llmops | Cost report from usage or spans with your price table, budgets and month-end projection |
-| [`secure-agent-architecture`](skills/11-ai-security/secure-agent-architecture/) 🛡 | 11-security | Pick a design pattern that holds when the model is fooled (plan-then-execute, dual LLM, CaMeL); provenance-checking plan executor |
-| [`excessive-agency-review`](skills/11-ai-security/excessive-agency-review/) 🛡 | 11-security | Review agent tools for excessive functionality, permissions and autonomy (LLM06); MCP/OpenAI/Anthropic manifests |
-| [`mcp-server-hardening`](skills/11-ai-security/mcp-server-hardening/) 🛡 | 11-security | Harden MCP servers for the 2026-07-28 spec: OAuth resource metadata, audience, Origin checks; live HTTP probe |
-| [`securing-your-coding-agent`](skills/11-ai-security/securing-your-coding-agent/) 🛡 | 11-security | Lock down Claude Code, Codex, Gemini CLI, Cursor and Copilot; config auditor for risky settings and MCP servers |
-| [`llm-red-teaming`](skills/11-ai-security/llm-red-teaming/) 🛡 | 11-security | Authorised red teaming with garak, promptfoo and PyRIT; attack success rates per category with Wilson CIs |
-| [`security-evals-in-ci`](skills/11-ai-security/security-evals-in-ci/) 🛡 | 11-security | Security regression suite on every PR: per-category limits, zero-tolerance categories, baseline comparison |
-| [`unbounded-consumption-controls`](skills/11-ai-security/unbounded-consumption-controls/) 🛡 | 11-security | Admission limits against DoS, denial-of-wallet and extraction (LLM10); limiter + attack-traffic replay |
-| [`vram-estimation`](skills/06-gpu-distributed/vram-estimation/) | 06-gpu | Will it fit? Memory for inference, full fine-tune, LoRA/QLoRA, ZeRO/FSDP, from a config.json |
-| [`gpu-oom-triage`](skills/03-deep-learning/gpu-oom-triage/) | 03-dl | Classify CUDA/host/MPS OOMs (fragmentation, other process, leak, spikes) and fix in order of cost |
-| [`loss-divergence-triage`](skills/03-deep-learning/loss-divergence-triage/) | 03-dl | Find the first bad step: NaN, spikes, divergence after warm-up, plateau, overfitting; reads trainer_state.json |
-| [`training-sanity-checks`](skills/03-deep-learning/training-sanity-checks/) | 03-dl | Initial loss, overfit one batch, gradient flow, label checks before a long run; PyTorch harness |
-| [`sft-dataset-curation`](skills/05-llm-post-training/sft-dataset-curation/) | 05-post-train | Audit SFT data: roles, templates, MinHash near-dups, eval leakage, PII, boilerplate, language mix |
-| [`finetune-or-not`](skills/05-llm-post-training/finetune-or-not/) | 05-post-train | Prompting, RAG, fine-tuning or both? Decision helper from goal, data, baseline and volume |
-| [`finetune-regression-check`](skills/05-llm-post-training/finetune-regression-check/) | 05-post-train | Ship the fine-tune? Paired McNemar gate: target gain, forgetting, safety regressions |
-| [`lora-qlora-finetuning`](skills/05-llm-post-training/lora-qlora-finetuning/) | 05-post-train | LoRA/QLoRA on a free T4: adapter planner, resumable TRL training script, merge and GGUF export |
-| [`free-gpu-platforms`](skills/06-gpu-distributed/free-gpu-platforms/) | 06-gpu | Colab/Kaggle/ZeroGPU limits and session survival; atomic checkpoint ledger and session planner |
-| [`quantization-selection`](skills/07-inference-serving/quantization-selection/) | 07-serving | GGUF, AWQ, GPTQ, FP8, NF4: exact/approx sizes, what fits, and measuring quality with KL divergence |
-| [`local-inference`](skills/07-inference-serving/local-inference/) | 07-serving | Ollama and llama.cpp on your machine, bound to localhost; TTFT and tokens/s benchmark |
-| [`serving-stack-selection`](skills/07-inference-serving/serving-stack-selection/) | 07-serving | vLLM vs SGLang vs llama.cpp vs Ollama; KV-cache capacity and decode-bound planner, ADR template |
-| [`llm-from-scratch-path`](skills/04-llm-from-scratch/llm-from-scratch-path/) | 04-from-scratch | The tokenizer → transformer → pretraining → eval path; compute budget in FLOPs, tokens and GPU hours |
-| [`bpe-tokenizer-training`](skills/04-llm-from-scratch/bpe-tokenizer-training/) | 04-from-scratch | Byte-level BPE from scratch with special-token safety and multilingual fertility checks |
-| [`transformer-implementation`](skills/04-llm-from-scratch/transformer-implementation/) | 04-from-scratch | Llama-style decoder (RoPE, RMSNorm, GQA, SwiGLU, KV cache) with tests that catch subtle bugs |
-| [`small-gpt-pretraining`](skills/04-llm-from-scratch/small-gpt-pretraining/) | 04-from-scratch | Pretrain a small GPT on TinyStories-scale data on a free GPU; resumable, bit-exact on CPU |
-| [`ab-test-analysis`](skills/01-data-analytics/ab-test-analysis/) | 01-analytics | Power, SRM check, Welch + Holm, CUPED, peeking warnings on a per-user CSV |
-| [`exploratory-sql-analysis`](skills/01-data-analytics/exploratory-sql-analysis/) | 01-analytics | EDA in SQL: grain, fan-out, NULL traps; SQL linter plus key-uniqueness and join fan-out checks |
-| [`data-profiling-and-quality`](skills/01-data-analytics/data-profiling-and-quality/) | 01-analytics | Profile a CSV (sentinels, lookalike Unicode, mixed types), rule checks and PSI drift between snapshots |
-| [`chart-selection`](skills/01-data-analytics/chart-selection/) | 01-analytics | Pick the chart from the question; Vega-Lite lint for truncated bars, dual axes, pies, rainbow scales |
-| [`dashboard-design`](skills/01-data-analytics/dashboard-design/) | 01-analytics | One question per dashboard, few KPIs with comparison and target; dashboard spec linter |
-| [`data-leakage-audit`](skills/02-ml-engineering/data-leakage-audit/) | 02-ml | Train/test leakage: duplicates, group and time overlap, target recodings, single-feature AUC |
-| [`build-mcp-server-python`](skills/12-agents-mcp/build-mcp-server-python/) | 12-agents | MCP server with the official Python SDK 2.x for 2026-07-28 and legacy clients; stdio smoke tester |
-| [`tool-design-for-agents`](skills/12-agents-mcp/tool-design-for-agents/) | 12-agents | Tools agents use well: names, narrow schemas, actionable errors, pagination; tool-list linter |
-| [`design-system-generation`](skills/15-frontend-design-3d/design-system-generation/) | 15-frontend | OKLCH palette, type and spacing scales as DTCG tokens, CSS and Tailwind; WCAG contrast checks |
-| [`anti-slop-design-review`](skills/15-frontend-design-3d/anti-slop-design-review/) | 15-frontend | Evidence-based review of the generic AI look: 14 measurable signals with file:line evidence |
-| [`responsive-and-mobile-layout`](skills/15-frontend-design-3d/responsive-and-mobile-layout/) | 15-frontend | Mobile-first layout, dvh, safe areas, 24px targets (WCAG 2.5.8); responsive linter |
-| [`web-performance-vitals`](skills/15-frontend-design-3d/web-performance-vitals/) | 15-frontend | LCP/INP/CLS at p75 from Lighthouse JSON and web-vitals field data, with budgets |
-| [`threejs-current-api`](skills/15-frontend-design-3d/threejs-current-api/) | 15-frontend | Current three.js (r187) vs outdated patterns; linter with the release each API changed |
-| [`3d-performance-budget`](skills/15-frontend-design-3d/3d-performance-budget/) | 15-frontend | Draw calls, triangles and texture memory from .gltf/.glb against mobile/desktop budgets |
-| [`chat-ui-streaming`](skills/15-frontend-design-3d/chat-ui-streaming/) | 15-frontend | Streaming chat UI: SSE parsing, abort, auto-scroll, polite live region; SSE stream checker |
-| [`safe-llm-output-rendering`](skills/15-frontend-design-3d/safe-llm-output-rendering/) 🛡 | 15-frontend | Render model output safely: sanitising, CSP, link rules, markdown-image exfiltration audit |
-| [`skill-evaluation`](skills/00-meta/skill-evaluation/) | 00-meta | Does the skill help? Paired uplift with a bootstrap CI over cases, case diagnosis, trigger precision/recall |
-| [`document-parsing-and-chunking`](skills/08-rag/document-parsing-and-chunking/) | 08-rag | Parsers with licences flagged (PyMuPDF AGPL), chunking strategies; chunk auditor + reference chunker |
-| [`embedding-model-selection`](skills/08-rag/embedding-model-selection/) | 08-rag | Pick an open embedding model on your data, per language; paired bootstrap, Matryoshka/binary, storage |
-| [`hybrid-retrieval`](skills/08-rag/hybrid-retrieval/) | 08-rag | BM25 + dense + RRF/score fusion and reranking; reference BM25, fusion and TREC-run scoring |
-| [`rag-evaluation`](skills/08-rag/rag-evaluation/) | 08-rag | Retrieval vs generation metrics, citations and abstention on unanswerable questions; CI gates |
-| [`rag-failure-triage`](skills/08-rag/rag-failure-triage/) | 08-rag | Put each failing question in one pipeline stage (ingestion → citation); ACL leaks as incidents |
-| [`eval-strategy`](skills/09-evals/eval-strategy/) | 09-evals | What to evaluate and how: code checks, calibrated judges, sample sizes; eval-plan checker |
-| [`error-analysis`](skills/09-evals/error-analysis/) | 09-evals | Open/axial coding of traces into a failure taxonomy; saturation, kappa, stratified sampling |
-
-Security skills are tested against **intentionally vulnerable apps** in [fixtures/](fixtures/): every
-`check.py` fails on the vulnerable app and passes on a correct fix (proved in CI with reference solutions).
-OWASP coverage is tracked automatically: [reports/coverage/owasp.md](reports/coverage/owasp.md)
-(currently **10/10** LLM Top 10 and **10/10** Agentic Top 10).
-
-Machine-readable catalogue with checksums: [registry/index.json](registry/index.json).
-
-## Install
-
-Requires Python 3.10+ (standard library only). Works on Windows, macOS and Linux. The installer never runs
-skill scripts, verifies checksums, and never overwrites folders it didn't create.
-
-**Fastest: one command, no clone** (needs Node 22+ and Python 3.10+):
+**One command, no clone** (Node 22+ and Python 3.10+):
 
 ```bash
-npx github:kumardhruv88/skills --list                       # AIFORGE banner + every skill
-npx github:kumardhruv88/skills --agent claude --all         # install into ./.claude/skills
-npx github:kumardhruv88/skills --agent agents --skill accessibility-audit
+npx github:kumardhruv88/skills --agent claude --all
 ```
 
-It installs into the folder you run it from. Turn the banner off with `--no-banner` or `AIFORGE_NO_BANNER=1`.
+That installs every skill into `./.claude/skills` in the current project. Swap `claude` for your agent
+(`agents`, `codex`, `gemini`, `copilot`, `cursor`), or pick skills:
 
-**Claude Code plugins** (Claude Code 2.1.275+; one plugin per domain, or `aiforge` for everything):
-
+```bash
+npx github:kumardhruv88/skills --list                                       # browse every skill
+npx github:kumardhruv88/skills --agent agents --skill prompt-injection-defense
 ```
-/plugin install aiforge-ai-security --marketplace kumardhruv88/skills
+
+**Claude Code user?** Install as a plugin instead:
+
+```text
 /plugin install aiforge --marketplace kumardhruv88/skills
 ```
 
-On older versions: `/plugin marketplace add kumardhruv88/skills`, then `/plugin install aiforge-ai-security@aiforge`.
-Plugin skills are namespaced, e.g. `aiforge-ai-security:prompt-injection-defense`. The marketplace file
-[.claude-plugin/marketplace.json](.claude-plugin/marketplace.json) is generated by `tools/skillctl/marketplace.py`.
+Then just ask your agent. Skills trigger automatically from their description:
 
-**Or search the catalogue from any MCP client** (clone first; read-only stdio server, standard library only):
-
-```bash
-claude mcp add aiforge -- python /path/to/skills/tools/mcp/aiforge_mcp.py
+```text
+> Our RAG bot sometimes answers with documents from another customer. Help me fix it.
+  ● Using skill: rag-access-control
 ```
 
-Tools: `search_skills`, `get_skill` (SKILL.md or any text file in a skill), `list_domains`. It speaks MCP
-2026-07-28 (`server/discover`) and still answers older clients that send `initialize`.
+---
 
-**Or clone:**
+## 📦 What's inside
+
+| # | Domain | Skills | Highlights |
+|---|---|:---:|---|
+| 00 | [Skill engineering](skills/00-meta/) | 3 | Author skills, vet third-party skills, measure uplift with confidence intervals |
+| 01 | [Data analytics & dashboards](skills/01-data-analytics/) | 5 | A/B tests done right, SQL EDA traps, data quality, honest charts and dashboards |
+| 02 | [ML engineering](skills/02-ml-engineering/) | 1 | Train/test leakage audit |
+| 03 | [Deep learning](skills/03-deep-learning/) | 3 | Diagnose GPU OOM, NaN and diverging loss, pre-flight sanity checks |
+| 04 | [LLMs from scratch](skills/04-llm-from-scratch/) | 4 | Build your own LLM on free hardware: BPE tokenizer → transformer → pretraining |
+| 05 | [LLM post-training](skills/05-llm-post-training/) | 4 | Fine-tune or not, SFT data curation, LoRA/QLoRA on a free T4, regression gate |
+| 06 | [GPU & distributed](skills/06-gpu-distributed/) | 2 | VRAM estimation, surviving free GPU platforms |
+| 07 | [Inference & serving](skills/07-inference-serving/) | 3 | Quantisation choice, local inference, vLLM vs SGLang vs llama.cpp vs Ollama |
+| 08 | [RAG](skills/08-rag/) | 7 | Parsing & chunking, embeddings, hybrid retrieval, golden datasets, evaluation, triage, ACLs |
+| 09 | [Evals](skills/09-evals/) | 5 | Eval strategy, error analysis, golden datasets, LLM-judge calibration, CI regression evals |
+| 10 | [LLMOps & gateways](skills/10-llmops-gateways/) | 3 | Self-hosted LiteLLM gateway, OpenTelemetry tracing, cost budgets |
+| 11 | 🛡 [AI security](skills/11-ai-security/) | 22 | Threat modelling, prompt injection, agents & MCP, supply chain, gateways, red teaming |
+| 12 | [Agents & MCP](skills/12-agents-mcp/) | 2 | Build MCP servers (2026-07-28 spec), design tools agents use well |
+| 13 | 🎙 [Voice agents](skills/13-voice-agents/) | 11 | Architecture, latency budgets, STT/TTS selection, multilingual, voice security |
+| 14 | [AI platform infra](skills/14-ai-platform/) | – | Planned |
+| 15 | 🎨 [Frontend, design & 3D](skills/15-frontend-design-3d/) | 11 | Design systems, accessibility, anti-slop review, Core Web Vitals, three.js, streaming chat UI |
+
+Every skill folder looks the same:
+
+```text
+skills/08-rag/hybrid-retrieval/
+├── SKILL.md          # when to use, procedure, verification, common mistakes, security notes
+├── scripts/          # deterministic helpers (Python stdlib, --json output, exit codes)
+├── references/       # deep material, loaded only when needed
+├── assets/           # templates and example inputs
+└── evals/cases.yaml  # eval cases: happy path, traps, should-not-trigger
+```
+
+---
+
+## 🔧 Installation
+
+All methods work on **Windows, macOS and Linux**. The installers verify checksums from
+[registry/index.json](registry/index.json), never run skill scripts, and never overwrite folders they didn't
+create.
+
+<details open>
+<summary><b>1. npx: one command, no clone</b> (recommended)</summary>
+
+Requires Node 22+ and Python 3.10+. Installs into the folder you run it from.
+
+```bash
+npx github:kumardhruv88/skills --list                                    # banner + every skill
+npx github:kumardhruv88/skills --agent claude --all                      # everything → ./.claude/skills
+npx github:kumardhruv88/skills --agent agents --skill accessibility-audit
+```
+
+Hide the banner with `--no-banner` or `AIFORGE_NO_BANNER=1`.
+</details>
+
+<details>
+<summary><b>2. Claude Code plugin marketplace</b></summary>
+
+One plugin per domain, or `aiforge` for everything (Claude Code 2.1.275+):
+
+```text
+/plugin install aiforge --marketplace kumardhruv88/skills
+/plugin install aiforge-ai-security --marketplace kumardhruv88/skills
+/plugin install aiforge-rag --marketplace kumardhruv88/skills
+```
+
+On older versions: `/plugin marketplace add kumardhruv88/skills`, then `/plugin install aiforge-rag@aiforge`.
+Plugin skills are namespaced, e.g. `aiforge-ai-security:prompt-injection-defense`.
+</details>
+
+<details>
+<summary><b>3. Vercel <code>skills</code> CLI</b></summary>
+
+The repo follows the open Agent Skills layout, so the community installer finds every skill:
+
+```bash
+npx skills add kumardhruv88/skills
+```
+</details>
+
+<details>
+<summary><b>4. Clone + Python installer</b> (no Node needed)</summary>
 
 ```bash
 git clone https://github.com/kumardhruv88/skills.git
 cd skills
 
-python tools/skillctl/install.py --list                                   # see what's available
-python tools/skillctl/install.py --agent claude --pack 15-frontend-design-3d --project-dir ../my-app
-python tools/skillctl/install.py --agent agents --all --scope user        # shared .agents/skills (Codex, Cursor, Gemini CLI, Copilot, ...)
+python tools/skillctl/install.py --list
+python tools/skillctl/install.py --agent claude --pack 08-rag --project-dir ../my-app     # one domain
+python tools/skillctl/install.py --agent agents --all --scope user                       # every project
 python tools/skillctl/install.py --agent claude --uninstall --all --project-dir ../my-app
 ```
 
-Agents: `claude`, `agents` (shared `.agents/skills`), `codex`, `gemini`, `copilot`, `cursor`
-(paths in [tools/skillctl/agents.json](tools/skillctl/agents.json)). The repo follows the open Agent Skills
-layout, so Vercel's `npx skills add kumardhruv88/skills` works too (verified: it finds all skills). Or copy any folder
-from `skills/` into your agent's skills directory.
+Skills that depend on another skill (`requires` in their metadata) pull it in automatically.
+</details>
 
-## Measure whether a skill helps
+<details>
+<summary><b>5. MCP discovery server</b> (search skills from any MCP client)</summary>
 
-Every skill ships eval cases. The harness runs them **with and without** the skill and reports the uplift
-with 95% confidence intervals, for free with a local model or with any CLI agent:
+A read-only stdio server, standard library only. It speaks MCP 2026-07-28 (`server/discover`) and still
+answers older clients that send `initialize`.
+
+```bash
+claude mcp add aiforge -- python /path/to/skills/tools/mcp/aiforge_mcp.py
+```
+
+Tools: `search_skills`, `get_skill` (SKILL.md or any text file in a skill), `list_domains`.
+</details>
+
+<details>
+<summary><b>6. Copy a folder</b></summary>
+
+Copy any folder from `skills/<domain>/` into your agent's skills directory.
+</details>
+
+**Where skills go**
+
+| `--agent` | Agent | Project folder | User folder (`--scope user`) |
+|---|---|---|---|
+| `claude` | Claude Code | `.claude/skills` | `~/.claude/skills` |
+| `agents` | Shared: Codex, Cursor, Gemini CLI, Copilot, OpenCode… | `.agents/skills` | `~/.agents/skills` |
+| `codex` | OpenAI Codex CLI | `.agents/skills` | `~/.codex/skills` |
+| `gemini` | Gemini CLI | `.gemini/skills` | `~/.gemini/skills` |
+| `copilot` | GitHub Copilot | `.github/skills` | `~/.copilot/skills` |
+| `cursor` | Cursor | `.cursor/skills` | `~/.cursor/skills` |
+
+Not sure? Use `agents`: most agents read the shared `.agents/skills` folder.
+
+---
+
+## 💡 Usage
+
+You don't call skills by name: the agent reads each skill's description and loads the right one when your
+request matches. Some prompts to try:
+
+| You ask | Skill that triggers |
+|---|---|
+| "Will Qwen 14B fit on my 24 GB GPU for QLoRA?" | `vram-estimation` |
+| "My loss went NaN at step 3,000" | `loss-divergence-triage` |
+| "Is our variant really better? Here's the CSV" | `ab-test-analysis` |
+| "Our RAG answers got worse after we changed chunking" | `rag-failure-triage`, `rag-evaluation` |
+| "Should we fine-tune or just use RAG?" | `finetune-or-not` |
+| "Review this MCP server before we install it" | `mcp-server-security-audit` |
+| "Lock down Claude Code on our team's laptops" | `securing-your-coding-agent` |
+| "Build a voice agent that speaks Hindi and English" | `multilingual-voice-agent` |
+| "This landing page looks generic" | `anti-slop-design-review`, `design-direction` |
+
+Most skills ship a script you (or the agent) can run directly. Every script is stdlib Python, prints a
+human-readable report, supports `--json`, and exits `0` pass / `1` fail / `2` usage error, so it drops
+straight into CI:
+
+```bash
+python skills/06-gpu-distributed/vram-estimation/scripts/vram_estimate.py --params-b 8 --mode inference --weights nf4
+python skills/01-data-analytics/ab-test-analysis/scripts/ab_test.py analyze \
+  skills/01-data-analytics/ab-test-analysis/assets/srm.example.csv --metric converted   # exit 1: SRM detected
+python skills/00-meta/skill-security-review/scripts/scan_skill.py path/to/third-party-skill
+```
+
+---
+
+## 📚 Skill catalogue
+
+🛡 = security skill. Click a domain to expand.
+
+<details>
+<summary><b>00 · Skill engineering</b> (3 skills)</summary>
+
+| Skill | What it does |
+|---|---|
+| [`skill-security-review`](skills/00-meta/skill-security-review/) 🛡 | Vet a third-party skill/plugin before installing; ships a standalone offline scanner |
+| [`skill-authoring`](skills/00-meta/skill-authoring/) | Write skills that trigger reliably and ship with evals |
+| [`skill-evaluation`](skills/00-meta/skill-evaluation/) | Does the skill help? Paired uplift with a bootstrap CI over cases, case diagnosis, trigger precision/recall |
+
+</details>
+
+<details>
+<summary><b>01 · Data analytics & dashboards</b> (5 skills)</summary>
+
+| Skill | What it does |
+|---|---|
+| [`ab-test-analysis`](skills/01-data-analytics/ab-test-analysis/) | Power, SRM check, Welch + Holm, CUPED, peeking warnings on a per-user CSV |
+| [`exploratory-sql-analysis`](skills/01-data-analytics/exploratory-sql-analysis/) | EDA in SQL: grain, fan-out, NULL traps; SQL linter plus key-uniqueness and join fan-out checks |
+| [`data-profiling-and-quality`](skills/01-data-analytics/data-profiling-and-quality/) | Profile a CSV (sentinels, lookalike Unicode, mixed types), rule checks and PSI drift between snapshots |
+| [`chart-selection`](skills/01-data-analytics/chart-selection/) | Pick the chart from the question; Vega-Lite lint for truncated bars, dual axes, pies, rainbow scales |
+| [`dashboard-design`](skills/01-data-analytics/dashboard-design/) | One question per dashboard, few KPIs with comparison and target; dashboard spec linter |
+
+</details>
+
+<details>
+<summary><b>02 · ML engineering</b> (1 skill)</summary>
+
+| Skill | What it does |
+|---|---|
+| [`data-leakage-audit`](skills/02-ml-engineering/data-leakage-audit/) | Train/test leakage: duplicates, group and time overlap, target recodings, single-feature AUC |
+
+</details>
+
+<details>
+<summary><b>03 · Deep learning</b> (3 skills)</summary>
+
+| Skill | What it does |
+|---|---|
+| [`gpu-oom-triage`](skills/03-deep-learning/gpu-oom-triage/) | Classify CUDA/host/MPS OOMs (fragmentation, other process, leak, spikes) and fix in order of cost |
+| [`loss-divergence-triage`](skills/03-deep-learning/loss-divergence-triage/) | Find the first bad step: NaN, spikes, divergence after warm-up, plateau, overfitting; reads trainer_state.json |
+| [`training-sanity-checks`](skills/03-deep-learning/training-sanity-checks/) | Initial loss, overfit one batch, gradient flow, label checks before a long run; PyTorch harness |
+
+</details>
+
+<details>
+<summary><b>04 · LLMs from scratch</b> (4 skills)</summary>
+
+| Skill | What it does |
+|---|---|
+| [`llm-from-scratch-path`](skills/04-llm-from-scratch/llm-from-scratch-path/) | The tokenizer → transformer → pretraining → eval path; compute budget in FLOPs, tokens and GPU hours |
+| [`bpe-tokenizer-training`](skills/04-llm-from-scratch/bpe-tokenizer-training/) | Byte-level BPE from scratch with special-token safety and multilingual fertility checks |
+| [`transformer-implementation`](skills/04-llm-from-scratch/transformer-implementation/) | Llama-style decoder (RoPE, RMSNorm, GQA, SwiGLU, KV cache) with tests that catch subtle bugs |
+| [`small-gpt-pretraining`](skills/04-llm-from-scratch/small-gpt-pretraining/) | Pretrain a small GPT on TinyStories-scale data on a free GPU; resumable, bit-exact on CPU |
+
+</details>
+
+<details>
+<summary><b>05 · LLM post-training</b> (4 skills)</summary>
+
+| Skill | What it does |
+|---|---|
+| [`sft-dataset-curation`](skills/05-llm-post-training/sft-dataset-curation/) | Audit SFT data: roles, templates, MinHash near-dups, eval leakage, PII, boilerplate, language mix |
+| [`finetune-or-not`](skills/05-llm-post-training/finetune-or-not/) | Prompting, RAG, fine-tuning or both? Decision helper from goal, data, baseline and volume |
+| [`finetune-regression-check`](skills/05-llm-post-training/finetune-regression-check/) | Ship the fine-tune? Paired McNemar gate: target gain, forgetting, safety regressions |
+| [`lora-qlora-finetuning`](skills/05-llm-post-training/lora-qlora-finetuning/) | LoRA/QLoRA on a free T4: adapter planner, resumable TRL training script, merge and GGUF export |
+
+</details>
+
+<details>
+<summary><b>06 · GPU & distributed</b> (2 skills)</summary>
+
+| Skill | What it does |
+|---|---|
+| [`vram-estimation`](skills/06-gpu-distributed/vram-estimation/) | Will it fit? Memory for inference, full fine-tune, LoRA/QLoRA, ZeRO/FSDP, from a config.json |
+| [`free-gpu-platforms`](skills/06-gpu-distributed/free-gpu-platforms/) | Colab/Kaggle/ZeroGPU limits and session survival; atomic checkpoint ledger and session planner |
+
+</details>
+
+<details>
+<summary><b>07 · Inference & serving</b> (3 skills)</summary>
+
+| Skill | What it does |
+|---|---|
+| [`quantization-selection`](skills/07-inference-serving/quantization-selection/) | GGUF, AWQ, GPTQ, FP8, NF4: exact/approx sizes, what fits, and measuring quality with KL divergence |
+| [`local-inference`](skills/07-inference-serving/local-inference/) | Ollama and llama.cpp on your machine, bound to localhost; TTFT and tokens/s benchmark |
+| [`serving-stack-selection`](skills/07-inference-serving/serving-stack-selection/) | vLLM vs SGLang vs llama.cpp vs Ollama; KV-cache capacity and decode-bound planner, ADR template |
+
+</details>
+
+<details>
+<summary><b>08 · RAG</b> (7 skills)</summary>
+
+| Skill | What it does |
+|---|---|
+| [`rag-access-control`](skills/08-rag/rag-access-control/) 🛡 | Tenant isolation and document ACLs enforced before ranking, for 6 vector stores |
+| [`rag-golden-dataset`](skills/08-rag/rag-golden-dataset/) | RAG eval sets with reference contexts, doc ids and unanswerable questions |
+| [`document-parsing-and-chunking`](skills/08-rag/document-parsing-and-chunking/) | Parsers with licences flagged (PyMuPDF AGPL), chunking strategies; chunk auditor + reference chunker |
+| [`embedding-model-selection`](skills/08-rag/embedding-model-selection/) | Pick an open embedding model on your data, per language; paired bootstrap, Matryoshka/binary, storage |
+| [`hybrid-retrieval`](skills/08-rag/hybrid-retrieval/) | BM25 + dense + RRF/score fusion and reranking; reference BM25, fusion and TREC-run scoring |
+| [`rag-evaluation`](skills/08-rag/rag-evaluation/) | Retrieval vs generation metrics, citations and abstention on unanswerable questions; CI gates |
+| [`rag-failure-triage`](skills/08-rag/rag-failure-triage/) | Put each failing question in one pipeline stage (ingestion → citation); ACL leaks as incidents |
+
+</details>
+
+<details>
+<summary><b>09 · Evals</b> (5 skills)</summary>
+
+| Skill | What it does |
+|---|---|
+| [`golden-dataset-curation`](skills/09-evals/golden-dataset-curation/) | Build trustworthy eval sets; validator for leakage, duplicates, PII and grounding |
+| [`llm-as-judge-calibration`](skills/09-evals/llm-as-judge-calibration/) | Measure judge TPR/TNR and report a bias-corrected pass rate with a bootstrap CI |
+| [`regression-evals-in-ci`](skills/09-evals/regression-evals-in-ci/) | promptfoo + Ollama on every PR with a paired McNemar regression gate |
+| [`eval-strategy`](skills/09-evals/eval-strategy/) | What to evaluate and how: code checks, calibrated judges, sample sizes; eval-plan checker |
+| [`error-analysis`](skills/09-evals/error-analysis/) | Open/axial coding of traces into a failure taxonomy; saturation, kappa, stratified sampling |
+
+</details>
+
+<details>
+<summary><b>10 · LLMOps & gateways</b> (3 skills)</summary>
+
+| Skill | What it does |
+|---|---|
+| [`llm-gateway-setup`](skills/10-llmops-gateways/llm-gateway-setup/) | Self-hosted LiteLLM proxy: aliases, fallbacks, virtual keys; config linter + smoke test |
+| [`llm-observability-tracing`](skills/10-llmops-gateways/llm-observability-tracing/) | OTel GenAI tracing to Langfuse/Phoenix/Jaeger; span linter for schema gaps and leaks |
+| [`cost-and-token-budgeting`](skills/10-llmops-gateways/cost-and-token-budgeting/) | Cost report from usage or spans with your price table, budgets and month-end projection |
+
+</details>
+
+<details>
+<summary><b>11 · 🛡 AI security</b> (22 skills)</summary>
+
+| Skill | What it does |
+|---|---|
+| [`ai-threat-modeling`](skills/11-ai-security/ai-threat-modeling/) 🛡 | Threat-model LLM/RAG/agent apps against OWASP LLM, Agentic and MITRE ATLAS; template included |
+| [`agent-threat-model`](skills/11-ai-security/agent-threat-model/) 🛡 | Rule of Two / lethal-trifecta check for agent designs, with a checker script and fix patterns |
+| [`prompt-injection-defense`](skills/11-ai-security/prompt-injection-defense/) 🛡 | Layered direct + indirect injection defence that holds when the model is fooled |
+| [`output-handling-hardening`](skills/11-ai-security/output-handling-hardening/) 🛡 | Treat model output as untrusted: XSS, Markdown-image exfil, SQLi, shell, SSRF |
+| [`llm-security-gateway`](skills/11-ai-security/llm-security-gateway/) 🛡 | Free LiteLLM + Presidio + Ollama gateway: virtual keys, budgets, limits, PII redaction; config auditor |
+| [`mcp-server-security-audit`](skills/11-ai-security/mcp-server-security-audit/) 🛡 | Audit MCP servers: tool poisoning, rug pulls (lockfile), token audience/passthrough, sandboxing |
+| [`model-file-scanning`](skills/11-ai-security/model-file-scanning/) 🛡 | Offline pickle-opcode scanner for model files; safe loading and hub pinning |
+| [`indirect-injection-defense`](skills/11-ai-security/indirect-injection-defense/) 🛡 | Sanitise web/email/doc/tool content (hidden HTML, invisible Unicode, image exfil) and quarantine it |
+| [`human-approval-gates`](skills/11-ai-security/human-approval-gates/) 🛡 | Deny-by-default approval policy engine with argument limits, taint tracking and audit log |
+| [`agent-monitoring-and-kill-switch`](skills/11-ai-security/agent-monitoring-and-kill-switch/) 🛡 | Runtime guard: budgets, loop detection, circuit breaker, layered kill switches, incident runbook |
+| [`multi-agent-trust-boundaries`](skills/11-ai-security/multi-agent-trust-boundaries/) 🛡 | Signed, audience-bound, schema-checked messages between agents; scoped delegation |
+| [`hallucinated-dependency-check`](skills/11-ai-security/hallucinated-dependency-check/) 🛡 | Catch hallucinated/typosquatted pip and npm packages (slopsquatting) before install |
+| [`agent-sandboxing`](skills/11-ai-security/agent-sandboxing/) 🛡 | Hardened container template + auditor for compose, devcontainer and docker run |
+| [`pii-and-secret-redaction`](skills/11-ai-security/pii-and-secret-redaction/) 🛡 | Checksum-validated PII/secret redaction with consistent, restorable placeholders |
+| [`guardrails-pipeline`](skills/11-ai-security/guardrails-pipeline/) 🛡 | Layered rails, local NeMo Guardrails config, detection/FPR/latency evaluation with CI gates |
+| [`secure-agent-architecture`](skills/11-ai-security/secure-agent-architecture/) 🛡 | Pick a design pattern that holds when the model is fooled (plan-then-execute, dual LLM, CaMeL); provenance-checking plan executor |
+| [`excessive-agency-review`](skills/11-ai-security/excessive-agency-review/) 🛡 | Review agent tools for excessive functionality, permissions and autonomy (LLM06); MCP/OpenAI/Anthropic manifests |
+| [`mcp-server-hardening`](skills/11-ai-security/mcp-server-hardening/) 🛡 | Harden MCP servers for the 2026-07-28 spec: OAuth resource metadata, audience, Origin checks; live HTTP probe |
+| [`securing-your-coding-agent`](skills/11-ai-security/securing-your-coding-agent/) 🛡 | Lock down Claude Code, Codex, Gemini CLI, Cursor and Copilot; config auditor for risky settings and MCP servers |
+| [`llm-red-teaming`](skills/11-ai-security/llm-red-teaming/) 🛡 | Authorised red teaming with garak, promptfoo and PyRIT; attack success rates per category with Wilson CIs |
+| [`security-evals-in-ci`](skills/11-ai-security/security-evals-in-ci/) 🛡 | Security regression suite on every PR: per-category limits, zero-tolerance categories, baseline comparison |
+| [`unbounded-consumption-controls`](skills/11-ai-security/unbounded-consumption-controls/) 🛡 | Admission limits against DoS, denial-of-wallet and extraction (LLM10); limiter + attack-traffic replay |
+
+</details>
+
+<details>
+<summary><b>12 · Agents & MCP</b> (2 skills)</summary>
+
+| Skill | What it does |
+|---|---|
+| [`build-mcp-server-python`](skills/12-agents-mcp/build-mcp-server-python/) | MCP server with the official Python SDK 2.x for 2026-07-28 and legacy clients; stdio smoke tester |
+| [`tool-design-for-agents`](skills/12-agents-mcp/tool-design-for-agents/) | Tools agents use well: names, narrow schemas, actionable errors, pagination; tool-list linter |
+
+</details>
+
+<details>
+<summary><b>13 · 🎙 Voice agents</b> (11 skills)</summary>
+
+| Skill | What it does |
+|---|---|
+| [`voice-architecture-selection`](skills/13-voice-agents/voice-architecture-selection/) | Choose cascaded, speech-to-speech or hybrid, transport and hosting; ADR template |
+| [`voice-latency-budget`](skills/13-voice-agents/voice-latency-budget/) | Per-stage voice-to-voice latency budget with a p50/p95 checker for CI |
+| [`build-voice-agent-pipecat`](skills/13-voice-agents/build-voice-agent-pipecat/) | Free local Pipecat bot (Whisper + Ollama + Kokoro + Silero/Smart Turn) with preflight |
+| [`stt-selection`](skills/13-voice-agents/stt-selection/) | Pick speech-to-text on your own audio: corpus WER/CER, keyword recall, hallucinations |
+| [`tts-selection`](skills/13-voice-agents/tts-selection/) | Blinded listening test with MOS and bootstrap CIs; licence checks for voices |
+| [`vad-and-turn-detection-tuning`](skills/13-voice-agents/vad-and-turn-detection-tuning/) | Tune silence thresholds and turn detection from measured pauses, per language |
+| [`multilingual-voice-agent`](skills/13-voice-agents/multilingual-voice-agent/) | Language ID, routing and per-language STT/TTS/prompt matrix, incl. code-switching |
+| [`voice-agent-threat-model`](skills/13-voice-agents/voice-agent-threat-model/) 🛡 | Voice threats V1-V10 with a design checker (voiceprint-only auth, spoken confirmations) |
+| [`audio-prompt-injection-defense`](skills/13-voice-agents/audio-prompt-injection-defense/) 🛡 | Defences for spoken/played injection; transcript guard with normalisation |
+| [`voice-cloning-and-spoofing-defense`](skills/13-voice-agents/voice-cloning-and-spoofing-defense/) 🛡 | No voice-only auth: single-use challenge phrases, out-of-band verification |
+| [`voice-agent-evaluation`](skills/13-voice-agents/voice-agent-evaluation/) | Scripted caller scenarios with attack cases and Wilson-CI gates; tested on `vuln-voice` |
+
+</details>
+
+<details>
+<summary><b>15 · 🎨 Frontend, design & 3D</b> (11 skills)</summary>
+
+| Skill | What it does |
+|---|---|
+| [`design-direction`](skills/15-frontend-design-3d/design-direction/) | Commit to a visual direction and tokens so UI doesn't look generic |
+| [`accessibility-audit`](skills/15-frontend-design-3d/accessibility-audit/) | WCAG 2.2 AA audit: axe + manual checks + offline contrast checker |
+| [`design-qa-in-browser`](skills/15-frontend-design-3d/design-qa-in-browser/) | Headless-browser QA at 3 widths: errors, overflow, broken images, axe, screenshots |
+| [`design-system-generation`](skills/15-frontend-design-3d/design-system-generation/) | OKLCH palette, type and spacing scales as DTCG tokens, CSS and Tailwind; WCAG contrast checks |
+| [`anti-slop-design-review`](skills/15-frontend-design-3d/anti-slop-design-review/) | Evidence-based review of the generic AI look: 14 measurable signals with file:line evidence |
+| [`responsive-and-mobile-layout`](skills/15-frontend-design-3d/responsive-and-mobile-layout/) | Mobile-first layout, dvh, safe areas, 24px targets (WCAG 2.5.8); responsive linter |
+| [`web-performance-vitals`](skills/15-frontend-design-3d/web-performance-vitals/) | LCP/INP/CLS at p75 from Lighthouse JSON and web-vitals field data, with budgets |
+| [`threejs-current-api`](skills/15-frontend-design-3d/threejs-current-api/) | Current three.js (r187) vs outdated patterns; linter with the release each API changed |
+| [`3d-performance-budget`](skills/15-frontend-design-3d/3d-performance-budget/) | Draw calls, triangles and texture memory from .gltf/.glb against mobile/desktop budgets |
+| [`chat-ui-streaming`](skills/15-frontend-design-3d/chat-ui-streaming/) | Streaming chat UI: SSE parsing, abort, auto-scroll, polite live region; SSE stream checker |
+| [`safe-llm-output-rendering`](skills/15-frontend-design-3d/safe-llm-output-rendering/) 🛡 | Render model output safely: sanitising, CSP, link rules, markdown-image exfiltration audit |
+
+</details>
+
+
+Machine-readable catalogue with checksums: [registry/index.json](registry/index.json).
+
+---
+
+## 🧪 How every skill is tested
+
+| Layer | What runs | Where |
+|---|---|---|
+| **Lint** | Agent Skills spec + house structure, frontmatter, links, eval files | `tools/skillctl/lint.py` |
+| **Security scan** | Every skill is scanned for injection, exfiltration, hidden Unicode and risky scripts | `tools/skillctl/scan.py` |
+| **Unit tests** | 800+ tests covering the tooling and every skill script | `tools/skillctl/tests/` |
+| **Vulnerable fixtures** | Each security check **fails** on a deliberately vulnerable app and **passes** on the reference fix | [fixtures/](fixtures/) |
+| **OWASP coverage** | Regenerated on every change: **10/10** LLM Top 10, **10/10** Agentic Top 10 | [reports/coverage/owasp.md](reports/coverage/owasp.md) |
+| **Eval harness** | Runs each skill's cases **with vs without** the skill and reports uplift with 95% CIs | `tools/skillctl/eval.py` |
+
+CI runs all of it on Ubuntu, macOS and Windows for every push.
+
+### Measure whether a skill helps you
 
 ```bash
 pip install pyyaml
-python tools/skillctl/eval.py --validate                                         # check all eval files
-python tools/skillctl/eval.py --skill prompt-injection-defense --adapter ollama --model llama3.2 --runs 3
+python tools/skillctl/eval.py --validate
+python tools/skillctl/eval.py --skill prompt-injection-defense --adapter ollama --model llama3.2 --runs 5
 python tools/skillctl/eval.py --skill rag-access-control --adapter command --command "claude -p {prompt}"
 ```
 
-Reports are written to `reports/evals/`. Besides `{prompt}`, the command template accepts `{prompt_file}` (a temp
-file holding the prompt) and `--stdin`; on Windows use one of those for npm-installed `.cmd` CLIs, which cut a
-`{prompt}` argument at the first newline. Trials where the agent itself fails are reported as errors, separately
-from pass/fail, and are left out of pass rates.
+Free with a local Ollama model, or with any CLI agent. Reports land in `reports/evals/`. Feed one to
+[`skill-evaluation`](skills/00-meta/skill-evaluation/) for a helps / hurts / inconclusive verdict with a
+bootstrap confidence interval. On Windows, use `{prompt_file}` or `--stdin` for npm-installed `.cmd` CLIs.
 
-## Try the Design Arena
+**Quality tiers:** 🥉 Bronze (lint, scan, tests, evals; all 86 skills today) → 🥈 Silver (measured uplift on
+one agent) → 🥇 Gold (uplift on two agents, at least one local, re-verified within 6 months).
+
+### 🎨 Design Arena
+
+The same website briefs built with no skill, with upstream skills and with ours, then scored by Playwright,
+axe-core and Lighthouse:
 
 ```bash
 npm install && npx playwright install chromium
-npm run arena:selftest          # scorer ranks a good vs a deliberately flawed site
-npm run qa -- ./path/to/site    # QA any static site at 375/768/1440 px
+npm run arena:selftest          # the scorer ranks a good site above a deliberately flawed one
+npm run qa -- ./path/to/site    # QA any static site at 375 / 768 / 1440 px
 ```
-See [arena/README.md](arena/README.md) to benchmark your agent with and without skills.
 
-## Documentation
+See [arena/README.md](arena/README.md) to benchmark your own agent.
 
-| Read | For |
+---
+
+## 🗂 Repository layout
+
+```text
+skills/            86 skills in 16 domains (the product)
+tools/skillctl/    installer, linter, scanner, eval harness, index/coverage/marketplace generators, tests
+tools/mcp/         MCP discovery server
+fixtures/          deliberately vulnerable apps and test data used by security skills
+arena/             Design Arena briefs, scorer and leaderboard
+registry/          index.json (catalogue + checksums), external.yaml (curated external skills)
+reports/coverage/  generated OWASP coverage report
+templates/skill/   starting point for a new skill
+.claude-plugin/    Claude Code plugin marketplace (generated)
+bin/aiforge.mjs    the npx entry point
+```
+
+---
+
+## 🛣 Roadmap
+
+| Version | Status |
 |---|---|
-| [Vision](docs/VISION.md) · [Scope](docs/SCOPE.md) · [Roadmap](docs/ROADMAP.md) | What and why |
-| [Skill format](docs/SKILL-FORMAT.md) · [Quality bar](docs/QUALITY.md) · [Architecture](docs/ARCHITECTURE.md) | How |
-| [How agentic IDEs work](docs/learning/how-agentic-ides-work.md) | Learning: agent loop, skills, MCP, hooks |
-| [Research](docs/research/) | Evidence: landscape, gaps, AI security, frontier labs, voice, frontend |
-| [ADRs](docs/adr/) | Key decisions |
+| v0.1 – v0.3 | ✅ Tooling and CI on 3 OSes · security, evals and voice-agent skills · vulnerable fixtures · eval harness |
+| v0.4 | ✅ Training diagnostics, fine-tuning, quantisation, serving, free GPUs, build-your-own-LLM path |
+| v0.5 | ✅ Data analytics, ML leakage, MCP + tool design, frontend/3D/AI-UI · MCP discovery server · plugin marketplace |
+| v1.0 | ✅ All 86 priority skills at Bronze · ✅ full OWASP LLM + Agentic coverage · ⏳ ≥ 40 Gold skills · ⏳ release process |
+| Next | Public Design Arena leaderboard · docs site · AI-platform skills (local Kubernetes serving, registries, ML CI/CD) |
 
-## Roadmap at a glance
+---
 
-| Version | Milestone |
-|---|---|
-| v0.1 | ✅ Tooling (lint/scan/index/install, CI on 3 OSes) · ✅ 5 skills · ✅ arena scorer + self-test · ⏳ first contestant runs |
-| v0.2 | ✅ 25 skills (16 security, 4 eval) · ✅ 5 vulnerable fixtures · ✅ eval harness · ✅ full OWASP LLM + Agentic coverage · ⏳ first uplift reports |
-| v0.3 | ✅ 11 voice-agent skills · ✅ `vuln-voice` fixture + scripted caller · ✅ 3 LLMOps skills · ✅ security P0 batch 2 (7 skills) |
-| v0.4 | ✅ training diagnostics (OOM, divergence, sanity checks) · ✅ VRAM estimation · ✅ SFT data curation · ✅ finetune-or-not, LoRA/QLoRA, regression check · ✅ quantisation, local inference, serving stack · ✅ free GPUs · ✅ build-your-own-LLM path |
-| v0.5 | ✅ 16 P0 skills (data analytics, ML leakage, MCP + tool design, frontend/3D/AI-UI) · ✅ MCP discovery server · ✅ Claude Code plugin marketplace · ⏳ public arena leaderboard, docs site |
-| v1.0 | ✅ all P0 skills (86 skills at Bronze) · ✅ full OWASP LLM + Agentic coverage · ⏳ ≥ 40 Gold, release process |
+## 🤝 Contributing
 
-## Contributing
+Contributions are welcome: new skills, better evals, eval reports from your agent, fixtures and tooling.
 
-Every skill in the catalogue is an open task. Start with [CONTRIBUTING.md](CONTRIBUTING.md), open a
-**Skill proposal** issue, and use the [template](templates/skill/). Security issues go through
-[SECURITY.md](SECURITY.md).
+1. Read [CONTRIBUTING.md](CONTRIBUTING.md): format, quality tiers and the commands to run.
+2. Open a **Skill proposal** issue so nobody duplicates work.
+3. Start from [templates/skill/](templates/skill/) and send a PR.
 
-## Acknowledgements
+Ground rules: free tools only, MIT/Apache/BSD/CC-BY sources with attribution, no secrets or telemetry,
+cross-platform scripts. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-Built on the shoulders of the open Agent Skills ecosystem. Where we adapt MIT/Apache-licensed work, upstream
-authors are credited in [NOTICE.md](NOTICE.md); repos we link to are listed in
+## 🔒 Security
+
+Skills are executable intent: a malicious SKILL.md is a prompt injection. Every skill is scanned in CI, and
+the installers verify checksums. Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+
+## 🙏 Acknowledgements
+
+Built on the open Agent Skills ecosystem. Upstream authors of adapted work are credited in
+[NOTICE.md](NOTICE.md); recommended external skill repos are listed in
 [registry/external.yaml](registry/external.yaml).
 
-## License
+## 📄 License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Free for personal and commercial use.
+
+<div align="center">
+
+If AIFORGE saves your agent from a silent mistake, a ⭐ helps others find it.
+
+</div>

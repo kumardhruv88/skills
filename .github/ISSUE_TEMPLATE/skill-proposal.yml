@@ -1,5 +1,5 @@
 name: Skill proposal
-description: Propose a new skill (check docs/CATALOG.md first)
+description: Propose a new skill (check the README catalogue first)
 labels: ["skill-proposal", "triage"]
 body:
   - type: input
@@ -36,7 +36,7 @@ body:
     attributes:
       label: Checklist
       options:
-        - label: It is in scope per docs/SCOPE.md
+        - label: It is in scope (AI engineering, free tools only, see CONTRIBUTING.md)
           required: true
         - label: It encodes judgment, not just API documentation
           required: true

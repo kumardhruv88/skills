@@ -20,6 +20,6 @@ religion, or sexual identity and orientation.
 
 ## Enforcement
 Report incidents privately to the maintainers through GitHub (a private security advisory, or a direct
-message to a maintainer listed in [GOVERNANCE.md](GOVERNANCE.md)). Reports are handled confidentially.
+message to the repository owner, @kumardhruv88 on GitHub). Reports are handled confidentially.
 Maintainers may remove content and restrict or ban participants, following the Contributor Covenant 2.1
 enforcement guidelines.

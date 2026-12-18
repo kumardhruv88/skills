@@ -108,8 +108,7 @@ def render(skills):
         "",
     ]
     tail = ["", "## Open gaps", ""] + ([f"- {g}" for g in gaps] or ["- none"]) + [
-        "", "Want to close a gap? See [CONTRIBUTING.md](../../CONTRIBUTING.md) and the planned skills in "
-        "[docs/CATALOG.md](../../docs/CATALOG.md).", ""]
+        "", "Want to close a gap? See [CONTRIBUTING.md](../../CONTRIBUTING.md).", ""]
     return "\n".join(head) + llm + "\n" + asi + "\n" + "\n".join(atlas_rows) + "\n" + "\n".join(tail)
 
 

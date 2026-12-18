@@ -90,5 +90,5 @@ Skills earn their place by encoding judgment: ordering, decision rules, diagnosi
 
 ## References
 - [references/description-patterns.md](references/description-patterns.md): good and bad descriptions.
-- This repo: `docs/SKILL-FORMAT.md`, `docs/QUALITY.md`, `templates/skill/`.
+- This repo: `CONTRIBUTING.md` (format, quality tiers, review checklist) and `templates/skill/`.
 - Agent Skills specification: https://agentskills.io/specification

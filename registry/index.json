@@ -24,7 +24,7 @@
       "verified": "2026-12-18",
       "description": "Write a new agent skill (SKILL.md folder) that triggers reliably, encodes real judgment and ships with eval cases, following the open Agent Skills spec. Use when the user wants to create, improve or review a skill, turn a workflow or runbook into a skill, fix a skill that never triggers or triggers too often, or contribute a skill to this repo.",
       "files": 2,
-      "sha256": "9c6343d590ede6bb16c3251f71e1031b01e314be8bd5acd6d5101599a5bd1eaa"
+      "sha256": "cec5661f628bb5a277c2cc196954f21233374561bf9cfd6d3b54be6e1b5fd9e3"
     },
     {
       "name": "skill-evaluation",
@@ -2393,7 +2393,7 @@
       "verified": "2026-12-18",
       "description": "Choose and commit to a deliberate visual direction (purpose, tone, type, colour, layout, motion) BEFORE writing UI code, then turn it into design tokens, so websites and apps don't look generic or \"AI-generated\". Use when the user asks to build or redesign a landing page, website, portfolio, dashboard or app UI, says it \"looks generic/boring/AI-made\", or wants it to look professional, premium or distinctive.",
       "files": 3,
-      "sha256": "0c383f19dae307846bb2cd525053daa28ecfd1cb060efc12d1a3fde88b542708"
+      "sha256": "0938091d3e1cd9ec424b72e6fe32d1345026ffbc5b76a202cc5ac1e2f0f7111e"
     },
     {
       "name": "design-qa-in-browser",

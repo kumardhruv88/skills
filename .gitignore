@@ -41,3 +41,8 @@ Thumbs.db
 # QA / arena outputs
 qa-report/
 reports/arena/*/screenshots/
+
+# Internal planning notes: kept locally, not published
+docs/
+GOVERNANCE.md
+workflows/
