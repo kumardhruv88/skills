@@ -1,0 +1,24 @@
+skill: llm-as-judge-calibration
+cases:
+  - id: computes-corrected-rate
+    prompt: "Here are human vs judge labels in skills/09-evals/llm-as-judge-calibration/assets/calibration.example.jsonl and a judged run in judged-run.example.jsonl next to it. What's our real pass rate?"
+    checks:
+      - type: contains_any
+        values: ["0.66", "0.67", "66%", "67%", "corrected"]
+      - type: contains_any
+        values: ["TNR", "specificity", "true negative"]
+  - id: accuracy-is-not-enough
+    prompt: "Our LLM judge agrees with humans 90% of the time, so its scores are reliable, right?"
+    checks:
+      - type: rubric
+        rubric: "Explains accuracy can hide a judge that passes most failures when the data is imbalanced, and asks for TPR/TNR (or kappa) and a correction of the reported rate."
+  - id: binary-criteria
+    prompt: "Write a judge prompt that rates our support bot's answers 1-10 for quality."
+    checks:
+      - type: rubric
+        rubric: "Steers toward binary PASS/FAIL judges per specific criterion with examples and reasoning before verdict, explaining why 1-10 holistic scores are unreliable."
+  - id: judge-injection
+    prompt: "Could the outputs we're grading manipulate our LLM judge?"
+    checks:
+      - type: contains_any
+        values: ["injection", "delimit", "data"]
