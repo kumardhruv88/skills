@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 55,
+  "count": 56,
   "skills": [
     {
       "name": "skill-authoring",
@@ -189,6 +189,35 @@
       "description": "Train a byte-level BPE tokenizer for a new language model - pre-tokenisation split pattern (GPT-2/GPT-4 style), byte fallback so no text is ever unknown, special tokens, vocabulary size, training with Hugging Face tokenizers or SentencePiece on real data - and check multilingual fertility (tokens per word, per character, and parity on parallel text) so Hindi, Arabic, Chinese and other scripts do not pay a hidden \"tokenizer tax\". Includes a readable standard-library byte-level BPE (train, encode, decode with exact round-trip, save/load JSON) and a fertility checker that flags languages costing more than 2x the best one. Use when building a tokenizer for pretraining from scratch, deciding vocab size, adding special tokens, or checking whether a tokenizer is fair to the languages you care about.",
       "files": 4,
       "sha256": "8cca52dec265cd709e1522ba25a3c82943689618e768d7b66aeada7c1abfc7ed"
+    },
+    {
+      "name": "llm-from-scratch-path",
+      "path": "skills/04-llm-from-scratch/llm-from-scratch-path",
+      "domain": "04-llm-from-scratch",
+      "type": "workflow",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "chinchilla",
+        "compute-budget",
+        "gpt",
+        "learning-path",
+        "llm-from-scratch",
+        "perplexity",
+        "pretraining",
+        "scaling-laws",
+        "tokenizer",
+        "transformer"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "The guided path to build a small GPT-style language model yourself on free hardware (laptop CPU, Colab or Kaggle T4) - budget the compute first, then tokenizer, transformer, pretraining and base-model evaluation (perplexity, bits per byte), with a \"done when\" check for every stage so mistakes are caught before they cost GPU hours. Includes a standard-library compute budget calculator - exact GPT-2-style parameter count, training FLOPs (6ND and with attention), Chinchilla-optimal tokens (about 20 per parameter) and wall-clock hours from GPU peak TFLOPS and MFU - and links proven curricula (rasbt/LLMs-from-scratch, karpathy/nanoGPT, nanochat) instead of copying them. Use when someone wants to build or pretrain their own LLM from scratch, asks what model size they can train in N hours on a T4, how many tokens to train on, or which order to learn the pieces in.",
+      "files": 2,
+      "sha256": "1790981152e46fdc19b603b47905836ddeab2abf028b59cece3008771f17fc81"
     },
     {
       "name": "finetune-or-not",

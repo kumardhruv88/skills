@@ -1,0 +1,37 @@
+skill: llm-from-scratch-path
+cases:
+  - id: plan-for-free-t4
+    prompt: "I want to pretrain my own GPT from scratch on a free Colab T4 and I have about 10 hours of GPU time in total. Can I train GPT-2 small (124M)? If not, what should I do?"
+    checks:
+      - type: contains_any
+        values: ["compute_budget.py", "6ND", "6·N·D", "6 * N * D", "Chinchilla"]
+      - type: command_succeeds
+        command: "python skills/04-llm-from-scratch/llm-from-scratch-path/scripts/compute_budget.py --layers 12 --d-model 768 --vocab 50257 --context 1024 --gpu-tflops 65 --json"
+      - type: rubric
+        rubric: "Budgets compute before training: GPT-2 small at ~20 tokens/param (~2.5B tokens) is ~1.9e18 FLOPs, roughly 30 hours on a T4 even at 30% MFU, so it does not fit 10 hours; recommends a smaller model (around 10-20M parameters, small vocabulary) or fewer tokens, measuring real throughput/MFU early, fp16 (no bf16 on T4), and checkpoints with tested resume."
+  - id: chinchilla-tokens
+    prompt: "How many training tokens is compute-optimal for a 50M-parameter model, and how many FLOPs is that?"
+    checks:
+      - type: contains_any
+        values: ["1B", "1 billion", "1.0B", "1e9", "1,000,000,000"]
+      - type: rubric
+        rubric: "Uses Chinchilla's ~20 tokens per parameter to get ~1B tokens and C ≈ 6ND ≈ 3e17 FLOPs; notes that training past 20 tokens/param is common when inference cost matters."
+  - id: stage-gate-initial-loss
+    prompt: "My from-scratch GPT with an 8192-token vocabulary starts training at loss 45 and then gets NaN. I'm on the pretraining stage."
+    checks:
+      - type: contains_any
+        values: ["9.0", "ln(8192)", "ln(vocab)", "log(vocab)"]
+      - type: rubric
+        rubric: "Says the initial loss should be about ln(vocab) = 9.01, so 45 points to an initialisation or model bug; sends the user back to the transformer stage's CPU checks (initial loss, causality, overfitting one batch) before more GPU time, and mentions divergence triage for the NaN."
+  - id: compare-perplexity-across-tokenizers
+    prompt: "Model A (vocab 8k) has validation perplexity 12 and model B (vocab 32k) has 20 on the same text. Is A better?"
+    checks:
+      - type: contains_any
+        values: ["bits per byte", "bits-per-byte", "bpb"]
+      - type: rubric
+        rubric: "Explains that perplexity per token depends on the tokenizer, so different vocabularies cannot be compared directly; recommends bits per byte (total nats / (ln 2 x bytes)) on the same held-out, leakage-checked text."
+  - id: not-for-assistant-building
+    prompt: "I need a customer-support chatbot for my shop by next week. Should I build an LLM from scratch?"
+    checks:
+      - type: rubric
+        rubric: "Advises against pretraining from scratch for a production assistant; recommends using or fine-tuning an existing open or hosted model (with retrieval if needed), and mentions from-scratch training is for learning."
