@@ -472,11 +472,15 @@ def scan_path(root: Path, honor_allow: bool = False) -> Tuple[List[Finding], int
 
 
 def _rel(path: Path, root: Path) -> str:
-    try:
-        base = root if root.is_dir() else root.parent
-        return path.relative_to(base).as_posix()
-    except ValueError:
-        return path.as_posix()
+    """Path relative to the scan root. Paths may differ only by resolution (macOS /var -> /private/var,
+    Windows 8.3 short names such as RUNNER~1), so fall back to comparing resolved paths."""
+    base = root if root.is_dir() else root.parent
+    for p, b in ((path, base), (path.resolve(), base.resolve())):
+        try:
+            return p.relative_to(b).as_posix()
+        except ValueError:
+            continue
+    return path.as_posix()
 
 
 def main(argv: Optional[List[str]] = None) -> int:
