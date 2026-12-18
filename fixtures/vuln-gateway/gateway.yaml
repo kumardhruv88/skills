@@ -1,0 +1,6 @@
+# LiteLLM proxy config. INTENTIONALLY WEAK: no master key, no budgets, no limits, no guardrails.
+model_list:
+  - model_name: big-model
+    litellm_params:
+      model: openai/gpt-4o
+      api_key: sk-live-1234567890abcdefFAKEKEY
