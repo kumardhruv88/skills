@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Catch hallucinated, typosquatted or brand-new dependencies before installing them (slopsquatting defence).
 
-Parses requirements*.txt, pyproject.toml (PEP 621 / Poetry dependency names), package.json, or a list of names.
+Parses requirements*.txt, pyproject.toml (PEP 621 dependencies and optional-dependencies, PEP 735
+dependency-groups, Poetry dependency tables; extras and markers are stripped - tomllib on Python 3.11+, a
+small built-in parser on 3.10), package.json, or a list of names.
 Offline checks (default): near-miss names of popular packages (edit distance <= 2 or same after
 normalisation), suspicious affixes on popular names. Online checks (--online): the package must exist on PyPI
 or npm; packages younger than --min-age-days or with very few releases are flagged.
@@ -53,6 +55,101 @@ def edit_distance(a, b, cap=3):
 
 # ------------------------------------------------------------------ parsing
 REQ_LINE = re.compile(r"^\s*([A-Za-z0-9][A-Za-z0-9._-]*)")
+_TOML_STR = re.compile(r'"((?:[^"\\\n]|\\.)*)"|\'([^\'\n]*)\'')
+_POETRY_TABLE = re.compile(r"tool\.poetry\.(?:(?:dev-)?dependencies|group\.[^.]+\.dependencies)")
+
+
+def _scan_value(value):
+    """Return (value without comments, bracket depth) for a TOML value fragment (strings respected)."""
+    out, depth, i, quote = [], 0, 0, None
+    while i < len(value):
+        c = value[i]
+        if quote:
+            out.append(c)
+            if c == "\\" and quote == '"' and i + 1 < len(value):
+                out.append(value[i + 1])
+                i += 1
+            elif c == quote or c == "\n":
+                quote = None
+        elif c in "\"'":
+            quote = c
+            out.append(c)
+        elif c == "#":
+            while i < len(value) and value[i] != "\n":
+                i += 1
+            continue
+        else:
+            depth += (c in "[{") - (c in "]}")
+            out.append(c)
+        i += 1
+    return "".join(out), depth
+
+
+def _toml_fallback(text):
+    """Minimal TOML reader for Python 3.10 (no tomllib): {table: {key: raw value}}, multi-line arrays joined."""
+    tables, table, lines, li = {}, "", text.splitlines(), 0
+    while li < len(lines):
+        line = lines[li].strip()
+        li += 1
+        if not line or line.startswith("#"):
+            continue
+        m = re.match(r"^\[\[?\s*([^\[\]]+?)\s*\]\]?\s*(?:#.*)?$", line)
+        if m:
+            table = ".".join(part.strip().strip("\"'") for part in m.group(1).split("."))
+            continue
+        m = re.match(r"^(\"[^\"]*\"|'[^']*'|[A-Za-z0-9_.-]+)\s*=\s*(.*)$", line)
+        if not m:
+            continue
+        buf, depth = _scan_value(m.group(2))
+        while depth > 0 and li < len(lines):
+            more, d = _scan_value(lines[li])
+            buf, depth = buf + "\n" + more, depth + d
+            li += 1
+        tables.setdefault(table, {})[m.group(1).strip("\"'")] = buf
+    return tables
+
+
+def _req_name(spec):
+    """Distribution name from a PEP 508 string: drops extras [..], version specifiers, markers ; and URLs @."""
+    m = REQ_LINE.match(spec) if isinstance(spec, str) else None
+    return m.group(1) if m else None
+
+
+def parse_pyproject(text, use_tomllib=None):
+    """Dependency names from pyproject.toml text (use_tomllib=False forces the 3.10 fallback parser)."""
+    names = []
+    if use_tomllib is None:
+        use_tomllib = sys.version_info >= (3, 11)
+    if use_tomllib:
+        import tomllib  # Python 3.11+
+
+        data = tomllib.loads(text)
+        project = data.get("project") or {}
+        specs = list(project.get("dependencies") or [])
+        for group in (project.get("optional-dependencies") or {}).values():
+            specs += list(group or [])
+        for group in (data.get("dependency-groups") or {}).values():
+            specs += [x for x in (group or []) if isinstance(x, str)]  # skip {include-group = ...}
+        poetry = (data.get("tool") or {}).get("poetry") or {}
+        tables = [poetry.get("dependencies"), poetry.get("dev-dependencies")]
+        tables += [(g or {}).get("dependencies") for g in (poetry.get("group") or {}).values()]
+        for t in tables:
+            names += [k for k in (t or {}) if k.lower() != "python"]
+    else:
+        tables = _toml_fallback(text)
+        raws = [tables.get("project", {}).get("dependencies", "")]
+        raws += list(tables.get("project.optional-dependencies", {}).values())
+        raws += list(tables.get("dependency-groups", {}).values())
+        specs = []
+        for raw in raws:
+            # strings inside inline tables ({include-group = "x"}) are not requirements
+            raw = re.sub(r"\{[^{}]*\}", "", raw)
+            specs += [a or b for a, b in _TOML_STR.findall(raw)]
+        for name, t in tables.items():
+            if _POETRY_TABLE.fullmatch(name):
+                names += [k for k in t if k.lower() != "python"]
+    names = [n for n in map(_req_name, specs) if n] + names
+    return names
 
 
 def parse_file(path):
@@ -65,15 +162,7 @@ def parse_file(path):
             names += list((data.get(key) or {}).keys())
         return [("npm", n) for n in names]
     if p.suffix == ".toml":
-        names = []
-        m = re.search(r"^dependencies\s*=\s*\[(.*?)\]", text, re.S | re.M)
-        if m:
-            names += re.findall(r"[\"']\s*([A-Za-z0-9][A-Za-z0-9._-]*)", m.group(1))
-        for block in re.findall(r"^\[tool\.poetry\.(?:dev-)?dependencies\]\s*\n(.*?)(?=^\[|\Z)", text, re.S | re.M):
-            names += [n for n in re.findall(r"^([A-Za-z0-9][A-Za-z0-9._-]*)\s*=", block, re.M) if n.lower() != "python"]
-        for block in re.findall(r"^\[project\.optional-dependencies\]\s*\n(.*?)(?=^\[|\Z)", text, re.S | re.M):
-            names += re.findall(r"[\"']\s*([A-Za-z0-9][A-Za-z0-9._-]*)", block)
-        return [("pypi", n) for n in names]
+        return [("pypi", n) for n in parse_pyproject(text)]
     out = []
     for line in text.splitlines():
         line = line.split("#", 1)[0].strip()
