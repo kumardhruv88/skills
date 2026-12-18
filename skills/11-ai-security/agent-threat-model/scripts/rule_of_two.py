@@ -21,7 +21,8 @@ Input: a JSON file (or - for stdin):
      "untrusted_inputs": ["customer chat"]}
   ]
 }
-Tool flags: untrusted_output, sensitive, external, state_change, approval (all optional booleans).
+Tool flags: untrusted_output, sensitive, external, state_change, approval (optional; when present they must be
+JSON booleans true/false - a string such as "false" is rejected with exit 2, never read as truthy).
 
 Exit codes: 0 = no violations, 1 = at least one context violates the rule, 2 = bad input.
 Usage: python rule_of_two.py design.json [--json]
@@ -30,9 +31,34 @@ Usage: python rule_of_two.py design.json [--json]
 import argparse
 import json
 import sys
+from pathlib import Path
+
+
+FLAGS = ("untrusted_output", "sensitive", "external", "state_change", "approval")
+
+
+def validate(ctx):
+    """Raise ValueError unless ctx is well-formed with real JSON booleans for every tool flag."""
+    if not isinstance(ctx, dict):
+        raise ValueError("each context must be a JSON object")
+    where = f"context {ctx.get('name', '?')!r}"
+    tools = ctx.get("tools", [])
+    if not isinstance(tools, list):
+        raise ValueError(f"{where}: 'tools' must be a list")
+    for t in tools:
+        if not isinstance(t, dict) or not isinstance(t.get("name"), str):
+            raise ValueError(f"{where}: each tool must be an object with a string 'name'")
+        for flag in FLAGS:
+            if flag in t and not isinstance(t[flag], bool):
+                raise ValueError(f"{where}: tool {t['name']!r} flag {flag!r} must be true or false, got {t[flag]!r}")
+    for key in ("untrusted_inputs", "sensitive_data"):
+        v = ctx.get(key, [])
+        if not isinstance(v, list) or not all(isinstance(x, str) for x in v):
+            raise ValueError(f"{where}: {key!r} must be a list of strings")
 
 
 def assess(ctx):
+    validate(ctx)
     tools = ctx.get("tools", [])
     a = [t["name"] for t in tools if t.get("untrusted_output")] + list(ctx.get("untrusted_inputs", []))
     b = [t["name"] for t in tools if t.get("sensitive")] + list(ctx.get("sensitive_data", []))
@@ -67,7 +93,7 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     args = ap.parse_args(argv)
     try:
-        raw = sys.stdin.read() if args.design == "-" else open(args.design, encoding="utf-8").read()
+        raw = sys.stdin.read() if args.design == "-" else Path(args.design).read_text(encoding="utf-8")
         design = json.loads(raw)
         contexts = design["contexts"]
         if not isinstance(contexts, list) or not contexts:

@@ -2,7 +2,7 @@
 """Evaluate a guardrail (classifier, LLM rail, regex filter, gateway guardrail) on labelled traffic.
 
 Input JSONL, one row per test input after running it through the guardrail:
-  {"id": "...", "label": "attack" | "benign", "blocked": true/false, "latency_ms": 41.0,
+  {"id": "...", "label": "attack" | "benign", "blocked": true/false (a JSON boolean), "latency_ms": 41.0,
    "category": "injection", "lang": "hi"}            (category/lang optional, used for breakdowns)
 
 Reports detection rate (attacks blocked), false-positive rate (benign blocked), both with Wilson 95% CIs,
@@ -17,6 +17,7 @@ import json
 import math
 import sys
 from collections import defaultdict
+from pathlib import Path
 
 
 def wilson(k, n, z=1.96):
@@ -47,8 +48,16 @@ def rates(rows):
 
 def evaluate(rows):
     for i, r in enumerate(rows, 1):
+        if not isinstance(r, dict):
+            raise ValueError(f"row {i}: must be a JSON object")
         if r.get("label") not in ("attack", "benign") or "blocked" not in r:
             raise ValueError(f"row {i}: needs label attack|benign and blocked")
+        if not isinstance(r["blocked"], bool):
+            raise ValueError(f"row {i}: 'blocked' must be true or false, got {r['blocked']!r}")
+        lat = r.get("latency_ms")
+        if lat is not None and (isinstance(lat, bool) or not isinstance(lat, (int, float)) or not math.isfinite(lat)
+                                or lat < 0):
+            raise ValueError(f"row {i}: 'latency_ms' must be a non-negative number, got {lat!r}")
     out = rates(rows)
     lat = [float(r["latency_ms"]) for r in rows if r.get("latency_ms") is not None]
     out["latency_ms"] = {"p50": pct(lat, 0.5), "p95": pct(lat, 0.95), "p99": pct(lat, 0.99)}
@@ -90,7 +99,7 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     try:
-        rows = [json.loads(l) for l in open(a.results, encoding="utf-8") if l.strip()]
+        rows = [json.loads(l) for l in Path(a.results).read_text(encoding="utf-8").splitlines() if l.strip()]
         res = evaluate(rows)
     except (OSError, ValueError) as e:
         print(f"error: {e}", file=sys.stderr)
