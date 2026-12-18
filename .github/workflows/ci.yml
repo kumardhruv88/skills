@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tools:
+    name: tools tests (${{ matrix.os }}, py${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.12"]
+        include:
+          - os: ubuntu-latest
+            python: "3.9"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests (stdlib only, no installs)
+        run: python -m unittest discover -s tools/skillctl/tests -v
+
+  skills:
+    name: validate skills
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lint skills (Agent Skills spec + house style)
+        run: python tools/skillctl/lint.py
+      - name: Security scan skills (blocks on high severity)
+        run: python tools/skillctl/scan.py --fail-on high
+      - name: Registry index is up to date
+        run: python tools/skillctl/index.py --check
+      - name: Installer smoke test (all skills, all agents, dry run then real)
+        run: |
+          python tools/skillctl/install.py --list
+          for a in claude agents codex gemini copilot cursor; do
+            python tools/skillctl/install.py --agent "$a" --all --project-dir "$RUNNER_TEMP/proj"
+          done
+          python tools/skillctl/install.py --agent claude --uninstall --all --project-dir "$RUNNER_TEMP/proj"
