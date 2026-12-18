@@ -140,6 +140,21 @@ Full backlog: **[docs/CATALOG.md](docs/CATALOG.md)**
 | [`transformer-implementation`](skills/04-llm-from-scratch/transformer-implementation/) | 04-from-scratch | Llama-style decoder (RoPE, RMSNorm, GQA, SwiGLU, KV cache) with tests that catch subtle bugs |
 | [`small-gpt-pretraining`](skills/04-llm-from-scratch/small-gpt-pretraining/) | 04-from-scratch | Pretrain a small GPT on TinyStories-scale data on a free GPU; resumable, bit-exact on CPU |
 | [`ab-test-analysis`](skills/01-data-analytics/ab-test-analysis/) | 01-analytics | Power, SRM check, Welch + Holm, CUPED, peeking warnings on a per-user CSV |
+| [`exploratory-sql-analysis`](skills/01-data-analytics/exploratory-sql-analysis/) | 01-analytics | EDA in SQL: grain, fan-out, NULL traps; SQL linter plus key-uniqueness and join fan-out checks |
+| [`data-profiling-and-quality`](skills/01-data-analytics/data-profiling-and-quality/) | 01-analytics | Profile a CSV (sentinels, lookalike Unicode, mixed types), rule checks and PSI drift between snapshots |
+| [`chart-selection`](skills/01-data-analytics/chart-selection/) | 01-analytics | Pick the chart from the question; Vega-Lite lint for truncated bars, dual axes, pies, rainbow scales |
+| [`dashboard-design`](skills/01-data-analytics/dashboard-design/) | 01-analytics | One question per dashboard, few KPIs with comparison and target; dashboard spec linter |
+| [`data-leakage-audit`](skills/02-ml-engineering/data-leakage-audit/) | 02-ml | Train/test leakage: duplicates, group and time overlap, target recodings, single-feature AUC |
+| [`build-mcp-server-python`](skills/12-agents-mcp/build-mcp-server-python/) | 12-agents | MCP server with the official Python SDK 2.x for 2026-07-28 and legacy clients; stdio smoke tester |
+| [`tool-design-for-agents`](skills/12-agents-mcp/tool-design-for-agents/) | 12-agents | Tools agents use well: names, narrow schemas, actionable errors, pagination; tool-list linter |
+| [`design-system-generation`](skills/15-frontend-design-3d/design-system-generation/) | 15-frontend | OKLCH palette, type and spacing scales as DTCG tokens, CSS and Tailwind; WCAG contrast checks |
+| [`anti-slop-design-review`](skills/15-frontend-design-3d/anti-slop-design-review/) | 15-frontend | Evidence-based review of the generic AI look: 14 measurable signals with file:line evidence |
+| [`responsive-and-mobile-layout`](skills/15-frontend-design-3d/responsive-and-mobile-layout/) | 15-frontend | Mobile-first layout, dvh, safe areas, 24px targets (WCAG 2.5.8); responsive linter |
+| [`web-performance-vitals`](skills/15-frontend-design-3d/web-performance-vitals/) | 15-frontend | LCP/INP/CLS at p75 from Lighthouse JSON and web-vitals field data, with budgets |
+| [`threejs-current-api`](skills/15-frontend-design-3d/threejs-current-api/) | 15-frontend | Current three.js (r187) vs outdated patterns; linter with the release each API changed |
+| [`3d-performance-budget`](skills/15-frontend-design-3d/3d-performance-budget/) | 15-frontend | Draw calls, triangles and texture memory from .gltf/.glb against mobile/desktop budgets |
+| [`chat-ui-streaming`](skills/15-frontend-design-3d/chat-ui-streaming/) | 15-frontend | Streaming chat UI: SSE parsing, abort, auto-scroll, polite live region; SSE stream checker |
+| [`safe-llm-output-rendering`](skills/15-frontend-design-3d/safe-llm-output-rendering/) 🛡 | 15-frontend | Render model output safely: sanitising, CSP, link rules, markdown-image exfiltration audit |
 
 Security skills are tested against **intentionally vulnerable apps** in [fixtures/](fixtures/): every
 `check.py` fails on the vulnerable app and passes on a correct fix (proved in CI with reference solutions).
@@ -244,7 +259,7 @@ See [arena/README.md](arena/README.md) to benchmark your agent with and without 
 | v0.2 | ✅ 25 skills (16 security, 4 eval) · ✅ 5 vulnerable fixtures · ✅ eval harness · ✅ full OWASP LLM + Agentic coverage · ⏳ first uplift reports |
 | v0.3 | ✅ 11 voice-agent skills · ✅ `vuln-voice` fixture + scripted caller · ✅ 3 LLMOps skills · ✅ security P0 batch 2 (7 skills) |
 | v0.4 | ✅ training diagnostics (OOM, divergence, sanity checks) · ✅ VRAM estimation · ✅ SFT data curation · ✅ finetune-or-not, LoRA/QLoRA, regression check · ✅ quantisation, local inference, serving stack · ✅ free GPUs · ✅ build-your-own-LLM path |
-| v0.5 | Breadth, public arena leaderboard, MCP discovery server, docs site |
+| v0.5 | ✅ 16 P0 skills (data analytics, ML leakage, MCP + tool design, frontend/3D/AI-UI) · ✅ MCP discovery server · ✅ Claude Code plugin marketplace · ⏳ public arena leaderboard, docs site |
 | v1.0 | All P0 skills, ≥ 40 Gold, full OWASP LLM + Agentic coverage |
 
 ## Contributing

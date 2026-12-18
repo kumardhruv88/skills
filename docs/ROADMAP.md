@@ -56,7 +56,7 @@ The website is the smoke test for the entire repo.
 - [x] Free-GPU recipes (Colab/Kaggle) for LoRA/QLoRA: `free-gpu-platforms`, `lora-qlora-finetuning`
 
 ## Phase 5 — Breadth and polish (v0.5)
-- [ ] Data analytics P0, ML engineering P0, agents & MCP P0, remaining frontend/3D P0
+- [x] Data analytics P0, ML engineering P0, agents & MCP P0, remaining frontend/3D P0
 - [ ] Design Arena: all 4 briefs; upstream-skill contestants; public leaderboard
 - [x] MCP discovery server (`search_skills`, `get_skill`, `list_domains`): [tools/mcp/aiforge_mcp.py](../tools/mcp/aiforge_mcp.py)
 - [ ] Docs site on GitHub Pages
