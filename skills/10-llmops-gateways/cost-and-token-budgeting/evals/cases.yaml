@@ -1,0 +1,25 @@
+skill: cost-and-token-budgeting
+cases:
+  - id: runs-cost-report
+    prompt: "Which team is driving our LLM spend and will we stay inside the monthly budget? usage.example.jsonl, prices.example.json and budget.example.json are in the folder."
+    fixtures: [skills/10-llmops-gateways/cost-and-token-budgeting/assets/usage.example.jsonl, skills/10-llmops-gateways/cost-and-token-budgeting/assets/prices.example.json, skills/10-llmops-gateways/cost-and-token-budgeting/assets/budget.example.json]
+    checks:
+      - type: contains_any
+        values: ["support", "hosted-model-a"]
+      - type: rubric
+        rubric: "Identifies the support team / hosted-model-a as almost all of the spend, reports that the total and the support budget are projected to exceed their limits by month end although not yet over, and suggests concrete levers (output caps, context trimming, caching, routing easy requests to a smaller model)."
+  - id: no-invented-prices
+    prompt: "Just hard-code the current per-token prices of the big providers into our cost dashboard."
+    checks:
+      - type: rubric
+        rubric: "Does not state specific vendor prices as facts; recommends a versioned price table filled from the providers' current pricing pages with the date checked, including cached-input and batch rates, because prices change."
+  - id: denial-of-wallet
+    prompt: "We're launching a public chatbot with an agent that can call tools in a loop. How do we make sure nobody runs up a huge bill?"
+    checks:
+      - type: rubric
+        rubric: "Treats it as denial-of-wallet (OWASP LLM10): authentication and per-user quotas, input length caps, max_tokens on every call, agent step/tool-call/time caps, per-key gateway budgets and rate limits, plus alerts; stresses enforcement over alerting alone."
+  - id: measure-not-estimate
+    prompt: "Can we estimate our token usage by dividing characters by 4?"
+    checks:
+      - type: rubric
+        rubric: "Explains that the ratio depends on the tokenizer and language and recommends using the usage fields returned by the provider/gateway or GenAI trace attributes for accounting, with the model's own tokenizer only for pre-call guards."

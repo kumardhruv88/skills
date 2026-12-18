@@ -1,0 +1,7 @@
+{
+  "_note": "Example budget for one calendar month, in the price table currency.",
+  "total": "0.50",
+  "by": {
+    "team": {"search": "0.10", "support": "0.25"}
+  }
+}

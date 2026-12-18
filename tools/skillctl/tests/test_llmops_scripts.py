@@ -29,6 +29,8 @@ def load(rel_path: str, name: str):
 
 TR = REPO / "skills/10-llmops-gateways/llm-observability-tracing"
 tl = load("skills/10-llmops-gateways/llm-observability-tracing/scripts/trace_lint.py", "trace_lint")
+CO = REPO / "skills/10-llmops-gateways/cost-and-token-budgeting"
+cr = load("skills/10-llmops-gateways/cost-and-token-budgeting/scripts/cost_report.py", "cost_report")
 gc = load("skills/10-llmops-gateways/llm-gateway-setup/scripts/gateway_check.py", "gateway_check")
 
 
@@ -245,6 +247,105 @@ class TraceLintTests(unittest.TestCase):
             noattrs.write_text('{"name": "a"}\n', encoding="utf-8")
             self.assertEqual(run(tl.main, [str(noattrs)])[0], 2)
         self.assertEqual(run(tl.main, [str(TR / "nope.jsonl")])[0], 2)
+
+
+class CostReportTests(unittest.TestCase):
+    PRICES = {"currency": "USD", "unit_tokens": 1000000,
+              "models": {"m": {"input": "2", "output": "8", "cached_input": "0.5"}, "free": {"input": 0, "output": 0}}}
+
+    def files(self, usage_lines, prices=None, budget=None):
+        d = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__("shutil").rmtree(d, ignore_errors=True))
+        (d / "u.jsonl").write_text("\n".join(json.dumps(x) for x in usage_lines) + "\n", encoding="utf-8")
+        (d / "p.json").write_text(json.dumps(prices or self.PRICES), encoding="utf-8")
+        args = [str(d / "u.jsonl"), "--prices", str(d / "p.json")]
+        if budget is not None:
+            (d / "b.json").write_text(json.dumps(budget), encoding="utf-8")
+            args += ["--budget", str(d / "b.json")]
+        return args
+
+    def test_exact_decimal_cost_with_cache(self):
+        args = self.files([{"model": "m", "input_tokens": 1000000, "output_tokens": 500000,
+                            "cached_input_tokens": 400000}])
+        rc, out, _ = run(cr.main, args + ["--json"])
+        self.assertEqual(rc, 0, out)
+        # 600k*2 + 400k*0.5 + 500k*8 per 1M = 1.2 + 0.2 + 4.0
+        self.assertEqual(json.loads(out)["total"], "5.400000")
+
+    def test_example_assets(self):
+        base = [str(CO / "assets/usage.example.jsonl"), "--prices", str(CO / "assets/prices.example.json"),
+                "--budget", str(CO / "assets/budget.example.json")]
+        rc, out, _ = run(cr.main, base + ["--json", "--group-by", "team"])
+        self.assertEqual(rc, 0)
+        rep = json.loads(out)
+        self.assertEqual(rep["requests"], 40)
+        self.assertEqual(next(iter(rep["by"]["team"])), "support")
+        statuses = {(b["scope"], b["value"]): b["status"] for b in rep["budgets"]}
+        self.assertEqual(statuses, {("total", "*"): "PROJECTED-OVER", ("team", "search"): "OK",
+                                    ("team", "support"): "PROJECTED-OVER"})
+        self.assertEqual(run(cr.main, base + ["--fail-on-projection"])[0], 1)
+
+    def test_over_budget_fails(self):
+        args = self.files([{"model": "m", "input_tokens": 1000000, "output_tokens": 0, "team": "a"}],
+                          budget={"by": {"team": {"a": "1.5", "b": "1"}}})
+        rc, out, _ = run(cr.main, args + ["--json"])
+        self.assertEqual(rc, 1)
+        st = {b["value"]: b["status"] for b in json.loads(out)["budgets"]}
+        self.assertEqual(st, {"a": "OVER", "b": "OK"})
+
+    def test_unpriced_model_is_an_error_unless_allowed(self):
+        args = self.files([{"model": "mystery", "input_tokens": 5, "output_tokens": 5}])
+        rc, _, err = run(cr.main, args)
+        self.assertEqual(rc, 2)
+        self.assertIn("mystery", err)
+        rc, out, _ = run(cr.main, args + ["--allow-unpriced"])
+        self.assertEqual(rc, 0)
+        self.assertIn("unpriced", out)
+
+    def test_reads_genai_spans_and_skips_tool_spans(self):
+        args = self.files([
+            {"name": "chat", "attributes": {"gen_ai.request.model": "alias", "gen_ai.response.model": "m",
+                                            "gen_ai.usage.input_tokens": 500000, "gen_ai.usage.output_tokens": 0}},
+            {"name": "tool", "attributes": {"gen_ai.operation.name": "execute_tool"}}])
+        rc, out, _ = run(cr.main, args + ["--json"])
+        self.assertEqual(rc, 0, out)
+        rep = json.loads(out)
+        self.assertEqual(rep["requests"], 1)
+        self.assertEqual(rep["total"], "1.000000")
+        self.assertIn("ts", rep["projection"]["note"])
+
+    def test_projection_and_month_filter(self):
+        lines = [{"ts": "2026-11-30T23:00:00Z", "model": "m", "input_tokens": 1000000, "output_tokens": 0},
+                 {"ts": "2026-12-10T10:00:00+00:00", "model": "m", "input_tokens": 1000000, "output_tokens": 0}]
+        args = self.files(lines)
+        rc, out, _ = run(cr.main, args + ["--json"])
+        self.assertIsNone(json.loads(out)["projection"]["month_end_total"])   # two months
+        rc, out, _ = run(cr.main, args + ["--json", "--month", "2026-12"])
+        proj = json.loads(out)["projection"]
+        self.assertEqual(proj["month_end_total"], "6.200000")                 # 2.0 * 31 / 10
+        rc, out, _ = run(cr.main, args + ["--json", "--month", "2026-12", "--as-of", "2026-12-31"])
+        self.assertEqual(json.loads(out)["projection"]["month_end_total"], "2.000000")
+
+    def test_input_validation(self):
+        bad_records = [
+            {"model": "m", "input_tokens": -1, "output_tokens": 0},
+            {"model": "m", "input_tokens": True, "output_tokens": 0},
+            {"model": "m", "input_tokens": 1, "output_tokens": 0, "cached_input_tokens": 2},
+            {"input_tokens": 1, "output_tokens": 0},
+            {"model": "m", "input_tokens": 1, "output_tokens": 0, "ts": "yesterday"},
+        ]
+        for rec in bad_records:
+            with self.subTest(rec=rec):
+                self.assertEqual(run(cr.main, self.files([rec]))[0], 2)
+        for prices in [{"models": {}}, {"models": {"m": {"input": "x", "output": 1}}},
+                       {"models": {"m": {"input": "NaN", "output": 1}}}, {"unit_tokens": 0, "models": {"m": {"input": 1, "output": 1}}}]:
+            with self.subTest(prices=prices):
+                self.assertEqual(run(cr.main, self.files([{"model": "m", "input_tokens": 1, "output_tokens": 1}],
+                                                         prices=prices))[0], 2)
+        args = self.files([{"model": "m", "input_tokens": 1, "output_tokens": 1}])
+        self.assertEqual(run(cr.main, args + ["--month", "2026-13"])[0], 2)
+        self.assertEqual(run(cr.main, args + ["--month", "2026-12"])[0], 2)     # no ts on records
+        self.assertEqual(run(cr.main, args + ["--top", "-1"])[0], 2)
 
 
 if __name__ == "__main__":

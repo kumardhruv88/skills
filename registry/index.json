@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 38,
+  "count": 39,
   "skills": [
     {
       "name": "skill-authoring",
@@ -189,6 +189,35 @@
       "description": "Run LLM evals as regression tests on every pull request that touches prompts, models, retrieval or tools - promptfoo suite against a free local Ollama model on GitHub Actions, baseline vs candidate on the same cases, a paired statistical gate (McNemar) that blocks real regressions and any failing critical case while ignoring noise, and a Markdown summary on the PR. Use when the user wants CI for prompts or LLM features, asks how to stop prompt changes from breaking things, sets up promptfoo/DeepEval in CI, or gets flaky eval results.",
       "files": 8,
       "sha256": "85d2d5d300836292b45359f5fcfe7e68b826a9b7241f664c4b49a7dd7bd7e0ef"
+    },
+    {
+      "name": "cost-and-token-budgeting",
+      "path": "skills/10-llmops-gateways/cost-and-token-budgeting",
+      "domain": "10-llmops-gateways",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "budgets",
+        "caching",
+        "cost",
+        "finops",
+        "llmops",
+        "rate-limits",
+        "security",
+        "tokens"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM10"
+      ],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Measure, attribute, budget and cut LLM token spend - per model, team, feature and request - using your own price table (no hard-coded vendor prices), with gateway-enforced limits and month-end projection. Includes a cost report that reads usage logs or OpenTelemetry GenAI spans, handles cached-input pricing, finds the most expensive requests and fails CI when a budget is exceeded or projected to be. Use when the LLM bill surprised you, before launch to set budgets, when choosing where to cut tokens, or to defend against runaway agents and denial-of-wallet.",
+      "files": 5,
+      "sha256": "fa4130b407664ad92e9913a8edb3d87e4390911733ce6dae71af2195f7d25dbd"
     },
     {
       "name": "llm-gateway-setup",

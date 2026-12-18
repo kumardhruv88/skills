@@ -1,0 +1,18 @@
+{
+  "currency": "USD",
+  "unit_tokens": 1000000,
+  "_note": "Placeholder prices for the example only. Copy current prices from your provider's pricing page and record the date you checked.",
+  "checked": "2026-12-18",
+  "models": {
+    "chat-default": {
+      "input": "0.05",
+      "output": "0.05",
+      "_note": "local Ollama model: amortized GPU/server cost per 1M tokens, your own estimate"
+    },
+    "hosted-model-a": {
+      "input": "2.00",
+      "output": "8.00",
+      "cached_input": "0.50"
+    }
+  }
+}
