@@ -12,13 +12,14 @@ Small, shippable steps. Each milestone ends with something installable and measu
 **Goal:** install a skill, use it in an agent, build a simple website, and measure the result automatically.
 The website is the smoke test for the entire repo.
 
-- [ ] `tools/skillctl/lint.py` + `scan.py` (stdlib Python) + CI workflow
-- [ ] `tools/skillctl/install.py`: Windows/macOS/Linux, Claude Code + Codex + Gemini CLI + `.agents/skills`
-- [ ] Verify `npx skills add kumardhruv88/skills` works
-- [ ] First 3 frontend skills: `design-direction`, `accessibility-audit`, `design-qa-in-browser`
-- [ ] `arena/`: brief #1 (landing page) + Playwright/axe/Lighthouse scoring script
-- [ ] First arena run: **no-skill vs our skills** → `reports/arena/v0.1/`
-- [ ] Meta skills: `skill-authoring`, `skill-security-review`
+- [x] `tools/skillctl/lint.py` + `scan.py` (stdlib Python) + CI workflow (3 OSes, Python 3.10/3.12)
+- [x] `tools/skillctl/index.py`: registry with OS-independent checksums
+- [x] `tools/skillctl/install.py`: Windows/macOS/Linux, Claude Code + Codex + Gemini CLI + Copilot + Cursor + `.agents/skills`
+- [ ] Verify `npx skills add kumardhruv88/skills` works (manual check pending)
+- [x] First 3 frontend skills: `design-direction`, `accessibility-audit`, `design-qa-in-browser`
+- [x] `arena/`: brief #1 (landing page) + Playwright/axe scoring + self-test in CI (Lighthouse optional, later)
+- [ ] First arena run: **no-skill vs our skills** (N ≥ 3 each) → `reports/arena/01-landing-page/`
+- [x] Meta skills: `skill-authoring`, `skill-security-review` (with standalone scanner)
 
 ## Phase 2 — Flagship AI security + evals (v0.2)
 - [ ] Security P0 batch 1 (8 skills): `ai-threat-modeling`, `agent-threat-model`, `prompt-injection-defense`,
