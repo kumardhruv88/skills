@@ -44,6 +44,7 @@ Project `metadata` keys (all values are strings):
 | `owasp-llm` | `LLM01,LLM06` | Security mapping (security skills only) |
 | `owasp-agentic` | `ASI01,ASI02` | Security mapping |
 | `atlas` | `AML.T0051` | MITRE ATLAS technique IDs |
+| `network` | `"true"` | Declare that scripts use the network (e.g. a local server or browser). Undeclared network use is flagged by the scanner |
 | `verified` | `2026-12-18` | Last date tools and framework versions were checked |
 | `version` | `0.1.0` | Semantic version of the skill |
 
@@ -112,4 +113,14 @@ cases:
 ```
 
 Check types: `contains_any`, `not_contains`, `regex`, `file_exists`, `command_succeeds`, `json_schema`,
-`rubric`. Deterministic checks are preferred; `rubric` checks need a calibrated judge.
+`rubric`. Deterministic checks are preferred; `rubric` checks need a calibrated judge. Optional `target`
+(`response` by default, or `output_files`) says what a check inspects; `{output_dir}` and
+`{output_skill_dir}` placeholders refer to what the agent produced.
+
+## 5. Validate locally
+
+```bash
+python tools/skillctl/lint.py skills/<domain>/<skill>     # spec + house style
+python tools/skillctl/scan.py skills/<domain>/<skill>     # security scan
+python tools/skillctl/index.py                           # refresh registry/index.json (commit it)
+```
