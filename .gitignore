@@ -16,6 +16,7 @@ node_modules/
 # Eval artifacts (keep committed reports under reports/, ignore raw runs)
 .eval-runs/
 *.log
+!skills/**/assets/*.log
 
 # Models and data never belong in git
 *.safetensors
