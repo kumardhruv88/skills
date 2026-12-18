@@ -1,0 +1,16 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Signups by channel, Nov 2026",
+  "data": {"values": [
+    {"channel": "Organic search", "signups": 4210},
+    {"channel": "Referral", "signups": 2980},
+    {"channel": "Paid social", "signups": 1875},
+    {"channel": "Email", "signups": 1320},
+    {"channel": "Partners", "signups": 640}
+  ]},
+  "mark": "bar",
+  "encoding": {
+    "y": {"field": "channel", "type": "nominal", "sort": "-x", "title": null},
+    "x": {"field": "signups", "type": "quantitative", "title": "Signups (count)"}
+  }
+}

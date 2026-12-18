@@ -10,7 +10,7 @@
     {
       "name": "aiforge",
       "source": "./",
-      "description": "All 65 AIFORGE AI engineering skills in one plugin.",
+      "description": "All 66 AIFORGE AI engineering skills in one plugin.",
       "category": "development",
       "skills": [
         "./skills/00-meta/",
@@ -40,7 +40,7 @@
     {
       "name": "aiforge-data-analytics",
       "source": "./skills/01-data-analytics/",
-      "description": "SQL analysis, experiments, metrics and dashboards with open-source tools. (3 skills: ab-test-analysis, data-profiling-and-quality, exploratory-sql-analysis)",
+      "description": "SQL analysis, experiments, metrics and dashboards with open-source tools. (4 skills: ab-test-analysis, chart-selection, data-profiling-and-quality, exploratory-sql-analysis)",
       "category": "development",
       "skills": [
         "./"

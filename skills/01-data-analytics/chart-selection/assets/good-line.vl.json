@@ -1,0 +1,18 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Weekly active users by platform",
+  "data": {"values": [
+    {"week": "2026-10-05", "platform": "Web", "wau": 18200},
+    {"week": "2026-10-12", "platform": "Web", "wau": 18950},
+    {"week": "2026-10-19", "platform": "Web", "wau": 19400},
+    {"week": "2026-10-05", "platform": "Mobile", "wau": 24100},
+    {"week": "2026-10-12", "platform": "Mobile", "wau": 25030},
+    {"week": "2026-10-19", "platform": "Mobile", "wau": 26120}
+  ]},
+  "mark": "line",
+  "encoding": {
+    "x": {"field": "week", "type": "temporal", "title": "Week starting"},
+    "y": {"field": "wau", "type": "quantitative", "title": "Weekly active users"},
+    "color": {"field": "platform", "type": "nominal", "scale": {"range": ["#0072B2", "#E69F00"]}, "title": "Platform"}
+  }
+}

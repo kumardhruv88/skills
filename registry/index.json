@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 65,
+  "count": 66,
   "skills": [
     {
       "name": "skill-authoring",
@@ -81,6 +81,32 @@
       "description": "Plan and analyse A/B tests correctly - sample size and power before launch, a sample ratio mismatch (SRM) check before reading results, Welch tests with confidence intervals, Holm correction for several variants, CUPED variance reduction with a pre-experiment metric, and no stopping early on a lucky p-value. Includes a standard-library script with power and analyze subcommands that works on a per-user CSV. Use when designing an experiment, asked \"is this A/B result significant\", when arm sizes look uneven, when a test is underpowered or was stopped early, or when results must be reported with intervals instead of a bare p-value.",
       "files": 4,
       "sha256": "7b1c17433eb8d1da348bc40d40303129b033c586c162b83b2669297a328dbcc6"
+    },
+    {
+      "name": "chart-selection",
+      "path": "skills/01-data-analytics/chart-selection",
+      "domain": "01-data-analytics",
+      "type": "decision",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "accessibility",
+        "altair",
+        "analytics",
+        "charts",
+        "colour",
+        "data-visualization",
+        "vega-lite"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Choose the right chart from the question being asked (comparison, trend, distribution, part-to-whole, relationship, ranking, geo) and the shape of the data, then check it for honest encodings - zero baseline for bars, no dual y axes by default, no 3D, no pie with more than 5 slices, colour-blind-safe palettes, sequential colour for quantities, direct labels. Includes a standard-library script that recommends charts from a small JSON spec and lints Vega-Lite specs for truncated bars, dual axes, crowded pies, rainbow scales and missing axis titles. Use when asked \"which chart should I use\", when a chart looks misleading or cluttered, when reviewing a Vega-Lite/Altair chart, when a stakeholder asks for a pie, a dual-axis or a 3D chart, or before putting a chart in a report or dashboard.",
+      "files": 10,
+      "sha256": "5b6b71a1317e845aa1f48bbdc81bdf04b1916b8280ae4491e8077dbdf3a3b177"
     },
     {
       "name": "data-profiling-and-quality",

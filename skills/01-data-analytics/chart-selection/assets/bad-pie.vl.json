@@ -1,0 +1,19 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Revenue share by region",
+  "data": {"values": [
+    {"region": "North America", "revenue": 41},
+    {"region": "Western Europe", "revenue": 22},
+    {"region": "Eastern Europe", "revenue": 6},
+    {"region": "South Asia", "revenue": 9},
+    {"region": "East Asia", "revenue": 12},
+    {"region": "Latin America", "revenue": 5},
+    {"region": "Africa", "revenue": 3},
+    {"region": "Oceania", "revenue": 2}
+  ]},
+  "mark": "arc",
+  "encoding": {
+    "theta": {"field": "revenue", "type": "quantitative"},
+    "color": {"field": "region", "type": "nominal"}
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Latency by hour and day",
+  "data": {"values": [
+    {"day": "Mon", "hour": 9, "p95_ms": 220},
+    {"day": "Mon", "hour": 10, "p95_ms": 340},
+    {"day": "Tue", "hour": 9, "p95_ms": 180},
+    {"day": "Tue", "hour": 10, "p95_ms": 410}
+  ]},
+  "mark": "rect",
+  "encoding": {
+    "x": {"field": "hour", "type": "ordinal", "title": "Hour (UTC)"},
+    "y": {"field": "day", "type": "nominal", "title": "Day"},
+    "color": {"field": "p95_ms", "type": "quantitative", "scale": {"scheme": "rainbow"}}
+  }
+}

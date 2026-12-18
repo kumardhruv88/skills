@@ -1,0 +1,15 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Ad spend and revenue",
+  "data": {"values": [
+    {"month": "2026-07", "spend": 120, "revenue": 900},
+    {"month": "2026-08", "spend": 150, "revenue": 940},
+    {"month": "2026-09", "spend": 210, "revenue": 1010}
+  ]},
+  "encoding": {"x": {"field": "month", "type": "temporal", "title": "Month"}},
+  "layer": [
+    {"mark": "line", "encoding": {"y": {"field": "spend", "type": "quantitative", "title": "Spend (k USD)"}}},
+    {"mark": "line", "encoding": {"y": {"field": "revenue", "type": "quantitative", "title": "Revenue (k USD)"}}}
+  ],
+  "resolve": {"scale": {"y": "independent"}}
+}

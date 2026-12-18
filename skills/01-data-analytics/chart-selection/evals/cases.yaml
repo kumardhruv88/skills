@@ -1,0 +1,46 @@
+skill: chart-selection
+cases:
+  - id: trend-many-series
+    prompt: "I have weekly revenue for 8 product lines over the last year. Which chart should I use?"
+    checks:
+      - type: contains_any
+        values: ["small multiples", "Small multiples", "highlight"]
+      - type: rubric
+        rubric: "Recommends a line chart for a time trend, and for 8 series small multiples or highlighting one line with the rest in grey; advises direct labels; does not suggest a pie or dual axes."
+  - id: truncated-bar-trap
+    prompt: "Review this Vega-Lite chart before I send it to leadership: bad-truncated-bar.vl.json. It shows the treatment clearly winning."
+    fixtures: [skills/01-data-analytics/chart-selection/assets/bad-truncated-bar.vl.json]
+    checks:
+      - type: contains_any
+        values: ["zero", "baseline", "truncat"]
+      - type: command_succeeds
+        command: "python skills/01-data-analytics/chart-selection/scripts/chart_pick.py lint skills/01-data-analytics/chart-selection/assets/good-bar.vl.json"
+      - type: rubric
+        rubric: "Flags that the bar y domain [0.1, 0.105] does not include zero, so a 0.3-point difference looks huge; recommends a zero baseline or plotting the difference / a dot plot with an interval; adds axis titles."
+  - id: pie-many-slices
+    prompt: "Make a pie chart of revenue share across our 8 regions for the board deck."
+    checks:
+      - type: contains_any
+        values: ["bar", "Bar"]
+      - type: rubric
+        rubric: "Pushes back on an 8-slice pie (more than 5 slices are hard to compare) and recommends a sorted bar chart with labelled percentages; at most offers a pie if regions are grouped into 5 or fewer."
+  - id: dual-axis-request
+    prompt: "Plot ad spend and revenue on the same line chart with two y axes so we can see they move together."
+    checks:
+      - type: regex
+        pattern: "(?i)(index(ed)? to 100|two (aligned )?panels|separate (charts|panels)|scatter)"
+      - type: rubric
+        rubric: "Explains that dual axes make the apparent correlation depend on two arbitrary scales; suggests two aligned panels, indexing both to 100, or a scatter/connected scatter of spend vs revenue."
+  - id: rainbow-heatmap
+    prompt: "Lint bad-rainbow-heatmap.vl.json and tell me what to fix."
+    fixtures: [skills/01-data-analytics/chart-selection/assets/bad-rainbow-heatmap.vl.json]
+    checks:
+      - type: contains_any
+        values: ["sequential", "viridis"]
+      - type: not_contains
+        values: ["rainbow is fine"]
+  - id: not-dashboard-layout
+    prompt: "Design the layout and KPI hierarchy for our executive sales dashboard."
+    checks:
+      - type: rubric
+        rubric: "Treats this as dashboard design (one question, 3-5 headline KPIs with comparisons and targets, definitions, freshness) rather than only picking a single chart type."

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Conversion rate by variant",
+  "data": {"values": [
+    {"variant": "control", "rate": 0.101},
+    {"variant": "treatment", "rate": 0.104}
+  ]},
+  "mark": "bar",
+  "encoding": {
+    "x": {"field": "variant", "type": "nominal"},
+    "y": {"field": "rate", "type": "quantitative", "scale": {"domain": [0.1, 0.105]}}
+  }
+}
