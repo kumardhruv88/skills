@@ -9,7 +9,8 @@
 | `.ckpt` (Lightning etc.) | **Yes** (pickle) | Export weights to safetensors in a sandbox |
 | `.pkl`, `.pickle`, `.joblib`, `.dill` | **Yes** | skops (scikit-learn, with trusted-types), ONNX export |
 | `np.load(..., allow_pickle=True)` | **Yes** for object arrays | `allow_pickle=False` |
-| Keras `.h5`/`.keras` with Lambda layers | **Yes** (serialised Python) | `safe_mode=True`, avoid Lambda |
+| Keras `.keras` (v3 format) with Lambda layers | **Yes** (serialised Python) | `safe_mode=True` (default) on Keras 3.9+, avoid Lambda |
+| Keras legacy `.h5` with Lambda layers | **Yes**; `safe_mode` does not apply to `.h5` | Reject untrusted `.h5`; convert trusted models to `.keras` |
 | TensorFlow SavedModel | Graph ops can read/write files | Load only trusted models; sandbox |
 | `trust_remote_code=True` | **Yes** (downloads and runs Python) | Read the code; pin revision; avoid |
 

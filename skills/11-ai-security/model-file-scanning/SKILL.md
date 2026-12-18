@@ -41,16 +41,20 @@ downloading an executable.
    ```bash
    python scripts/scan_pickle.py path/to/model_dir      # exit 1 if dangerous
    ```
-   It walks pickle opcodes with `pickletools` (no execution), lists every imported global, and labels it
-   **dangerous** (os, subprocess, builtins eval/exec, socket, pickle-in-pickle, ...), **unknown** (needs review)
-   or safe (torch tensor rebuilds, numpy arrays, OrderedDict). Handles PyTorch zip archives and concatenated
-   legacy pickles. For a second opinion, run `modelscan -p path` or `picklescan --path path` (both free).
+   It walks pickle opcodes with `pickletools` (no execution), simulates the stack and memo to resolve
+   imports, lists every imported global, and labels it **dangerous** (os, subprocess, builtins eval/exec,
+   socket, pickle-in-pickle, `torch.load`, `torch.fx`, unresolvable `STACK_GLOBAL`, ...), **unknown** (needs
+   review) or safe (an exact allowlist: torch tensor rebuilds, storages and dtypes, numpy arrays,
+   OrderedDict). Handles PyTorch zip archives, concatenated legacy pickles, and `.npy`/`.npz` object arrays;
+   unreadable archive members and members larger than `--max-member-bytes` (default 2 GiB) are flagged.
+   For a second opinion, run `modelscan -p path` or `picklescan --path path` (both free).
 3. **Load defensively even after a clean scan:**
    - `torch.load(f, weights_only=True)` (the default since PyTorch 2.6; never pass `weights_only=False` for
      untrusted files). Add needed classes with `torch.serialization.add_safe_globals` instead.
    - `np.load(f, allow_pickle=False)`; avoid `joblib`/`pickle` for untrusted input entirely.
-   - Keras 3: `load_model(path, safe_mode=True)` (default); reject `.h5`/`.keras` with Lambda layers from
-     untrusted sources.
+   - Keras 3 `.keras` files: `load_model(path, safe_mode=True)` (the default), on Keras 3.9 or newer (older
+     versions had a safe_mode bypass, CVE-2025-1550). `safe_mode` does **not** cover legacy `.h5` files: reject
+     untrusted `.h5` models outright, and avoid Lambda layers.
    - `from_pretrained(..., trust_remote_code=False)`; if remote code is truly needed, read it and pin the
      revision.
 4. **Pin and verify provenance:** pin hub downloads to a commit hash (`revision="<sha>"`), record sha256 of
