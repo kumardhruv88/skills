@@ -141,3 +141,75 @@ class ApprovalGateTests(unittest.TestCase):
                 call.write_text(json.dumps(args), encoding="utf-8")
                 with redirect_stdout(io.StringIO()):
                     self.assertEqual(gate.main([str(pol), str(call)]), code)
+
+
+ag = load("skills/11-ai-security/agent-monitoring-and-kill-switch/scripts/agent_guard.py", "agent_guard")
+
+
+class AgentGuardTests(unittest.TestCase):
+    def halt_reason(self, fn):
+        try:
+            fn()
+        except ag.Halt as h:
+            return h.reason
+        return None
+
+    def test_loop_detection(self):
+        g = ag.AgentGuard({"repeat_limit": 2})
+        g.before_tool("s", {"q": 1})
+        g.before_tool("s", {"q": 1})
+        g.before_tool("s", {"q": 2})
+        self.assertEqual(self.halt_reason(lambda: g.before_tool("s", {"q": 1})), "loop")
+        self.assertEqual(self.halt_reason(lambda: g.before_tool("other", {})), "loop")  # stays halted
+
+    def test_budgets_scope_and_breaker(self):
+        g = ag.AgentGuard({"max_steps": 2})
+        g.before_tool("a", {"i": 1}); g.before_tool("a", {"i": 2})
+        self.assertEqual(self.halt_reason(lambda: g.before_tool("a", {"i": 3})), "max-steps")
+        g = ag.AgentGuard({"allowed_tools": ["a"]})
+        self.assertEqual(self.halt_reason(lambda: g.before_tool("delete", {})), "out-of-scope-tool")
+        g = ag.AgentGuard({"max_tool_calls": {"pay": 1}})
+        g.before_tool("pay", {"n": 1})
+        self.assertEqual(self.halt_reason(lambda: g.before_tool("pay", {"n": 2})), "tool-budget")
+        g = ag.AgentGuard({"consecutive_error_limit": 2})
+        g.after_tool(ok=False); g.after_tool(ok=True); g.after_tool(ok=False)
+        self.assertEqual(self.halt_reason(lambda: g.after_tool(ok=False)), "circuit-breaker")
+        g = ag.AgentGuard({"max_cost": 0.01})
+        self.assertEqual(self.halt_reason(lambda: g.add_usage(100, 0.02)), "cost-budget")
+
+    def test_time_budget_with_fake_clock(self):
+        t = [0.0]
+        g = ag.AgentGuard({"max_seconds": 10}, clock=lambda: t[0])
+        g.before_tool("a", {})
+        t[0] = 11
+        self.assertEqual(self.halt_reason(lambda: g.before_tool("b", {})), "time-budget")
+
+    def test_kill_switch_file_and_env(self):
+        import os
+        with tempfile.TemporaryDirectory() as d:
+            stop = Path(d) / "STOP"
+            g = ag.AgentGuard({"kill_switch_file": str(stop), "kill_switch_env": "AIFORGE_TEST_KILL"})
+            g.before_tool("a", {})
+            stop.write_text("", encoding="utf-8")
+            self.assertEqual(self.halt_reason(lambda: g.before_tool("b", {})), "kill-switch")
+            g2 = ag.AgentGuard({"kill_switch_env": "AIFORGE_TEST_KILL"})
+            os.environ["AIFORGE_TEST_KILL"] = "1"
+            try:
+                self.assertEqual(self.halt_reason(lambda: g2.before_tool("a", {})), "kill-switch")
+            finally:
+                del os.environ["AIFORGE_TEST_KILL"]
+
+    def test_event_log_and_replay_example(self):
+        with tempfile.TemporaryDirectory() as d:
+            log = Path(d) / "e.jsonl"
+            g = ag.AgentGuard({"repeat_limit": 1}, log_path=str(log))
+            g.before_tool("a", {})
+            with self.assertRaises(ag.Halt):
+                g.before_tool("a", {})
+            events = [json.loads(l)["event"] for l in log.read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(events, ["tool", "halt"])
+        a = REPO / "skills/11-ai-security/agent-monitoring-and-kill-switch/assets"
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(ag.main([str(a / "trace-loop.example.jsonl"), "--limits", str(a / "limits.example.json")]), 1)
+        summary, halt = ag.replay([{"type": "tool", "tool": "search_docs", "args": {}}], {"allowed_tools": ["search_docs"]})
+        self.assertIsNone(halt)
