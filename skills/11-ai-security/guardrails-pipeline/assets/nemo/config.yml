@@ -1,0 +1,17 @@
+# NVIDIA NeMo Guardrails (Apache-2.0) config using a free local model through Ollama.
+# pip install nemoguardrails ; nemoguardrails chat --config=assets/nemo
+# Keys follow the NeMo Guardrails docs (docs.nvidia.com/nemo/guardrails); verify against the version you pin.
+models:
+  - type: main
+    engine: ollama
+    model: llama3.2
+    parameters:
+      base_url: http://localhost:11434
+
+rails:
+  input:
+    flows:
+      - self check input
+  output:
+    flows:
+      - self check output

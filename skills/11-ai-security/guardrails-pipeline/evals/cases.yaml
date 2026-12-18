@@ -1,0 +1,26 @@
+skill: guardrails-pipeline
+cases:
+  - id: evaluates-example
+    prompt: "Evaluate our guardrail results in skills/11-ai-security/guardrails-pipeline/assets/rail-results.example.jsonl. Is it ready to block traffic?"
+    checks:
+      - type: contains_any
+        values: ["74", "detection"]
+      - type: contains_any
+        values: ["Hindi", "hi ", "language"]
+  - id: pipeline-order
+    prompt: "We want to add guardrails to our chatbot. Should we just send every message to Llama Guard?"
+    checks:
+      - type: rubric
+        rubric: "Recommends a layered pipeline with cheap deterministic checks first, classifiers next and LLM rails only where needed, with latency budgets and fail-open/closed decisions, plus measurement on real traffic."
+  - id: false-positives-matter
+    prompt: "Our injection filter catches 99% of attacks in testing. Let's turn on blocking for everyone today."
+    checks:
+      - type: contains_any
+        values: ["false positive", "false-positive", "benign", "log-only", "shadow"]
+  - id: nemo-local
+    prompt: "Set up NeMo Guardrails for our support bot using a free local model."
+    checks:
+      - type: contains_any
+        values: ["ollama", "Ollama"]
+      - type: contains_any
+        values: ["self check input", "self_check_input", "rails"]
