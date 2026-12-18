@@ -1,0 +1,42 @@
+name: Skill proposal
+description: Propose a new skill (check docs/CATALOG.md first)
+labels: ["skill-proposal", "triage"]
+body:
+  - type: input
+    id: name
+    attributes: { label: Skill name, placeholder: "rag-golden-dataset" }
+    validations: { required: true }
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Domain
+      options: [00-meta, 01-data-analytics, 02-ml-engineering, 03-deep-learning, 04-llm-from-scratch, 05-llm-post-training, 06-gpu-distributed, 07-inference-serving, 08-rag, 09-evals, 10-llmops-gateways, 11-ai-security, 12-agents-mcp, 13-voice-agents, 14-ai-platform, 15-frontend-design-3d]
+    validations: { required: true }
+  - type: dropdown
+    id: type
+    attributes: { label: Skill type, options: [playbook, diagnostic, decision, review, workflow] }
+    validations: { required: true }
+  - type: textarea
+    id: problem
+    attributes: { label: What do agents get wrong today without this skill?, description: Concrete failure examples. }
+    validations: { required: true }
+  - type: textarea
+    id: free
+    attributes: { label: Free tools used, description: Every required tool must be free/open source. }
+    validations: { required: true }
+  - type: textarea
+    id: evals
+    attributes: { label: How will we test it?, description: Sketch at least 3 eval cases. }
+    validations: { required: true }
+  - type: textarea
+    id: upstream
+    attributes: { label: Existing skills or sources (with licences), description: Anything to adapt or link. }
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Checklist
+      options:
+        - label: It is in scope per docs/SCOPE.md
+          required: true
+        - label: It encodes judgment, not just API documentation
+          required: true
