@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 60,
+  "count": 61,
   "skills": [
     {
       "name": "skill-authoring",
@@ -274,6 +274,40 @@
       "description": "Check a fine-tuned model against its base model before shipping it - did the target behaviour really improve, and did general ability (forgetting) or safety (refusals, policy) get worse? Runs the same eval cases on both models and compares them pair by pair with an exact McNemar test per suite; the target suite must improve significantly, general suites may not drop, and any safety or critical case that goes from pass to fail blocks the release. Use when a LoRA/QLoRA or full fine-tune is finished, before replacing a model in production, when a fine-tune \"looks better\" from a few examples, or to add a fine-tune gate to CI.",
       "files": 4,
       "sha256": "5d0516751eeb7e2a69f59d2206fc7de4c3b5bfc4ecb5027514b2dec87f23b4d3"
+    },
+    {
+      "name": "lora-qlora-finetuning",
+      "path": "skills/05-llm-post-training/lora-qlora-finetuning",
+      "domain": "05-llm-post-training",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "free-gpu",
+      "tags": [
+        "bitsandbytes",
+        "fine-tuning",
+        "gguf",
+        "llm",
+        "lora",
+        "ollama",
+        "peft",
+        "qlora",
+        "sft",
+        "t4",
+        "trl",
+        "unsloth"
+      ],
+      "requires": [
+        "sft-dataset-curation",
+        "vram-estimation"
+      ],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Fine-tune an LLM with LoRA or QLoRA (supervised fine-tuning) on a free 16 GB T4 using Hugging Face TRL, PEFT and bitsandbytes, or Unsloth as a faster alternative - 4-bit NF4 loading, LoraConfig (rank, alpha, all-linear), current SFTConfig arguments (max_length, packing, assistant-only and completion-only loss), fp16 on T4, gradient checkpointing, paged 8-bit optimizers, eval during training, saving adapters, merging correctly and exporting to GGUF for Ollama or llama.cpp. Includes a runnable training script with a dry-run mode, pinned requirements, and a standard-library planner that counts trainable LoRA parameters per module from a config.json, estimates steps and time, and flags common mistakes. Use when fine-tuning Llama, Qwen, Mistral, Gemma or Phi models on Colab or Kaggle, choosing rank, alpha, target modules or learning rate, fixing \"unexpected keyword max_seq_length\", or merging and exporting an adapter.",
+      "files": 6,
+      "sha256": "45fb300abc284afc67f38888b3fd9c90322d361c2b2acfe49cc7fc6fcca2e7e2"
     },
     {
       "name": "sft-dataset-curation",

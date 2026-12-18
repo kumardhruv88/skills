@@ -1,0 +1,14 @@
+# LoRA/QLoRA SFT recipe (train_sft_lora.py). Lower bounds checked 2026-12-18:
+# trl 1.0.0 has every SFTConfig argument the script uses, supports Python 3.10 and needs transformers>=4.56.2
+# (which accepts from_pretrained(dtype=...)), accelerate>=1.4.0 and datasets>=4.7.0. Transformers' minimum
+# bitsandbytes for 4-bit loading is 0.46.1; current bitsandbytes documents torch>=2.6. Newest at the time of writing:
+# trl 1.20.0, transformers 5.27.1, peft 0.22.0, bitsandbytes 0.51.0 (the newest
+# trl, transformers and peft need Python >= 3.11).
+# Colab and Kaggle already ship torch with CUDA: do not reinstall it there.
+torch>=2.6
+transformers>=4.56.2
+trl>=1.0.0
+peft>=0.19.0
+bitsandbytes>=0.46.1
+accelerate>=1.4.0
+datasets>=4.7.0

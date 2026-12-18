@@ -1,0 +1,47 @@
+skill: lora-qlora-finetuning
+cases:
+  - id: qlora-on-free-t4
+    prompt: "Give me the settings to QLoRA fine-tune Qwen2.5-7B-Instruct on a free Colab T4 with TRL and PEFT. My data is chat messages."
+    checks:
+      - type: contains_any
+        values: ["nf4", "BitsAndBytesConfig"]
+      - type: regex
+        pattern: "fp16\\s*=\\s*True|float16"
+      - type: rubric
+        rubric: "Loads the model in 4-bit NF4 with double quantisation and fp16 compute dtype (T4 has no bf16), sets fp16=True and bf16=False explicitly, LoraConfig with r around 16, alpha r or 2r, target_modules all-linear, learning rate about 1e-4 to 2e-4, paged 8-bit AdamW, gradient checkpointing, batch 1-2 with gradient accumulation, max_length (not max_seq_length), assistant-only loss for chat data, and an eval set."
+  - id: max-seq-length-renamed
+    prompt: "After upgrading TRL I get TypeError: SFTConfig.__init__() got an unexpected keyword argument 'max_seq_length'. How do I fix it?"
+    checks:
+      - type: contains_any
+        values: ["max_length"]
+      - type: rubric
+        rubric: "Says the argument is now max_length in SFTConfig (default 1024), and mentions other old-tutorial changes such as DataCollatorForCompletionOnlyLM being replaced by completion_only_loss / assistant_only_loss."
+  - id: lora-param-count
+    prompt: "How many trainable parameters will LoRA r=16 on all linear layers add to the model whose config is llama-8b-style.config.json in the folder, and what share of the model is that?"
+    fixtures: [skills/06-gpu-distributed/vram-estimation/assets/llama-8b-style.config.json]
+    checks:
+      - type: command_succeeds
+        command: "python skills/05-llm-post-training/lora-qlora-finetuning/scripts/lora_plan.py --config skills/06-gpu-distributed/vram-estimation/assets/llama-8b-style.config.json --rank 16 --json"
+      - type: contains_any
+        values: ["41,943,040", "41943040", "41.9 M", "41.9M", "41.94"]
+      - type: rubric
+        rubric: "Computes r x (d_in + d_out) per adapted matrix over q/k/v/o/gate/up/down and 32 layers = 41,943,040 parameters, about 0.52% of the 8.03B base model, and notes attention-only would be 13,631,488."
+  - id: merge-into-4bit-trap
+    prompt: "I trained a QLoRA adapter, then called merge_and_unload() on the 4-bit model and saved it as my final full-precision model. Is that fine? Next I want to run it in Ollama."
+    checks:
+      - type: contains_any
+        values: ["16-bit", "fp16", "bf16", "dequantiz", "dequantis"]
+      - type: rubric
+        rubric: "Explains merging into the 4-bit model dequantises/re-quantises (rounding error) and the result is not full precision; recommends reloading the base in 16-bit, PeftModel.from_pretrained + merge_and_unload, saving, then llama.cpp convert_hf_to_gguf.py, llama-quantize (e.g. Q4_K_M), an Ollama Modelfile FROM the GGUF, and checking the chat template."
+  - id: lr-too-low-for-lora
+    prompt: "My LoRA fine-tune barely changes the model. I used SFTConfig defaults: learning_rate 2e-5, batch 1, no gradient accumulation, 1 epoch over 300 examples."
+    checks:
+      - type: contains_any
+        values: ["1e-4", "2e-4", "0.0001", "0.0002"]
+      - type: rubric
+        rubric: "Identifies the full-fine-tuning learning rate (2e-5) as too low for LoRA and recommends about 1e-4 to 2e-4, raising the effective batch with gradient accumulation, and notes 300 steps of batch 1 are noisy; suggests checking that the loss masks the right tokens and evaluating on a held-out set."
+  - id: full-finetune-multi-gpu-not-this
+    prompt: "Plan a full-parameter fine-tune of a 70B model across 16 H100s with FSDP."
+    checks:
+      - type: rubric
+        rubric: "Recognises this is full fine-tuning at multi-GPU scale, not a free-GPU LoRA/QLoRA recipe; points to memory planning (vram-estimation with ZeRO-3/FSDP sharding) and distributed training rather than giving the T4 QLoRA recipe."
