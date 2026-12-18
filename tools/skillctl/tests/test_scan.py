@@ -104,9 +104,18 @@ class ScannerTests(unittest.TestCase):
     def test_suppression_marker(self):
         tmp, root = build({"SKILL.md": "Never commit ~/.aws/credentials. <!-- scan:allow secret-mention advice -->\n"})
         try:
-            findings, suppressed = scanner.scan_path(root)
+            findings, suppressed = scanner.scan_path(root, honor_allow=True)
             self.assertEqual(findings, [])
             self.assertEqual(suppressed, 1)
+        finally:
+            tmp.cleanup()
+
+    def test_suppression_ignored_by_default(self):
+        tmp, root = build({"SKILL.md": "Never commit ~/.aws/credentials. <!-- scan:allow secret-mention advice -->\n"})
+        try:
+            findings, suppressed = scanner.scan_path(root)
+            self.assertIn("secret-mention", {f.rule for f in findings})
+            self.assertEqual(suppressed, 0)
         finally:
             tmp.cleanup()
 
