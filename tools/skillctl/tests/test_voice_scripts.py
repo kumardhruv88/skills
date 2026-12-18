@@ -145,5 +145,61 @@ class VoiceThreatCheckTests(unittest.TestCase):
                                                      "recording": dict(rec, retention_days=800)}))
 
 
+st = load("skills/13-voice-agents/stt-selection/scripts/stt_score.py", "stt_score")
+ST_ASSETS = REPO / "skills/13-voice-agents/stt-selection/assets"
+
+
+class SttScoreTests(unittest.TestCase):
+    def row(self, rep, system, lang="ALL"):
+        return next(r for r in rep["results"] if r["system"] == system and r["lang"] == lang)
+
+    def test_align_counts(self):
+        self.assertEqual(st.align("a b c".split(), "a b c".split()), (0, 0, 0))
+        self.assertEqual(st.align("a b c".split(), "a x c".split()), (1, 0, 0))
+        self.assertEqual(st.align("a b c".split(), "a c".split()), (0, 1, 0))
+        self.assertEqual(st.align("a b c".split(), "a b c d".split()), (0, 0, 1))
+        self.assertEqual(st.align([], ["x"]), (0, 0, 1))
+        self.assertEqual(sum(st.align(list("kitten"), list("sitting"))), 3)
+
+    def test_normalize_keeps_indic_marks_and_strips_punct(self):
+        self.assertEqual(st.normalize("Hello, World!  It\u2019s OK."), "hello world its ok")
+        self.assertEqual(st.normalize("चाहिए।"), "चाहिए")
+        self.assertEqual(st.normalize("\uff21\uff22"), "ab")  # NFKC full-width
+
+    def test_corpus_level_not_average(self):
+        rows = [{"ref": "a", "hyps": {"s": "b"}}, {"ref": "a b c d e f g h i j", "hyps": {"s": "a b c d e f g h i j"}}]
+        r = self.row(st.score(rows), "s")
+        self.assertAlmostEqual(r["wer"], 1 / 11, places=4)  # average of rates would be 0.5
+
+    def test_hallucination_keywords_and_missing(self):
+        rows = [{"ref": "", "hyps": {"s": "thanks for watching", "t": ""}},
+                {"ref": "call 4521 now", "hyps": {"s": "call 4521 now"}, "keywords": ["4521"]}]
+        rep = st.score(rows)
+        s, t = self.row(rep, "s"), self.row(rep, "t")
+        self.assertEqual((s["hallucinations"], s["silence_clips"]), (1, 1))
+        self.assertEqual(s["keyword_recall"], 1.0)
+        self.assertEqual((t["hallucinations"], t["missing"]), (0, 1))
+        self.assertEqual(len(rep["results"]), 2)  # single language: no duplicate per-language rows
+
+    def test_example_and_gate(self):
+        with redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(st.main([str(ST_ASSETS / "results.example.jsonl")]), 0)
+        self.assertIn("faster-whisper-small-int8", out.getvalue())
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(st.main([str(ST_ASSETS / "results.example.jsonl"), "--system", "vosk-small-en", "--max-wer", "0.2"]), 1)
+            self.assertEqual(st.main([str(ST_ASSETS / "results.example.jsonl"), "--system", "faster-whisper-small-int8", "--max-wer", "0.25"]), 0)
+        with redirect_stderr(io.StringIO()), redirect_stdout(io.StringIO()):
+            self.assertEqual(st.main([str(ST_ASSETS / "results.example.jsonl"), "--system", "nope", "--max-wer", "0.2"]), 2)
+
+    def test_bad_input(self):
+        with tempfile.TemporaryDirectory() as d:
+            for content in ('{"ref": "a"}', '{"ref": "a", "hyps": {"s": 1}}', '{"ref": 3, "hyps": {"s": "a"}}', "",
+                            '{"ref": "a", "hyps": {"s": "a"}, "keywords": "a"}'):
+                p = Path(d) / "r.jsonl"
+                p.write_text(content, encoding="utf-8")
+                with self.assertRaises(ValueError, msg=content):
+                    st.load(p)
+
+
 if __name__ == "__main__":
     unittest.main()
