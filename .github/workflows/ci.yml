@@ -49,3 +49,20 @@ jobs:
             python tools/skillctl/install.py --agent "$a" --all --project-dir "$RUNNER_TEMP/proj"
           done
           python tools/skillctl/install.py --agent claude --uninstall --all --project-dir "$RUNNER_TEMP/proj"
+
+  arena:
+    name: arena (scorer unit tests + browser self-test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci
+      - name: Scorer unit tests
+        run: npm run test:arena
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Arena self-test (good site must beat flawed site)
+        run: npm run arena:selftest
