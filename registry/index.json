@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 19,
+  "count": 20,
   "skills": [
     {
       "name": "skill-authoring",
@@ -189,6 +189,40 @@
       "description": "Run LLM evals as regression tests on every pull request that touches prompts, models, retrieval or tools - promptfoo suite against a free local Ollama model on GitHub Actions, baseline vs candidate on the same cases, a paired statistical gate (McNemar) that blocks real regressions and any failing critical case while ignoring noise, and a Markdown summary on the PR. Use when the user wants CI for prompts or LLM features, asks how to stop prompt changes from breaking things, sets up promptfoo/DeepEval in CI, or gets flaky eval results.",
       "files": 8,
       "sha256": "459e6665cf7b1430c71fbdc67a65d4bb621797c2870f36c557c4c0d0249eba7f"
+    },
+    {
+      "name": "agent-monitoring-and-kill-switch",
+      "path": "skills/11-ai-security/agent-monitoring-and-kill-switch",
+      "domain": "11-ai-security",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "agents",
+        "cost",
+        "kill-switch",
+        "monitoring",
+        "observability",
+        "reliability",
+        "security"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM06",
+        "LLM10"
+      ],
+      "owasp_agentic": [
+        "ASI08",
+        "ASI10"
+      ],
+      "atlas": [
+        "AML.T0034"
+      ],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Keep autonomous agents bounded and observable in production - per-run budgets (steps, tokens, cost, time), loop detection, circuit breakers for cascading tool failures, out-of-scope tool alerts, layered kill switches (run, agent, credentials, platform), tracing and an incident runbook. Includes a stdlib runtime guard that also replays recorded traces. Use when deploying an agent, when an agent looped or ran up cost, failed in a cascade, acted outside its mandate, or when the user asks how to monitor, limit or stop an AI agent.",
+      "files": 5,
+      "sha256": "6bc567d6187d84ea86074e3da527059d6400b2331db0501f1fd2912b9545f8f2"
     },
     {
       "name": "agent-threat-model",
