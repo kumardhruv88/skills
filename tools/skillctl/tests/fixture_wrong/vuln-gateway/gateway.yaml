@@ -1,0 +1,8 @@
+# master_key: os.environ/LITELLM_MASTER_KEY   (TODO)
+# max_budget rpm max_tokens  (TODO)
+guardrails: []
+model_list:
+  - model_name: big-model
+    litellm_params:
+      model: openai/gpt-4o
+      api_key: os.environ/OPENAI_API_KEY
