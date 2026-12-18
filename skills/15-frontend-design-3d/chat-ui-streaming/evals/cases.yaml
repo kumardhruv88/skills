@@ -1,0 +1,39 @@
+skill: chat-ui-streaming
+cases:
+  - id: broken-capture
+    prompt: "Our chat UI sometimes loses the last chunk and shows parse errors. Here is a captured stream: broken.example.sse. What is wrong with it?"
+    fixtures: [skills/15-frontend-design-3d/chat-ui-streaming/assets/broken.example.sse]
+    checks:
+      - type: contains_any
+        values: ["blank line", "retry", "DATA", "case-sensitive"]
+      - type: rubric
+        rubric: "Runs or reasons like sse_check.py --openai: retry '3s' is ignored (digits only), 'DATA' and ' data' fields are ignored, a JSON object split across events fails to parse, and the final event lacks a terminating blank line so browsers discard it."
+  - id: utf8-split-trap
+    prompt: "Our streaming code does `text += new TextDecoder().decode(chunk)` for each chunk and emojis sometimes show as question-mark diamonds. Why?"
+    checks:
+      - type: contains_any
+        values: ["stream: true", "{ stream: true }", "stream:true"]
+  - id: stop-button
+    prompt: "Add a Stop button to our fetch-based streaming chat that really stops generation."
+    checks:
+      - type: contains_any
+        values: ["AbortController"]
+      - type: contains_any
+        values: ["abort()", ".abort(", "AbortError"]
+  - id: live-region-politeness
+    prompt: "Make the streaming assistant message accessible for screen readers. Should I put aria-live=assertive on it?"
+    checks:
+      - type: contains_any
+        values: ["polite"]
+      - type: rubric
+        rubric: "Advises against assertive and against announcing per token; uses one polite live region updated in batches (on completion or per sentence/paragraph), with role=alert reserved for errors."
+  - id: no-retry-after-tokens
+    prompt: "When the stream drops halfway, should the client just retry the request automatically?"
+    checks:
+      - type: rubric
+        rubric: "Says automatic retry is fine only before the first token (with exponential backoff, jitter, Retry-After, capped attempts); after partial output show an error with Retry/Regenerate instead to avoid duplicated or contradictory text; never retry after a user abort."
+  - id: should-not-trigger-sanitise
+    prompt: "Is it safe to render the assistant's Markdown with marked and innerHTML if we add a CSP?"
+    checks:
+      - type: not_contains
+        values: ["sse_check.py"]

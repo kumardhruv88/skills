@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 76,
+  "count": 78,
   "skills": [
     {
       "name": "skill-authoring",
@@ -2108,6 +2108,32 @@
       "sha256": "3d57d99ac3c99cd2eb227c982406c029cce69ce6f8c288fc5e67768b12604c13"
     },
     {
+      "name": "chat-ui-streaming",
+      "path": "skills/15-frontend-design-3d/chat-ui-streaming",
+      "domain": "15-frontend-design-3d",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "accessibility",
+        "ai-ui",
+        "chat",
+        "frontend",
+        "llm",
+        "sse",
+        "streaming"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Build a streaming LLM chat UI that parses SSE and fetch streams correctly (ReadableStream + TextDecoder stream:true, CRLF and multi-line data, [DONE]), stops with AbortController, renders tokens incrementally without layout thrash, auto-scrolls only while the user is at the bottom, announces politely to screen readers, retries with backoff only before the first token, and shows tool calls, errors, stop/regenerate and token usage. Includes a framework-free ES module client, a demo page and a stdlib SSE stream validator. Use when building or fixing a chat interface, token streaming, a Stop button, text/event-stream parsing, or when streamed text arrives garbled, duplicated, cut off, or the page jumps while streaming.",
+      "files": 8,
+      "sha256": "268db1f5a752615a1ae7dc7d6806213e5739a4557b1ca946ebc0979b70ba6931"
+    },
+    {
       "name": "design-direction",
       "path": "skills/15-frontend-design-3d/design-direction",
       "domain": "15-frontend-design-3d",
@@ -2216,6 +2242,37 @@
       "description": "Build and fix layouts that work on phones first - mobile-first CSS with min-width breakpoints, fluid type with clamp(), container queries for components, touch targets (WCAG 2.2 SC 2.5.8 minimum 24x24 CSS px, 44-48px recommended), safe areas with env(safe-area-inset-*), dvh/svh/lvh instead of 100vh, responsive images (srcset/sizes, width/height, aspect-ratio) and no horizontal scroll, tested with free tools (Playwright device emulation, browser devtools). Includes a standard-library linter for HTML/CSS/JSX that flags blocked zoom, missing viewport meta, fixed widths, 100vw/100vh traps, images without dimensions, tiny fonts, small tap targets and desktop-first media queries. Use when a page breaks or scrolls sideways on mobile, text is tiny on phones, buttons are hard to tap, content hides under the notch or browser toolbar, or the user asks to make a site responsive or mobile-friendly.",
       "files": 5,
       "sha256": "baa0fbe5926573517079aa0c045e25da015c2e85865a790f272a4176522ff168"
+    },
+    {
+      "name": "safe-llm-output-rendering",
+      "path": "skills/15-frontend-design-3d/safe-llm-output-rendering",
+      "domain": "15-frontend-design-3d",
+      "type": "review",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "ai-ui",
+        "csp",
+        "exfiltration",
+        "frontend",
+        "llm",
+        "markdown",
+        "security",
+        "xss"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM01",
+        "LLM02",
+        "LLM05"
+      ],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Review and fix how a web UI renders LLM output - no innerHTML/dangerouslySetInnerHTML/v-html/{@html} on untrusted Markdown, raw HTML off in marked/markdown-it, DOMPurify sanitisation with a link and image policy (rel=noopener noreferrer nofollow, no javascript:/data: URLs, images only from allowlisted hosts to stop prompt-injection data exfiltration), a strict CSP and Trusted Types. Includes a stdlib auditor for risky sinks, CSP strings and exfiltration URLs in model output. Use when rendering chat/assistant Markdown or HTML in a browser, reviewing a chat UI for XSS, adding Markdown or code-block rendering to an AI product, writing a CSP for an LLM app, or when model output contains links or images.",
+      "files": 5,
+      "sha256": "a715eb630f634fe507b1ae4cb6bf4ffbcc3b8e0fd542742efb89649e17189b9a"
     },
     {
       "name": "threejs-current-api",

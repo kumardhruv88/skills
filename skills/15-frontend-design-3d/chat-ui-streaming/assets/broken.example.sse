@@ -1,0 +1,10 @@
+data: {"choices":[{"delta":{"content":"Hi"}}]}
+
+retry: 3s
+DATA: oops
+ data: indented
+data: {"choices":[{"delta":
+
+data: [DONE]
+
+data: {"late": true}

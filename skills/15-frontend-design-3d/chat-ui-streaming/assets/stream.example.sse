@@ -1,0 +1,17 @@
+: keep-alive
+retry: 3000
+id: 1
+event: delta
+data: {"text": "Hel"}
+
+id: 2
+event: delta
+data: {"text":
+data:  "lo"}
+
+event: tool_call
+data: {"name": "search", "arguments": {"q": "weather"}}
+
+event: usage
+data: {"input_tokens": 12, "output_tokens": 5}
+

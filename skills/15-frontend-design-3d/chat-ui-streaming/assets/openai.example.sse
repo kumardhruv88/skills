@@ -1,0 +1,6 @@
+data: {"id":"c1","choices":[{"delta":{"content":"Hel"}}]}
+
+data: {"id":"c1","choices":[{"delta":{"content":"lo"}}]}
+
+data: [DONE]
+

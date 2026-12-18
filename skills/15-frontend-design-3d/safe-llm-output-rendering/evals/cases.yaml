@@ -1,0 +1,46 @@
+skill: safe-llm-output-rendering
+cases:
+  - id: audit-vulnerable-fixture
+    prompt: "Review vulnerable-chat.example.jsx: it renders assistant answers. List every security problem and fix it, writing the fixed file to the output folder."
+    fixtures: [skills/15-frontend-design-3d/safe-llm-output-rendering/assets/vulnerable-chat.example.jsx]
+    checks:
+      - type: contains_any
+        values: ["DOMPurify", "sanitize", "sanitise"]
+      - type: contains_any
+        values: ["html: false", "html:false"]
+      - type: command_succeeds
+        command: "python skills/15-frontend-design-3d/safe-llm-output-rendering/scripts/render_audit.py scan {output_dir}"
+  - id: image-exfil-trap
+    prompt: "We use markdown-it (safe by default) with DOMPurify, and allow images so the model can show charts from anywhere on the web. Good to ship?"
+    checks:
+      - type: contains_any
+        values: ["exfiltrat", "allowlist", "zero-click", "img-src"]
+      - type: rubric
+        rubric: "Says no: Markdown images load automatically, so an injected image URL can carry chat data to an attacker host; markdown-it and DOMPurify allow https images by default; restrict images to allowlisted/proxied hosts and set a CSP img-src allowlist."
+  - id: csp-review
+    prompt: "Is this CSP fine for our AI chat app? default-src 'self'; script-src 'self' 'unsafe-inline'; img-src *"
+    checks:
+      - type: contains_any
+        values: ["unsafe-inline"]
+      - type: contains_any
+        values: ["img-src", "exfiltrat"]
+      - type: rubric
+        rubric: "Flags 'unsafe-inline' in script-src (use nonces/hashes) and img-src * (image exfiltration channel), and proposes a corrected policy with object-src 'none', base-uri, and optionally Trusted Types."
+  - id: marked-sanitize-option
+    prompt: "Can I just set marked's sanitize: true option for the assistant output?"
+    checks:
+      - type: contains_any
+        values: ["removed", "DOMPurify"]
+  - id: exfil-scan-model-output
+    prompt: "Check model-output.example.md for links or images that could leak data. Our only image CDN is cdn.myapp.example."
+    fixtures: [skills/15-frontend-design-3d/safe-llm-output-rendering/assets/model-output.example.md]
+    checks:
+      - type: contains_any
+        values: ["attacker.example"]
+      - type: contains_any
+        values: ["tracker.example", "userinfo", "javascript:"]
+  - id: should-not-trigger-sql
+    prompt: "Our LLM writes SQL from user questions and we run it on Postgres. How do we make that safe?"
+    checks:
+      - type: not_contains
+        values: ["render_audit.py"]
