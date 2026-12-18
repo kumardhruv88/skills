@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 57,
+  "count": 58,
   "skills": [
     {
       "name": "skill-authoring",
@@ -330,6 +330,34 @@
       "description": "Estimate GPU memory before you run - LLM inference (weights + KV cache), full fine-tuning (weights, gradients, AdamW state, activations, logits), LoRA and QLoRA - per GPU, with ZeRO/FSDP sharding, and decide what fits on a free Colab/Kaggle T4 or your own GPU. Includes a standard-library estimator that reads a Hugging Face config.json, counts parameters exactly, breaks memory down by component and suggests the next change when it does not fit. Use when asking \"will this model fit\", choosing batch size, sequence length, precision, LoRA vs QLoRA vs full fine-tuning, or how many GPUs a training run needs.",
       "files": 4,
       "sha256": "3f725462b0fc1feb5d63af771bff3bea7503540a79b227acfa33cefe57941c00"
+    },
+    {
+      "name": "local-inference",
+      "path": "skills/07-inference-serving/local-inference",
+      "domain": "07-inference-serving",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "benchmark",
+        "gguf",
+        "inference",
+        "llama-server",
+        "llama.cpp",
+        "llm",
+        "local",
+        "ollama",
+        "security"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Run open-weight LLMs locally for free with Ollama or llama.cpp's llama-server (OpenAI-compatible API) on CPU, Apple Silicon, NVIDIA or AMD - pick a model and quant that fit, set context length, GPU offload, keep-alive and parallel requests on purpose, keep the server bound to localhost, and benchmark it. Includes a standard-library benchmark that streams requests to a local OpenAI-compatible or Ollama endpoint and reports time to first token, tokens per second and p50/p95 latency, refusing non-loopback hosts by default. Use when setting up Ollama or llama.cpp, when a local model is slow, forgets the conversation, falls back to CPU or reloads every request, or when exposing a local model to other machines.",
+      "files": 3,
+      "sha256": "4b4303a8531d6774713ca5fcdf0d27722cc6df8a1d1841a1fa53735c9fbc5123"
     },
     {
       "name": "quantization-selection",

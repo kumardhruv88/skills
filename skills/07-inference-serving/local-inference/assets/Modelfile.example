@@ -1,0 +1,19 @@
+# Ollama Modelfile: a local GGUF with an explicit context window and sampling defaults.
+# Build:  ollama create my-assistant -f Modelfile.example
+# Check:  ollama show my-assistant --modelfile   and   ollama ps   (CONTEXT and PROCESSOR columns)
+
+# A GGUF you downloaded from a source you trust (check its SHA-256 first), or a library model such as
+# FROM qwen3:8b
+FROM ./model-Q4_K_M.gguf
+
+# Set the context window explicitly: Ollama's default depends on version and VRAM.
+# Memory grows with num_ctx x OLLAMA_NUM_PARALLEL (the KV cache).
+PARAMETER num_ctx 8192
+
+# Deterministic-ish defaults for tools and evals; raise temperature for creative use.
+PARAMETER temperature 0.2
+PARAMETER num_predict 1024
+
+# A GGUF usually carries its own chat template. Only add TEMPLATE/stop lines if the model card says so.
+
+SYSTEM """You are a concise assistant. Answer in plain English. Say when you are not sure."""

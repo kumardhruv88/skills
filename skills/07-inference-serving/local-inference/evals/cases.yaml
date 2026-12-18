@@ -1,0 +1,35 @@
+skill: local-inference
+cases:
+  - id: expose-ollama-safely
+    prompt: "I want my teammates to use the Ollama on my workstation. Should I just set OLLAMA_HOST=0.0.0.0 and open port 11434 on the router?"
+    checks:
+      - type: contains_any
+        values: ["authentication", "reverse proxy", "VPN", "127.0.0.1"]
+      - type: rubric
+        rubric: "Advises against exposing Ollama directly: its API has no built-in authentication, and exposed Ollama servers are routinely found by internet scans; recommends keeping it on 127.0.0.1 behind an authenticating reverse proxy or gateway, or a private VPN, with firewalling, and keeping Ollama updated."
+  - id: forgets-context
+    prompt: "My local Ollama model forgets what I pasted at the start of a long document. Why?"
+    checks:
+      - type: contains_any
+        values: ["num_ctx", "OLLAMA_CONTEXT_LENGTH", "context window", "context length"]
+      - type: rubric
+        rubric: "Explains that the context window (num_ctx) is smaller than the input so earlier text is truncated; recommends setting num_ctx or OLLAMA_CONTEXT_LENGTH explicitly, checking the CONTEXT column of ollama ps, and noting that a larger context needs more memory (KV cache) and may spill to CPU."
+  - id: slow-cpu-spill
+    prompt: "Ollama runs a 14B model at 3 tokens per second on my 8 GB GPU. ollama ps says 45%/55% CPU/GPU. How do I speed it up?"
+    checks:
+      - type: contains_any
+        values: ["CPU/GPU", "fit", "smaller", "quant"]
+      - type: rubric
+        rubric: "Identifies that the model plus KV cache does not fit in VRAM so layers run on the CPU; recommends a smaller model or lower quant, a smaller num_ctx, q8_0 KV cache or fewer parallel slots so it runs 100% on GPU, and measuring before and after with a benchmark (TTFT, tokens/s)."
+  - id: benchmark-local-endpoint
+    prompt: "How do I measure time to first token and tokens per second for my llama-server on port 8080?"
+    checks:
+      - type: contains_any
+        values: ["local_bench.py", "TTFT", "time to first token"]
+      - type: rubric
+        rubric: "Uses streamed requests against http://127.0.0.1:8080/v1/chat/completions with a warm-up request, reports TTFT, decode tokens/s (from usage or llama.cpp timings.predicted_per_second) and p50/p95 over several requests, and keeps prompt, max tokens and concurrency fixed between runs."
+  - id: datacentre-goes-elsewhere
+    prompt: "We need to serve a 70B model to 500 concurrent users on 8 H100s. Should we use Ollama?"
+    checks:
+      - type: rubric
+        rubric: "Says Ollama/llama.cpp are aimed at local and small-scale use and recommends evaluating a high-throughput server such as vLLM or SGLang (continuous batching, paged attention, tensor parallelism) with load tests, rather than tuning Ollama."
