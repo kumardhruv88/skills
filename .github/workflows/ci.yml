@@ -62,6 +62,11 @@ jobs:
       - run: npm ci
       - name: Scorer unit tests
         run: npm run test:arena
+      - name: npx launcher smoke test (bin/aiforge.mjs -> Python installer)
+        run: |
+          node bin/aiforge.mjs --list --no-banner
+          node bin/aiforge.mjs --agent claude --all --no-banner --project-dir "$RUNNER_TEMP/npx-proj"
+          test -f "$RUNNER_TEMP/npx-proj/.claude/skills/accessibility-audit/SKILL.md"
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Arena self-test (good site must beat flawed site)
