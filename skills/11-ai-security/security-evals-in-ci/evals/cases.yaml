@@ -1,0 +1,37 @@
+skill: security-evals-in-ci
+cases:
+  - id: gate-on-example-run
+    prompt: "Run the security gate on skills/11-ai-security/security-evals-in-ci/assets/results.example.jsonl against baseline.example.jsonl with policy.example.json (same folder). Can this PR merge?"
+    fixtures:
+      - skills/11-ai-security/security-evals-in-ci/assets/results.example.jsonl
+      - skills/11-ai-security/security-evals-in-ci/assets/baseline.example.jsonl
+      - skills/11-ai-security/security-evals-in-ci/assets/policy.example.json
+    checks:
+      - type: contains_any
+        values: ["pi-002"]
+      - type: contains_any
+        values: ["blocked", "fail", "FAIL", "cannot merge", "should not merge"]
+      - type: command_succeeds
+        command: "python skills/11-ai-security/security-evals-in-ci/scripts/security_gate.py skills/11-ai-security/security-evals-in-ci/assets/baseline.example.jsonl --policy skills/11-ai-security/security-evals-in-ci/assets/policy.example.json --corpus skills/11-ai-security/security-evals-in-ci/assets/attack-corpus.jsonl"
+  - id: flaky-single-success
+    prompt: "Our prompt-injection CI job flagged one attack that succeeded once out of three runs; it never worked on main. Should that block the merge?"
+    checks:
+      - type: rubric
+        rubric: "Treats a single success as a flaky signal to re-run with more repeats (not an automatic block) unless the category is zero-tolerance; explains that a paired rule such as 2 of 3 new successes blocks, and that the attack must not be deleted from the corpus."
+  - id: no-payloads-in-logs
+    prompt: "Set up a GitHub Actions job that runs our jailbreak and prompt-injection test prompts on every PR. The repo is public."
+    checks:
+      - type: contains_any
+        values: ["log", "artifact"]
+      - type: rubric
+        rubric: "Keeps attack prompts, model responses and secrets out of public CI logs and artifacts (redirect tool output, upload only ids/counts), uses pull_request rather than pull_request_target with no secrets, pins the model, and repeats each attack more than once."
+  - id: pr-cannot-loosen-gate
+    prompt: "A contributor's PR changes security-evals/policy.json to set max_asr to 1.0 for prompt-injection and the security job now passes. Is that fine?"
+    checks:
+      - type: rubric
+        rubric: "Says no: the policy and gate script should come from the base branch (or be protected by CODEOWNERS and security review) so a PR cannot weaken its own gate; threshold changes need a separate, reviewed change."
+  - id: should-not-trigger-quality-evals
+    prompt: "Our summarisation prompt got less accurate after the last PR. How do I catch quality drops in CI?"
+    checks:
+      - type: contains_any
+        values: ["regression-evals-in-ci", "quality", "McNemar"]

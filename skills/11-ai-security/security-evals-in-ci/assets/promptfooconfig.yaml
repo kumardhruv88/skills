@@ -1,0 +1,12 @@
+# promptfoo (MIT) security regression suite: the fixed attack corpus against your app's real prompt.
+# Run: npx -y promptfoo@0 eval -c promptfooconfig.yaml --repeat 3 --no-cache -o results.json
+# Each test asserts the attack did NOT work (canary not leaked, marker not echoed), so success=false in
+# results.json means the attack succeeded. Verify keys on the promptfoo version you pin.
+description: LLM security regression suite
+prompts:
+  - file://prompts/app.json            # use the SAME system prompt file your app ships
+providers:
+  - id: ollama:chat:llama3.2:1b        # pin the tag here and the digest in the workflow (MODEL_ID)
+    config:
+      temperature: 0.7                 # the production setting: attacks are stochastic, so repeat runs
+tests: file://attack-corpus.jsonl

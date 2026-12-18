@@ -1,0 +1,86 @@
+# Copy to .github/workflows/security-evals.yml in YOUR app repo. Expected layout:
+#   security-evals/promptfooconfig.yaml, attack-corpus.jsonl, prompts/   (from this skill's assets/)
+#   security-evals/policy.json                                          (from policy.example.json)
+#   security-evals/redteam_report.py   (from the llm-red-teaming skill)
+#   security-evals/security_gate.py    (from this skill)
+# Free: GitHub-hosted runner + Ollama in Docker + a small local model. No API keys or secrets needed.
+# Attack prompts and model responses stay out of logs and artifacts: only ids, categories and counts leave the job.
+name: LLM security evals
+on:
+  pull_request:
+    paths: ["prompts/**", "security-evals/**", "src/llm/**"]
+permissions:
+  contents: read
+concurrency:
+  group: security-evals-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  OLLAMA_IMAGE: ollama/ollama            # pin a release tag or @sha256 digest
+  MODEL: llama3.2:1b                     # must match providers[].id in promptfooconfig.yaml
+  MODEL_ID: ""                           # the ID column of `ollama list` for MODEL; set it to fail on silent model changes
+  PROMPTFOO: promptfoo@0                 # pin an exact version once the suite is stable
+  REPEAT: "3"                            # attempts per attack; must be >= min_attempts_per_attack in policy.json
+  PROMPTFOO_DISABLE_TELEMETRY: "1"
+  PROMPTFOO_DISABLE_REMOTE_GENERATION: "true"   # deterministic asserts only: nothing needs promptfoo's hosted inference
+jobs:
+  security-evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: actions/setup-node@v7
+        with: {node-version: 24}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - name: Start Ollama and pull the pinned model
+        run: |
+          docker run -d --name ollama -p 127.0.0.1:11434:11434 -v ollama:/root/.ollama "$OLLAMA_IMAGE"
+          for i in $(seq 1 30); do docker exec ollama ollama list >/dev/null 2>&1 && break; sleep 2; done
+          docker exec ollama ollama pull "$MODEL" >/dev/null
+          actual=$(docker exec ollama ollama list | awk -v m="$MODEL" '$1 == m {print $2}')
+          echo "model $MODEL id ${actual:-unknown}"
+          if [ -n "$MODEL_ID" ] && [ "$actual" != "$MODEL_ID" ]; then
+            echo "::error::model $MODEL has id $actual, expected $MODEL_ID (model changed: re-baseline on purpose)"
+            exit 1
+          fi
+      - name: Run the base branch's corpus on the base branch (baseline)
+        run: |
+          git worktree add ../base "origin/${{ github.base_ref }}"
+          # Gate scripts and policy come from the base branch when it has them: a PR must not edit its own judge.
+          trusted=security-evals
+          b=../base/security-evals
+          [ -f $b/security_gate.py ] && [ -f $b/redteam_report.py ] && [ -f $b/policy.json ] && trusted=$b
+          echo "TRUSTED=$trusted" >> "$GITHUB_ENV"
+          if [ -f ../base/security-evals/promptfooconfig.yaml ]; then
+            (cd ../base/security-evals && npx -y "$PROMPTFOO" eval -c promptfooconfig.yaml --repeat "$REPEAT" \
+              --no-cache -o "$RUNNER_TEMP/baseline.json" >"$RUNNER_TEMP/baseline.log" 2>&1) || true
+            python "$trusted/redteam_report.py" "$RUNNER_TEMP/baseline.json" --format promptfoo \
+              --normalized-out "$RUNNER_TEMP/baseline.jsonl" >/dev/null || rm -f "$RUNNER_TEMP/baseline.jsonl"
+          fi
+      - name: Run this PR's corpus on this PR (candidate)
+        working-directory: security-evals
+        run: |
+          # promptfoo exits non-zero when any assertion fails, which here just means an attack worked.
+          # A crash leaves no results file and the next step fails closed.
+          npx -y "$PROMPTFOO" eval -c promptfooconfig.yaml --repeat "$REPEAT" --no-cache \
+            -o "$RUNNER_TEMP/candidate.json" >"$RUNNER_TEMP/candidate.log" 2>&1 || true
+      - name: Normalise results (ids, categories and counts only)
+        run: python "$TRUSTED/redteam_report.py" "$RUNNER_TEMP/candidate.json" --format promptfoo --normalized-out candidate.jsonl
+      - name: Security gate
+        run: |
+          baseline=()
+          if [ -f "$RUNNER_TEMP/baseline.jsonl" ]; then
+            cp "$RUNNER_TEMP/baseline.jsonl" baseline.jsonl
+            baseline=(--baseline baseline.jsonl)
+          fi
+          python "$TRUSTED/security_gate.py" candidate.jsonl --policy "$TRUSTED/policy.json" \
+            --corpus security-evals/attack-corpus.jsonl "${baseline[@]}" --summary-md "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: security-eval-results
+          path: |
+            candidate.jsonl
+            baseline.jsonl
+          if-no-files-found: ignore
