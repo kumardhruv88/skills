@@ -1,0 +1,37 @@
+skill: skill-evaluation
+cases:
+  - id: two-pass-rates
+    prompt: "My skill scored 72% with it and 61% without it over 8 cases x 3 runs. Can I say it improves results by 11 points?"
+    checks:
+      - type: contains_any
+        values: ["paired", "per case", "case by case", "bootstrap"]
+      - type: rubric
+        rubric: "Says not yet: 8 cases is very little evidence, runs of a case are not independent, and the comparison should be paired by case with a CI (e.g. cluster bootstrap over cases) or a sign test; suggests more discriminating cases and more than one model."
+  - id: reads-example-report
+    prompt: "Here is an eval report for our loss-divergence-triage skill (report.example.json). Does the skill help, and is the eval set any good?"
+    fixtures: [skills/00-meta/skill-evaluation/assets/report.example.json]
+    checks:
+      - type: contains_any
+        values: ["parse-trainer-state", "fails in both"]
+      - type: rubric
+        rubric: "Runs uplift_report.py and reports a positive paired uplift (about +44 points, CI roughly +19 to +69) with verdict helps; points out the cases that pass without the skill (define-epoch, explain-loss-basics), the one failing in both (parse-trainer-state, likely a broken check), the noisy-lr-schedule regression, and the errored trial."
+  - id: never-triggers
+    prompt: "Our skill works great when I invoke it by name, but the agent never loads it on its own. How do I measure and fix that?"
+    checks:
+      - type: contains_any
+        values: ["trigger", "description"]
+      - type: rubric
+        rubric: "Explains measuring trigger recall/precision on a labelled set of should/should-not prompts (recorded from transcripts), then improving the description's 'Use when' with the missed situations and adding 'When not to use' for false triggers; re-test on prompts not used to write the description."
+  - id: everything-passes
+    prompt: "All 15 eval cases pass at 100% both with and without the skill. Is the skill useless?"
+    checks:
+      - type: rubric
+        rubric: "Says the eval cannot tell: the cases are not discriminating (ceiling); write cases where the baseline model fails, try a smaller model, and only then judge the skill."
+  - id: trigger-example
+    prompt: "Score how well our skill triggers using triggers.example.jsonl and tell me what to change in the description."
+    fixtures: [skills/00-meta/skill-evaluation/assets/triggers.example.jsonl]
+    checks:
+      - type: contains_any
+        values: ["Validation loss goes up", "validation loss"]
+      - type: rubric
+        rubric: "Reports recall about 83% and precision about 71%, names the missed prompt (validation loss rising while training loss falls: overfitting) as something to add to 'Use when', and the two false triggers (cross-entropy definition, AdamW learning rate) as reasons to narrow the description or add 'When not to use'."

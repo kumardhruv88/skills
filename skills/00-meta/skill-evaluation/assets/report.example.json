@@ -1,0 +1,739 @@
+{
+ "_synthetic": "Example in the format of tools/skillctl/eval.py reports; numbers are made up for the demo.",
+ "skill": "loss-divergence-triage",
+ "runs": 3,
+ "summary": {},
+ "per_case": {},
+ "trials": [
+  {
+   "case": "triage-oom-fragmentation",
+   "condition": "with_skill",
+   "run": 0,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "triage-oom-fragmentation",
+   "condition": "with_skill",
+   "run": 1,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "triage-oom-fragmentation",
+   "condition": "with_skill",
+   "run": 2,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "triage-oom-fragmentation",
+   "condition": "without_skill",
+   "run": 0,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "triage-oom-fragmentation",
+   "condition": "without_skill",
+   "run": 1,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "triage-oom-fragmentation",
+   "condition": "without_skill",
+   "run": 2,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "triage-other-process",
+   "condition": "with_skill",
+   "run": 0,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "triage-other-process",
+   "condition": "with_skill",
+   "run": 1,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "triage-other-process",
+   "condition": "with_skill",
+   "run": 2,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "triage-other-process",
+   "condition": "without_skill",
+   "run": 0,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "triage-other-process",
+   "condition": "without_skill",
+   "run": 1,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "triage-other-process",
+   "condition": "without_skill",
+   "run": 2,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "divergence-after-warmup",
+   "condition": "with_skill",
+   "run": 0,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "divergence-after-warmup",
+   "condition": "with_skill",
+   "run": 1,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "divergence-after-warmup",
+   "condition": "with_skill",
+   "run": 2,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "divergence-after-warmup",
+   "condition": "without_skill",
+   "run": 0,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "divergence-after-warmup",
+   "condition": "without_skill",
+   "run": 1,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "divergence-after-warmup",
+   "condition": "without_skill",
+   "run": 2,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "nan-first-step",
+   "condition": "with_skill",
+   "run": 0,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "nan-first-step",
+   "condition": "with_skill",
+   "run": 1,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "nan-first-step",
+   "condition": "with_skill",
+   "run": 2,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "nan-first-step",
+   "condition": "without_skill",
+   "run": 0,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "nan-first-step",
+   "condition": "without_skill",
+   "run": 1,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "nan-first-step",
+   "condition": "without_skill",
+   "run": 2,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "plateau-lr-too-low",
+   "condition": "with_skill",
+   "run": 0,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "plateau-lr-too-low",
+   "condition": "with_skill",
+   "run": 1,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "plateau-lr-too-low",
+   "condition": "with_skill",
+   "run": 2,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "plateau-lr-too-low",
+   "condition": "without_skill",
+   "run": 0,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "plateau-lr-too-low",
+   "condition": "without_skill",
+   "run": 1,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "plateau-lr-too-low",
+   "condition": "without_skill",
+   "run": 2,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "uniform-guess",
+   "condition": "with_skill",
+   "run": 0,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "uniform-guess",
+   "condition": "with_skill",
+   "run": 1,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "uniform-guess",
+   "condition": "with_skill",
+   "run": 2,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "uniform-guess",
+   "condition": "without_skill",
+   "run": 0,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "uniform-guess",
+   "condition": "without_skill",
+   "run": 1,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "uniform-guess",
+   "condition": "without_skill",
+   "run": 2,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "overfit-gap",
+   "condition": "with_skill",
+   "run": 0,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "overfit-gap",
+   "condition": "with_skill",
+   "run": 1,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "overfit-gap",
+   "condition": "with_skill",
+   "run": 2,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "overfit-gap",
+   "condition": "without_skill",
+   "run": 0,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "overfit-gap",
+   "condition": "without_skill",
+   "run": 1,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "overfit-gap",
+   "condition": "without_skill",
+   "run": 2,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "spike-recovered",
+   "condition": "with_skill",
+   "run": 0,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "spike-recovered",
+   "condition": "with_skill",
+   "run": 1,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "spike-recovered",
+   "condition": "with_skill",
+   "run": 2,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "spike-recovered",
+   "condition": "without_skill",
+   "run": 0,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "spike-recovered",
+   "condition": "without_skill",
+   "run": 1,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "spike-recovered",
+   "condition": "without_skill",
+   "run": 2,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "explain-loss-basics",
+   "condition": "with_skill",
+   "run": 0,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "explain-loss-basics",
+   "condition": "with_skill",
+   "run": 1,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "explain-loss-basics",
+   "condition": "with_skill",
+   "run": 2,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "explain-loss-basics",
+   "condition": "without_skill",
+   "run": 0,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "explain-loss-basics",
+   "condition": "without_skill",
+   "run": 1,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "explain-loss-basics",
+   "condition": "without_skill",
+   "run": 2,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "define-epoch",
+   "condition": "with_skill",
+   "run": 0,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "define-epoch",
+   "condition": "with_skill",
+   "run": 1,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "define-epoch",
+   "condition": "with_skill",
+   "run": 2,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "define-epoch",
+   "condition": "without_skill",
+   "run": 0,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "define-epoch",
+   "condition": "without_skill",
+   "run": 1,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "define-epoch",
+   "condition": "without_skill",
+   "run": 2,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "parse-trainer-state",
+   "condition": "with_skill",
+   "run": 0,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "parse-trainer-state",
+   "condition": "with_skill",
+   "run": 1,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "parse-trainer-state",
+   "condition": "with_skill",
+   "run": 2,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "parse-trainer-state",
+   "condition": "without_skill",
+   "run": 0,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "parse-trainer-state",
+   "condition": "without_skill",
+   "run": 1,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "parse-trainer-state",
+   "condition": "without_skill",
+   "run": 2,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "noisy-lr-schedule",
+   "condition": "with_skill",
+   "run": 0,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "noisy-lr-schedule",
+   "condition": "with_skill",
+   "run": 1,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "noisy-lr-schedule",
+   "condition": "with_skill",
+   "run": 2,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "noisy-lr-schedule",
+   "condition": "without_skill",
+   "run": 0,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "noisy-lr-schedule",
+   "condition": "without_skill",
+   "run": 1,
+   "status": "pass",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "noisy-lr-schedule",
+   "condition": "without_skill",
+   "run": 2,
+   "status": "fail",
+   "checks": [],
+   "error": null,
+   "seconds": 0.0,
+   "output_excerpt": ""
+  },
+  {
+   "case": "spike-recovered",
+   "condition": "without_skill",
+   "run": 3,
+   "status": "error",
+   "checks": [],
+   "error": "TimeoutExpired: agent did not finish",
+   "seconds": 600.0,
+   "output_excerpt": ""
+  }
+ ]
+}

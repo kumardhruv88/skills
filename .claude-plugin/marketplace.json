@@ -10,7 +10,7 @@
     {
       "name": "aiforge",
       "source": "./",
-      "description": "All 78 AIFORGE AI engineering skills in one plugin.",
+      "description": "All 79 AIFORGE AI engineering skills in one plugin.",
       "category": "development",
       "skills": [
         "./skills/00-meta/",
@@ -33,7 +33,7 @@
     {
       "name": "aiforge-meta",
       "source": "./skills/00-meta/",
-      "description": "Skill engineering: authoring, evaluating and security-reviewing skills. (2 skills: skill-authoring, skill-security-review)",
+      "description": "Skill engineering: authoring, evaluating and security-reviewing skills. (3 skills: skill-authoring, skill-evaluation, skill-security-review)",
       "category": "development",
       "skills": [
         "./"

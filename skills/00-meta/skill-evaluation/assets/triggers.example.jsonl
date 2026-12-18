@@ -1,0 +1,12 @@
+{"prompt": "My training loss went NaN at step 1200, what do I check first?", "should_trigger": true, "triggered": true}
+{"prompt": "Loss spikes every few hundred steps then recovers, is that bad?", "should_trigger": true, "triggered": true}
+{"prompt": "Validation loss goes up while training loss keeps falling", "should_trigger": true, "triggered": false}
+{"prompt": "trainer_state.json shows grad_norm exploding, help", "should_trigger": true, "triggered": true}
+{"prompt": "The loss is stuck at 10.8 with a 50k vocab from the start", "should_trigger": true, "triggered": true}
+{"prompt": "My model diverged after warm-up ended", "should_trigger": true, "triggered": true}
+{"prompt": "What is cross-entropy loss?", "should_trigger": false, "triggered": true}
+{"prompt": "Write a PyTorch training loop for MNIST", "should_trigger": false, "triggered": false}
+{"prompt": "CUDA out of memory at batch size 64", "should_trigger": false, "triggered": false}
+{"prompt": "How do I pick a learning rate for AdamW?", "should_trigger": false, "triggered": true}
+{"prompt": "Plot my loss curve from this CSV", "should_trigger": false, "triggered": false}
+{"prompt": "Explain gradient clipping", "should_trigger": false, "triggered": false}

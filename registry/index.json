@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 78,
+  "count": 79,
   "skills": [
     {
       "name": "skill-authoring",
@@ -25,6 +25,33 @@
       "description": "Write a new agent skill (SKILL.md folder) that triggers reliably, encodes real judgment and ships with eval cases, following the open Agent Skills spec. Use when the user wants to create, improve or review a skill, turn a workflow or runbook into a skill, fix a skill that never triggers or triggers too often, or contribute a skill to this repo.",
       "files": 2,
       "sha256": "9c6343d590ede6bb16c3251f71e1031b01e314be8bd5acd6d5101599a5bd1eaa"
+    },
+    {
+      "name": "skill-evaluation",
+      "path": "skills/00-meta/skill-evaluation",
+      "domain": "00-meta",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "bootstrap",
+        "evals",
+        "meta",
+        "skills",
+        "triggering",
+        "uplift"
+      ],
+      "requires": [
+        "skill-authoring"
+      ],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Measure whether an agent skill actually helps - write discriminating eval cases, run them with and without the skill on more than one model, and read the result as a paired uplift with a confidence interval instead of two pass rates; also measure whether the description triggers the skill on the right prompts and not on the wrong ones. Includes a script that reads this repo's eval reports (cluster bootstrap over cases, sign test, diagnosis of cases that pass or fail in both conditions) and scores trigger precision and recall. Use when the user asks if a skill works, wants to compare two versions of a skill, before publishing or promoting a skill, when a skill seems to be ignored or loads for unrelated prompts, or when eval results look too good.",
+      "files": 4,
+      "sha256": "2dd929482eac5a2742b0aba93caa47f49993a491b3ae77e36d2f9321a3f742e4"
     },
     {
       "name": "skill-security-review",
