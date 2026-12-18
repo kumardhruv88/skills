@@ -2,7 +2,7 @@
 
 Small, shippable steps. Each milestone ends with something installable and measurable.
 
-## Phase 0 — Foundations (v0.0.x) ✅ in progress
+## Phase 0 — Foundations (v0.0.x) ✅ done
 - [x] Research: landscape, gaps, AI security, frontier-lab security, voice agents, frontend/3D
 - [x] Vision, scope, catalogue, domain designs, skill format, architecture, quality bar
 - [x] ADRs, contribution guide, code of conduct, security policy, templates
