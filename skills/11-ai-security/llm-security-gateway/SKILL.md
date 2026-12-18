@@ -77,4 +77,4 @@ only; it makes no network calls and executes nothing. Logs may contain prompts: 
 
 ## References
 - [references/gateway-controls.md](references/gateway-controls.md): risk → control → config map, virtual keys, alternatives.
-- LiteLLM proxy docs (docs.litellm.ai), Microsoft Presidio docs (microsoft.github.io/presidio), OWASP LLM10:2025.
+- LiteLLM proxy docs (docs.litellm.ai), Presidio docs (github.com/data-privacy-stack/presidio; the old MCR images are no longer updated), OWASP LLM10:2025.

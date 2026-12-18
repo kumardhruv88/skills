@@ -29,5 +29,5 @@ litellm_settings:
 guardrails:
   - guardrail_name: pii-redaction
     litellm_params:
-      guardrail: presidio            # Microsoft Presidio (MIT), self-hosted containers below
+      guardrail: presidio            # Presidio (MIT, now maintained at data-privacy-stack/presidio), self-hosted containers below
       mode: pre_call                 # redact PII before it reaches the model

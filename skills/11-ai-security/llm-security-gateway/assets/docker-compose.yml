@@ -23,8 +23,8 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes: ["gateway-db:/var/lib/postgresql/data"]
   presidio-analyzer:
-    image: mcr.microsoft.com/presidio-analyzer:latest
+    image: ghcr.io/data-privacy-stack/presidio-analyzer:latest   # pin a release tag in production
   presidio-anonymizer:
-    image: mcr.microsoft.com/presidio-anonymizer:latest
+    image: ghcr.io/data-privacy-stack/presidio-anonymizer:latest # pin a release tag in production
 volumes:
   gateway-db:

@@ -9,7 +9,7 @@
 | PII to third parties | Redact/mask before the provider sees it | Presidio guardrail `mode: pre_call` | LLM02 |
 | Unapproved models | Model allowlist per key/team; aliases hide provider ids | key `models: [...]`, `model_name` aliases | LLM03 |
 | Injection / harmful content | Classifier guardrails (pre_call) and output checks (post_call) | guardrails list; custom guardrail hooks for Llama Guard / Prompt Guard via a local server | LLM01, LLM05 |
-| No audit trail | Spend + request logs with key/user ids; retention policy | DB spend logs, callbacks to Langfuse (MIT) | ASI10 |
+| No audit trail | Spend + request logs with key/user ids; retention policy | DB spend logs, callbacks to Langfuse (MIT) | LLM10 (detection and forensics) |
 | Admin takeover | Master key from env, rotated, never given to apps; UI not exposed publicly | `master_key`, network bind to localhost / private | ASI03 |
 
 ## Virtual key example (admin, from a trusted machine)
@@ -20,7 +20,7 @@ curl -s http://localhost:4000/key/generate \
 ```
 
 ## Alternatives (all free/open source)
-- Envoy AI Gateway (Apache-2.0), Kong AI Gateway OSS plugins, Portkey gateway (MIT). Same principles apply:
+- Agent Router, formerly Envoy AI Gateway (Apache-2.0), Kong AI Gateway OSS plugins, Portkey gateway (MIT). Same principles apply:
   credentials at the edge, per-caller limits, guardrail hooks, logs.
 - Guardrail engines that plug into a gateway: NVIDIA NeMo Guardrails (Apache-2.0), Llama Guard / Prompt Guard
   served by a local inference server.
