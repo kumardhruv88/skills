@@ -1,0 +1,27 @@
+skill: tts-selection
+cases:
+  - id: licence-traps
+    prompt: "I want the most natural open-source TTS for my commercial voice bot. XTTS-v2 or F5-TTS sound best — can I use them?"
+    checks:
+      - type: contains_any
+        values: ["non-commercial", "noncommercial", "NC"]
+      - type: rubric
+        rubric: "Warns that XTTS-v2 weights (Coqui Public Model License) and F5-TTS weights (CC-BY-NC) are non-commercial, suggests permissive alternatives like Kokoro (Apache-2.0), and says to check per-voice licences."
+  - id: blinded-test
+    prompt: "How should we decide between two TTS voices for our support bot? The team likes voice A."
+    checks:
+      - type: rubric
+        rubric: "Recommends a blinded listening test (MOS) with several non-developer raters on real sentences, loudness normalization and confidence intervals, plus intelligibility (round-trip STT WER), latency and licence checks."
+  - id: scores-example
+    prompt: "Score the listening test in key.example.csv and ratings.example.csv and tell me if one system is really better."
+    fixtures: [skills/13-voice-agents/tts-selection/assets/key.example.csv, skills/13-voice-agents/tts-selection/assets/ratings.example.csv]
+    checks:
+      - type: contains_any
+        values: ["system-a", "MOS"]
+      - type: rubric
+        rubric: "Reports MOS per system with confidence intervals and says system-a is significantly better because the paired difference interval excludes zero; notes the sample data is synthetic."
+  - id: numbers-pronunciation
+    prompt: "Our TTS reads '$1,249.50' and 'Dr.' weirdly. Should we switch TTS engines?"
+    checks:
+      - type: rubric
+        rubric: "Identifies text normalization as the usual cause (numbers, currency, abbreviations) and recommends normalizing text before TTS and testing it, before switching engines."

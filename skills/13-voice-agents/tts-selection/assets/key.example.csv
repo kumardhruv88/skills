@@ -1,0 +1,41 @@
+clip_id,system,sentence_id,text
+52e6b438,system-a,1,"Hi, I'm an AI assistant for Greenfield Clinic. How can I help you today?"
+f2a74de4,system-b,1,"Hi, I'm an AI assistant for Greenfield Clinic. How can I help you today?"
+269e0d37,system-a,2,"Your appointment is on Thursday, the 14th of March, at 3:45 PM."
+6513270e,system-b,2,"Your appointment is on Thursday, the 14th of March, at 3:45 PM."
+a6a3a450,system-a,3,"Your order number is 4 5 2 1 9, and it ships tomorrow."
+0c5c7fd0,system-b,3,"Your order number is 4 5 2 1 9, and it ships tomorrow."
+128b2f33,system-a,4,"The total comes to $1,249.50, including tax."
+d23f0824,system-b,4,"The total comes to $1,249.50, including tax."
+892f902b,system-a,5,Dr. Priya Sharma will see you in room 12B.
+1818e811,system-b,5,Dr. Priya Sharma will see you in room 12B.
+5d9dc9f8,system-a,6,"I'm sorry, I didn't catch that. Could you say it again?"
+9531985d,system-b,6,"I'm sorry, I didn't catch that. Could you say it again?"
+0ed90475,system-a,7,Would you like me to send a confirmation to the number ending in 0 7 3?
+e8e25d94,system-b,7,Would you like me to send a confirmation to the number ending in 0 7 3?
+81e74ef5,system-a,8,Please hold on while I check that for you.
+36f675cc,system-b,8,Please hold on while I check that for you.
+099950d8,system-a,9,"Your reference code is A as in apple, 7, Q as in queen, 2."
+1600a35a,system-b,9,"Your reference code is A as in apple, 7, Q as in queen, 2."
+6f03675a,system-a,10,"We're open from 9 AM to 6 PM, Monday through Saturday."
+6b0d549b,system-b,10,"We're open from 9 AM to 6 PM, Monday through Saturday."
+11e20b8f,system-a,11,"That item is out of stock, but we expect more next week."
+3d9c1724,system-b,11,"That item is out of stock, but we expect more next week."
+1738f7d9,system-a,12,Is there anything else I can help you with?
+8d116ece,system-b,12,Is there anything else I can help you with?
+6cad4a26,system-a,13,Your password reset link expires in 15 minutes.
+0f21ddb6,system-b,13,Your password reset link expires in 15 minutes.
+d3ac94af,system-a,14,The weather in São Paulo is 28 degrees and sunny.
+90c192cf,system-b,14,The weather in São Paulo is 28 degrees and sunny.
+1fb17c23,system-a,15,"I've cancelled your booking, and you won't be charged."
+f28c105d,system-b,15,"I've cancelled your booking, and you won't be charged."
+39263059,system-a,16,"To speak to a person, just say ""agent"" at any time."
+a170b338,system-b,16,"To speak to a person, just say ""agent"" at any time."
+a09f76b5,system-a,17,"Your flight, BA 2490, departs from gate 23 at 7:05."
+953f48f1,system-b,17,"Your flight, BA 2490, departs from gate 23 at 7:05."
+f29d0da9,system-a,18,Great! I've booked a table for four at 8 o'clock.
+0fd630f1,system-b,18,Great! I've booked a table for four at 8 o'clock.
+93bd04cf,system-a,19,"Hmm, let me think about that for a second."
+95e60af5,system-b,19,"Hmm, let me think about that for a second."
+658cda14,system-a,20,Thank you for calling. Have a lovely day!
+0cb1e29c,system-b,20,Thank you for calling. Have a lovely day!

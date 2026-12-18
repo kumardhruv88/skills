@@ -1,0 +1,20 @@
+Hi, I'm an AI assistant for Greenfield Clinic. How can I help you today?
+Your appointment is on Thursday, the 14th of March, at 3:45 PM.
+Your order number is 4 5 2 1 9, and it ships tomorrow.
+The total comes to $1,249.50, including tax.
+Dr. Priya Sharma will see you in room 12B.
+I'm sorry, I didn't catch that. Could you say it again?
+Would you like me to send a confirmation to the number ending in 0 7 3?
+Please hold on while I check that for you.
+Your reference code is A as in apple, 7, Q as in queen, 2.
+We're open from 9 AM to 6 PM, Monday through Saturday.
+That item is out of stock, but we expect more next week.
+Is there anything else I can help you with?
+Your password reset link expires in 15 minutes.
+The weather in São Paulo is 28 degrees and sunny.
+I've cancelled your booking, and you won't be charged.
+To speak to a person, just say "agent" at any time.
+Your flight, BA 2490, departs from gate 23 at 7:05.
+Great! I've booked a table for four at 8 o'clock.
+Hmm, let me think about that for a second.
+Thank you for calling. Have a lovely day!
