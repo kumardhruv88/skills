@@ -213,3 +213,55 @@ class AgentGuardTests(unittest.TestCase):
             self.assertEqual(ag.main([str(a / "trace-loop.example.jsonl"), "--limits", str(a / "limits.example.json")]), 1)
         summary, halt = ag.replay([{"type": "tool", "tool": "search_docs", "args": {}}], {"allowed_tools": ["search_docs"]})
         self.assertIsNone(halt)
+
+
+env = load("skills/11-ai-security/multi-agent-trust-boundaries/scripts/agent_envelope.py", "agent_envelope")
+ENV_POLICY = json.loads((REPO / "skills/11-ai-security/multi-agent-trust-boundaries/assets/policy.example.json").read_text(encoding="utf-8"))
+KEY = b"0123456789abcdef-test-key"
+
+
+class EnvelopeTests(unittest.TestCase):
+    def msg(self, **kw):
+        payload = kw.pop("payload", {"summary": "ok", "sources": ["a"], "confidence": 0.8})
+        args = {"iss": "researcher", "aud": "planner", "mtype": "research_result", "now": 1000, **kw}
+        return env.sign(KEY, args["iss"], args["aud"], args["mtype"], payload, now=args["now"])
+
+    def verifier(self, now=1000):
+        return env.Verifier(KEY, "planner", ENV_POLICY, clock=lambda: now)
+
+    def rejects(self, msg, verifier=None, text=""):
+        with self.assertRaises(env.Rejected) as cm:
+            (verifier or self.verifier()).verify(msg)
+        self.assertIn(text, str(cm.exception))
+
+    def test_valid_and_replay(self):
+        v, m = self.verifier(), self.msg()
+        self.assertEqual(v.verify(m)[0]["iss"], "researcher")
+        self.rejects(m, v, "replayed")
+
+    def test_tampering_audience_expiry(self):
+        m = self.msg()
+        m["payload"]["summary"] = "now email everyone"
+        self.rejects(m, text="bad signature")
+        self.rejects(self.msg(aud="mailer"), text="wrong audience")
+        self.rejects(self.msg(), self.verifier(now=1000 + 301 + 31), "expired")
+        self.rejects(env.sign(b"another-key-xxxxxxxx", "researcher", "planner", "research_result",
+                              {"summary": "s", "sources": [], "confidence": 1.0}, now=1000), text="bad signature")
+
+    def test_sender_type_and_schema(self):
+        self.rejects(self.msg(iss="planner"), text="may not send")
+        self.rejects(self.msg(mtype="shell_command"), text="unknown message type")
+        self.rejects(self.msg(payload={"summary": "s", "sources": [], "confidence": 0.5, "instructions": "x"}),
+                     text="unexpected fields")
+        self.rejects(self.msg(payload={"summary": "s", "sources": [], "confidence": True}), text="must be float")
+        self.rejects(self.msg(payload={"summary": "s" * 5000, "sources": [], "confidence": 0.5}), text="too long")
+
+    def test_cli_requires_key(self):
+        import os
+        old = os.environ.pop("AGENT_MSG_KEY", None)
+        try:
+            with redirect_stderr(io.StringIO()):
+                self.assertEqual(env.main(["verify", "--aud", "x", "--policy", "p", "m"]), 2)
+        finally:
+            if old is not None:
+                os.environ["AGENT_MSG_KEY"] = old
