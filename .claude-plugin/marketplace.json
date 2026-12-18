@@ -10,7 +10,7 @@
     {
       "name": "aiforge",
       "source": "./",
-      "description": "All 79 AIFORGE AI engineering skills in one plugin.",
+      "description": "All 81 AIFORGE AI engineering skills in one plugin.",
       "category": "development",
       "skills": [
         "./skills/00-meta/",
@@ -114,7 +114,7 @@
     {
       "name": "aiforge-evals",
       "source": "./skills/09-evals/",
-      "description": "Eval strategy, error analysis, judge calibration and CI regression evals. (3 skills: golden-dataset-curation, llm-as-judge-calibration, regression-evals-in-ci)",
+      "description": "Eval strategy, error analysis, judge calibration and CI regression evals. (5 skills: error-analysis, eval-strategy, golden-dataset-curation, llm-as-judge-calibration, regression-evals-in-ci)",
       "category": "development",
       "skills": [
         "./"

@@ -1,0 +1,39 @@
+skill: error-analysis
+cases:
+  - id: where-to-start
+    prompt: "Our RAG chatbot gets complaints but we don't know what's wrong. We have 5,000 traces in Langfuse. Where do we start with evals?"
+    checks:
+      - type: contains_any
+        values: ["open coding", "first failure", "read", "taxonomy"]
+      - type: rubric
+        rubric: "Recommends sampling ~50-100 traces (random plus stratified plus edge cases), having a domain expert write free-text notes on the first failure in each, clustering them into failure modes, counting and prioritising by frequency x severity before building any metric or judge."
+  - id: report-example
+    prompt: "Summarise the annotations in skills/09-evals/error-analysis/assets/annotations.example.csv. What should we fix first and can we stop reviewing?"
+    fixtures: [skills/09-evals/error-analysis/assets/annotations.example.csv]
+    checks:
+      - type: command_succeeds
+        command: "python skills/09-evals/error-analysis/scripts/error_taxonomy.py report skills/09-evals/error-analysis/assets/annotations.example.csv"
+      - type: contains_any
+        values: ["wrong-refund-window"]
+      - type: rubric
+        rubric: "Reports wrong-refund-window as the top mode (7 of 60, with an interval), notes missed-handoff ranks high on severity despite 2 cases, lists the 2 unlabeled notes, says the curve is saturated (no new modes in the last two batches of 10) and gives pass/fail kappa about 0.78."
+  - id: generic-metric-trap
+    prompt: "Before reading any traces, let's set up a dashboard of helpfulness and coherence scores for every conversation. Then we'll know what's wrong."
+    checks:
+      - type: rubric
+        rubric: "Pushes back: generic scores rarely say what to fix; read traces first (open and axial coding) to find the real failure modes, then build targeted checks."
+  - id: annotator-agreement
+    prompt: "Two of us labelled the same 30 traces pass/fail and agreed on 24. Is that good enough?"
+    checks:
+      - type: contains_any
+        values: ["kappa", "Kappa"]
+      - type: rubric
+        rubric: "Says 80% raw agreement is not enough on its own; computes or asks for Cohen's kappa (chance-corrected), suggests reading disagreements and tightening the pass/fail definitions if kappa is below about 0.6."
+  - id: stratified-sample
+    prompt: "Pick 40 traces to review from skills/09-evals/error-analysis/assets/traces.example.jsonl so that rare routes like handoff are covered."
+    fixtures: [skills/09-evals/error-analysis/assets/traces.example.jsonl]
+    checks:
+      - type: command_succeeds
+        command: "python skills/09-evals/error-analysis/scripts/error_taxonomy.py sample skills/09-evals/error-analysis/assets/traces.example.jsonl --by route --n 40 --min-per-stratum 5"
+      - type: contains_any
+        values: ["--min-per-stratum", "stratif", "oversampl"]

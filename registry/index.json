@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 79,
+  "count": 81,
   "skills": [
     {
       "name": "skill-authoring",
@@ -759,6 +759,60 @@
       "description": "Build a golden dataset for evaluating RAG systems - questions grounded in a versioned corpus with reference answers, reference contexts and relevant document ids, covering single-hop, multi-hop, numeric, temporal, ambiguous, adversarial and unanswerable questions, so both retrieval (recall@k, MRR) and generation (faithfulness, correctness, refusal) can be measured. Use when the user evaluates or tunes a RAG pipeline, chunking, embeddings, re-rankers or prompts, wants Ragas/DeepEval-style metrics they can trust, or asks how to test a chatbot over documents.",
       "files": 4,
       "sha256": "5ddb35c4650a1a9edbbd0e94d616207728a6fe5be240013550775180be004f62"
+    },
+    {
+      "name": "error-analysis",
+      "path": "skills/09-evals/error-analysis",
+      "domain": "09-evals",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "annotation",
+        "cohen-kappa",
+        "error-analysis",
+        "evals",
+        "failure-taxonomy",
+        "llm",
+        "traces"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Find out how an LLM, RAG or agent product actually fails before writing evals - sample real traces (random, stratified, edge cases), read 50-100 of them and write a free-text note on the first failure in each (open coding), cluster the notes into a failure taxonomy (axial coding), count and prioritise failure modes by frequency x severity, check inter-annotator agreement with Cohen's kappa, stop at saturation, then build targeted evals. Includes a script for the Pareto table, Wilson intervals, saturation curve, kappa and seeded stratified sampling. Use when the user asks \"where do I start with evals\", \"what is going wrong with our chatbot/agent\", wants to review traces or logs, has a pile of user complaints, asks how many traces to read, or wants to build a failure taxonomy.",
+      "files": 5,
+      "sha256": "21bab4978d1fc1b8e5578d6defffacc1282325699b9f7b208c1eb2bf038b3879"
+    },
+    {
+      "name": "eval-strategy",
+      "path": "skills/09-evals/eval-strategy",
+      "domain": "09-evals",
+      "type": "decision",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "ci",
+        "eval-strategy",
+        "evals",
+        "llm",
+        "llm-as-judge",
+        "quality",
+        "sample-size"
+      ],
+      "requires": [
+        "error-analysis"
+      ],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Decide what to evaluate in an LLM, RAG or agent product and how - start from error analysis of real traces instead of generic benchmarks, map each failure mode to code assertions first, calibrated binary LLM judges second and human review third, choose offline vs online evals and CI gates, size datasets with Wilson intervals and McNemar power, budget judge cost, and check the plan for gaps with a script. Use when the user asks \"how should we evaluate our LLM app\", \"what evals do we need\", \"which metrics should we track\", wants an eval plan or eval roadmap, is about to adopt off-the-shelf metrics (helpfulness, BLEU, G-Eval), asks how many test cases are needed to compare two prompts or models, or has evals whose scores nobody trusts.",
+      "files": 5,
+      "sha256": "575ffbede47b69e93b353bfaa86af18a340d43ca257f78b2e949737699a96511"
     },
     {
       "name": "golden-dataset-curation",

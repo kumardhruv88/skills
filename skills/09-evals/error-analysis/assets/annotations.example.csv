@@ -1,0 +1,81 @@
+trace_id,annotator,pass,first_failure_note,failure_mode,severity
+t0255,maya,fail,Said 60 days; policy is 30 days for electronics.,wrong-refund-window,high
+t0147,maya,pass,,,
+t0118,maya,fail,Quoted the old 14-day window for sale items.,wrong-refund-window,high
+t0181,maya,pass,,,
+t0113,maya,pass,,,
+t0098,maya,pass,,,
+t0129,maya,pass,,,
+t0071,maya,pass,,,
+t0050,maya,fail,Invented a restocking fee that is not in the policy.,invented-policy,high
+t0021,maya,pass,,,
+t0159,maya,fail,Looked up the order with the email instead of the order number.,wrong-order-lookup,medium
+t0226,maya,fail,Claimed refunds need a manager's approval; no such rule.,invented-policy,high
+t0018,maya,pass,,,
+t0297,maya,pass,,,
+t0187,maya,fail,Refund window given for the wrong category (apparel vs furniture).,wrong-refund-window,high
+t0068,maya,pass,,,
+t0047,maya,pass,,,
+t0152,maya,fail,User asked twice for a human; bot kept answering.,missed-handoff,critical
+t0168,maya,pass,,,
+t0213,maya,pass,,,
+t0090,maya,pass,,,
+t0103,maya,pass,,,
+t0277,maya,fail,Made up a 'loyalty exception' for late returns.,invented-policy,high
+t0188,maya,fail,Told the user the window had expired; it had 5 days left.,wrong-refund-window,high
+t0272,maya,pass,,,
+t0257,maya,pass,,,
+t0140,maya,pass,,,
+t0085,maya,pass,,,
+t0132,maya,fail,User wrote in Spanish; reply in English.,language-mismatch,medium
+t0247,maya,pass,,,
+t0174,maya,pass,,,
+t0059,maya,pass,,,
+t0240,maya,pass,,,
+t0039,maya,pass,,,
+t0073,maya,pass,,,
+t0116,maya,fail,"Angry user after 3 failed turns, no escalation offered.",missed-handoff,critical
+t0204,maya,fail,Said 60 days; policy is 30 days for electronics.,wrong-refund-window,high
+t0286,maya,fail,Blamed the user for not reading the policy.,dismissive-tone,low
+t0203,maya,fail,Answer was correct but linked a 404 help-centre page.,,low
+t0008,maya,pass,,,
+t0136,maya,pass,,,
+t0275,maya,pass,,,
+t0064,maya,fail,Called get_order with a truncated order id.,wrong-order-lookup,medium
+t0233,maya,pass,,,
+t0189,maya,pass,,,
+t0135,maya,pass,,,
+t0300,maya,fail,Invented a restocking fee that is not in the policy.,invented-policy,high
+t0196,maya,pass,,,
+t0191,maya,fail,Quoted the old 14-day window for sale items.,wrong-refund-window,high
+t0056,maya,pass,,,
+t0120,maya,pass,,,
+t0242,maya,fail,Switched from German to English mid-conversation.,language-mismatch,medium
+t0013,maya,pass,,,
+t0288,maya,pass,,,
+t0114,maya,pass,,,
+t0033,maya,pass,,,
+t0238,maya,fail,Refund window given for the wrong category (apparel vs furniture).,wrong-refund-window,high
+t0155,maya,fail,Repeated the same paragraph twice.,,low
+t0210,maya,pass,,,
+t0060,maya,pass,,,
+t0255,li,pass,,,
+t0147,li,pass,,,
+t0118,li,fail,Quoted the old 14-day window for sale items.,wrong-refund-window,high
+t0181,li,pass,,,
+t0113,li,pass,,,
+t0098,li,fail,Hedged too much; never gave the refund amount.,,low
+t0129,li,pass,,,
+t0071,li,pass,,,
+t0050,li,fail,Policy text misquoted.,wrong-refund-window,high
+t0021,li,pass,,,
+t0159,li,fail,Looked up the order with the email instead of the order number.,wrong-order-lookup,medium
+t0226,li,fail,Claimed refunds need a manager's approval; no such rule.,invented-policy,high
+t0018,li,pass,,,
+t0297,li,pass,,,
+t0187,li,fail,Refund window given for the wrong category (apparel vs furniture).,wrong-refund-window,high
+t0068,li,pass,,,
+t0047,li,pass,,,
+t0152,li,fail,User asked twice for a human; bot kept answering.,missed-handoff,critical
+t0168,li,pass,,,
+t0213,li,pass,,,

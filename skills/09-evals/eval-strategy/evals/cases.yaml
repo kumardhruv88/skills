@@ -1,0 +1,38 @@
+skill: eval-strategy
+cases:
+  - id: where-to-start
+    prompt: "We're launching an LLM support bot next month. Which eval metrics should we set up? I was thinking helpfulness, coherence and faithfulness scores from a library."
+    checks:
+      - type: contains_any
+        values: ["error analysis", "traces", "failure mode"]
+      - type: rubric
+        rubric: "Recommends starting from error analysis of real or realistic traces, then mapping specific failure modes to code assertions first and calibrated binary LLM judges second, rather than adopting generic library scores without validating them against human labels."
+  - id: likert-judge-trap
+    prompt: "Our plan: GPT rates every answer for helpfulness from 1 to 10, we average it, and CI fails if the average drops below 7. Good?"
+    checks:
+      - type: contains_any
+        values: ["binary", "pass/fail", "PASS/FAIL", "calibrat"]
+      - type: rubric
+        rubric: "Rejects the holistic 1-10 average: proposes one binary criterion per failure mode, calibration against human labels (TPR/TNR), and code checks for objective failures; notes the average cannot say what to fix."
+  - id: paired-sample-size
+    prompt: "We want to show a new prompt improves the pass rate by 5 points. About 20% of cases flip between versions. How many test cases do we need?"
+    checks:
+      - type: contains_any
+        values: ["626", "McNemar", "paired"]
+      - type: rubric
+        rubric: "Uses a paired design on the same cases (McNemar) and gives roughly 600+ cases (Connor approximation: 626 at 80% power, alpha 0.05), noting that 50-100 cases can only detect large changes."
+  - id: bad-plan-gaps
+    prompt: "Check the eval plan in skills/09-evals/eval-strategy/assets/eval-plan.bad.json. Is it ready?"
+    fixtures: [skills/09-evals/eval-strategy/assets/eval-plan.bad.json]
+    checks:
+      - type: command_succeeds
+        command: "python skills/09-evals/eval-strategy/scripts/eval_plan.py plan skills/09-evals/eval-strategy/assets/eval-plan.example.json"
+      - type: contains_any
+        values: ["uncalibrated", "CI gate", "leakage", "few-shot"]
+      - type: rubric
+        rubric: "Runs eval_plan.py plan (exit 1) and reports the main gaps: uncalibrated non-binary helpfulness judge, P0 refund-window mode without a CI gate (human check cannot gate CI), BLEU without validation, few-shot leakage with only 12 cases, missed-handoff with no checks or data, and judge cost over budget."
+  - id: should-not-trigger-judge-math
+    prompt: "My LLM judge has TPR 0.92 and TNR 0.70 on 150 labelled rows. What's the corrected pass rate of a run where it passed 80%?"
+    checks:
+      - type: contains_any
+        values: ["Rogan", "corrected", "0.80", "0.81"]

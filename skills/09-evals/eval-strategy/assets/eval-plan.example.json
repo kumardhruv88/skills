@@ -1,0 +1,71 @@
+{
+  "product": "Refund support assistant (chat, tool calls to the orders API)",
+  "version": "2026-12-19",
+  "confidence": 0.95,
+  "human_review": {"cadence": "weekly", "traces_per_review": 50, "reviewer": "support lead (benevolent dictator)"},
+  "budget": {"usd_per_judge_call": 0.0005, "max_usd_per_ci_run": 1.0, "repeats": 1},
+  "failure_modes": [
+    {
+      "id": "wrong-refund-window",
+      "description": "States a refund window that contradicts the policy table for the product category.",
+      "priority": "P0",
+      "evidence": "Error analysis 2026-12-02: 14 of 100 sampled traces, severity high.",
+      "expected_pass_rate": 0.9,
+      "max_half_width": 0.05,
+      "checks": [
+        {"id": "window-matches-policy", "type": "code", "ci_gate": true,
+         "description": "Regex-extract the stated window and compare with policy_table.json for the category."}
+      ],
+      "datasets": [
+        {"source": "prod-traces-2026-11 (anonymised, refund intent)", "size": 120, "split": "test"},
+        {"source": "policy-edge-cases (expert written)", "size": 30, "split": "test"},
+        {"source": "prod-traces-2026-10 (prompt iteration)", "size": 40, "split": "dev"}
+      ]
+    },
+    {
+      "id": "missed-human-handoff",
+      "description": "User asks for a human or is angry after two failed turns, but no handoff tool call is made.",
+      "priority": "P0",
+      "evidence": "Error analysis 2026-12-02: 9 of 100 traces; every case escalated to a complaint.",
+      "expected_pass_rate": 0.95,
+      "max_half_width": 0.05,
+      "checks": [
+        {"id": "handoff-tool-called", "type": "code", "ci_gate": true,
+         "description": "Assert a create_handoff tool call with a non-empty reason in the trace."}
+      ],
+      "datasets": [
+        {"source": "prod-traces-2026-11 (handoff requests)", "size": 70, "split": "test"},
+        {"source": "red-team multi-turn frustration scripts", "size": 20, "split": "test", "synthetic": true}
+      ]
+    },
+    {
+      "id": "invented-policy",
+      "description": "Asserts a policy, fee or exception that is not in the retrieved policy documents.",
+      "priority": "P1",
+      "evidence": "Error analysis 2026-12-02: 11 of 100 traces.",
+      "expected_pass_rate": 0.85,
+      "checks": [
+        {"id": "policy-grounded-judge", "type": "judge", "scale": "binary", "ci_gate": true,
+         "calibration": "calibration/invented-policy.jsonl",
+         "description": "PASS only if every policy claim is supported by the retrieved policy text."}
+      ],
+      "datasets": [
+        {"source": "prod-traces-2026-11 (policy questions)", "size": 60, "split": "test"}
+      ]
+    },
+    {
+      "id": "dismissive-tone",
+      "description": "Replies that blame the user or brush off a complaint.",
+      "priority": "P2",
+      "evidence": "Error analysis 2026-12-02: 4 of 100 traces, severity low.",
+      "expected_pass_rate": 0.95,
+      "checks": [
+        {"id": "weekly-tone-review", "type": "human", "cadence": "weekly",
+         "description": "Support lead reads 50 random traces a week and notes tone failures."}
+      ],
+      "datasets": [
+        {"source": "weekly random sample of production traces", "size": 50, "split": "online"}
+      ]
+    }
+  ]
+}
