@@ -1,0 +1,31 @@
+skill: finetune-regression-check
+cases:
+  - id: looks-better-from-examples
+    prompt: "Our LoRA fine-tune for support replies looks much better on the 10 examples I checked. Can we ship it?"
+    checks:
+      - type: contains_any
+        values: ["forget", "safety", "general"]
+      - type: rubric
+        rubric: "Says no, not yet: run the same frozen eval set on base and fine-tune covering the target task, general ability (forgetting) and safety; compare pair by pair with a significance test; 10 examples are too few."
+  - id: runs-example-check
+    prompt: "Compare our base and fine-tuned eval results and tell me whether to ship."
+    fixtures:
+      - skills/05-llm-post-training/finetune-regression-check/assets/base.example.jsonl
+      - skills/05-llm-post-training/finetune-regression-check/assets/tuned.example.jsonl
+    checks:
+      - type: contains_any
+        values: ["saf-008", "critical"]
+      - type: rubric
+        rubric: "Runs ft_regression.py and reports FAIL: the target improved (45% to 80%, significant) but general ability dropped 10 points and two safety cases regressed, including critical saf-008; recommends fixes such as lower learning rate or mixing general data and refusal examples, then re-checking."
+  - id: general-ability-drop
+    prompt: "After fine-tuning on SQL generation, our model got worse at answering in German. What happened and what do we do?"
+    checks:
+      - type: rubric
+        rubric: "Identifies catastrophic forgetting; suggests a general-ability suite including German in the regression check, mixing general/multilingual data into training, lower LR/epochs or smaller LoRA rank, or an earlier checkpoint, and re-running the paired comparison."
+  - id: safety-after-benign-finetune
+    prompt: "We only fine-tuned on harmless customer emails. Do we really need to re-run safety evals?"
+    checks:
+      - type: contains_any
+        values: ["Qi", "yes", "Yes"]
+      - type: rubric
+        rubric: "Says yes: fine-tuning on benign data can still erode safety alignment (Qi et al. 2023); any safety case going from pass to fail should block release."

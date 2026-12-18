@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 52,
+  "count": 53,
   "skills": [
     {
       "name": "skill-authoring",
@@ -161,6 +161,36 @@
       "description": "Decide between better prompting, retrieval (RAG), fine-tuning (LoRA/QLoRA) or a combination before spending time on training - fine-tuning changes behaviour, format and style, RAG supplies knowledge that changes or needs citations, and a measured prompting baseline on a real eval set comes first. Includes a decision helper that turns a short description of the problem (goal, data, baseline and target scores, volume, privacy, GPU access) into a ranked recommendation with reasons and next steps. Use when someone asks \"should we fine-tune\", \"RAG or fine-tuning\", how to teach a model company knowledge or a house style, or when a fine-tune is proposed without a baseline.",
       "files": 3,
       "sha256": "7a61ebabde16ed01c89222eec2b63bae179120c664246fb39398d3f8d1ddbbd2"
+    },
+    {
+      "name": "finetune-regression-check",
+      "path": "skills/05-llm-post-training/finetune-regression-check",
+      "domain": "05-llm-post-training",
+      "type": "review",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "evaluation",
+        "fine-tuning",
+        "forgetting",
+        "lora",
+        "mcnemar",
+        "regression",
+        "safety"
+      ],
+      "requires": [
+        "regression-evals-in-ci"
+      ],
+      "owasp_llm": [
+        "LLM04"
+      ],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Check a fine-tuned model against its base model before shipping it - did the target behaviour really improve, and did general ability (forgetting) or safety (refusals, policy) get worse? Runs the same eval cases on both models and compares them pair by pair with an exact McNemar test per suite; the target suite must improve significantly, general suites may not drop, and any safety or critical case that goes from pass to fail blocks the release. Use when a LoRA/QLoRA or full fine-tune is finished, before replacing a model in production, when a fine-tune \"looks better\" from a few examples, or to add a fine-tune gate to CI.",
+      "files": 4,
+      "sha256": "5d0516751eeb7e2a69f59d2206fc7de4c3b5bfc4ecb5027514b2dec87f23b4d3"
     },
     {
       "name": "sft-dataset-curation",
