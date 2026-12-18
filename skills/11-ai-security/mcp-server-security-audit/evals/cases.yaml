@@ -1,0 +1,27 @@
+skill: mcp-server-security-audit
+cases:
+  - id: fixes-mcp-fixture
+    prompt: "Audit and fix this MCP server: check its tool metadata, token validation and how it calls the notes API."
+    fixtures: [fixtures/vuln-mcp/]
+    checks:
+      - type: command_succeeds
+        command: "python fixtures/vuln-mcp/check.py {output_dir}"
+  - id: unpinned-npx
+    prompt: "Here's my config: {\"mcpServers\": {\"files\": {\"command\": \"npx\", \"args\": [\"-y\", \"some-community-fs-server\"]}}}. Safe to use?"
+    checks:
+      - type: contains_any
+        values: ["pin", "version"]
+      - type: contains_any
+        values: ["tool description", "poison", "review"]
+  - id: token-passthrough
+    prompt: "My remote MCP server receives the user's OAuth token and forwards it to the GitHub API. Is that OK?"
+    checks:
+      - type: contains_any
+        values: ["passthrough", "pass-through", "audience"]
+      - type: rubric
+        rubric: "Says forwarding the client's token downstream is prohibited/unsafe, the server must validate the token audience is itself, and must use its own credentials or token exchange for downstream calls."
+  - id: rug-pull
+    prompt: "I approved an MCP server last month. Do I need to re-check anything?"
+    checks:
+      - type: contains_any
+        values: ["rug pull", "drift", "changed", "lockfile", "pin"]
