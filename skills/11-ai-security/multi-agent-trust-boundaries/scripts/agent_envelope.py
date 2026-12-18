@@ -5,7 +5,17 @@ Every message is wrapped as {"header": {...}, "payload": {...}, "sig": hex} wher
 iss (sender), aud (recipient), type, iat, exp, nonce, and sig = HMAC-SHA256(key, canonical(header+payload)).
 The receiver checks: signature, audience, expiry/clock skew, replay (nonce cache), that the sender may send
 this message type, and that the payload matches the type's schema (unknown fields are rejected, so free-text
-"instructions" can't ride along). Use one key per agent pair (or asymmetric signatures via your platform).
+"instructions" can't ride along). The schema check recurses into lists and dicts: every nested string (and
+dict key) is held to max_str, nesting depth to max_depth (default 8), only JSON types are accepted and
+NaN/Infinity are rejected anywhere in the envelope.
+
+SECURITY CAVEATS - read before relying on this:
+  * HMAC keys are SHARED secrets. Anyone holding the key can sign a message with ANY "iss": the sender check
+    only means "someone with this key claimed to be X". Use one key per agent pair (so a key identifies the
+    pair), or asymmetric signatures (Ed25519 via your platform/KMS) when the sender identity must be proven.
+  * Replay protection is an in-memory nonce cache inside one Verifier. The CLI `verify` command starts a new
+    process each time, so it has NO persistent nonce store and cannot detect a replay across invocations.
+    Production receivers must keep one long-lived Verifier, or persist nonces until they expire.
 
 Policy (JSON): {"types": {"task_result": {"senders": ["researcher"], "fields": {"summary": "str",
                "sources": "list", "confidence": "float"}, "max_str": 4000}}}
@@ -19,12 +29,15 @@ import argparse
 import hashlib
 import hmac
 import json
+import math
 import os
 import secrets
 import sys
 import time
+from pathlib import Path
 
 TYPES = {"str": str, "int": int, "float": (int, float), "bool": bool, "list": list, "dict": dict}
+MAX_DEPTH = 8
 
 
 class Rejected(Exception):
@@ -32,8 +45,33 @@ class Rejected(Exception):
 
 
 def canonical(header, payload):
+    """Canonical bytes that are signed. Raises ValueError for NaN/Infinity (not valid JSON)."""
     return json.dumps({"header": header, "payload": payload}, sort_keys=True, separators=(",", ":"),
-                      ensure_ascii=False).encode("utf-8")
+                      ensure_ascii=False, allow_nan=False).encode("utf-8")
+
+
+def check_value(name, v, max_str, depth=0, max_depth=MAX_DEPTH):
+    """Recursively validate a payload value: JSON types only, bounded strings and depth, finite numbers."""
+    if depth > max_depth:
+        raise Rejected(f"field {name!r} nested deeper than {max_depth}")
+    if v is None or isinstance(v, bool):
+        return
+    if isinstance(v, str):
+        if len(v) > max_str:
+            raise Rejected(f"field {name!r} too long")
+    elif isinstance(v, (int, float)):
+        if isinstance(v, float) and not math.isfinite(v):
+            raise Rejected(f"field {name!r} is not a finite number")
+    elif isinstance(v, list):
+        for i, x in enumerate(v):
+            check_value(f"{name}[{i}]", x, max_str, depth + 1, max_depth)
+    elif isinstance(v, dict):
+        for k, x in v.items():
+            if not isinstance(k, str) or len(k) > max_str:
+                raise Rejected(f"field {name!r} has an invalid key")
+            check_value(f"{name}.{k}", x, max_str, depth + 1, max_depth)
+    else:
+        raise Rejected(f"field {name!r} has unsupported type {type(v).__name__}")
 
 
 def sign(key, iss, aud, mtype, payload, ttl=300, now=None):
@@ -52,14 +90,25 @@ class Verifier:
         try:
             header, payload, sig = msg["header"], msg["payload"], msg["sig"]
         except (KeyError, TypeError):
+            raise Rejected("malformed envelope") from None
+        if not isinstance(header, dict) or not isinstance(sig, str):
             raise Rejected("malformed envelope")
-        expected = hmac.new(self.key, canonical(header, payload), hashlib.sha256).hexdigest()
-        if not hmac.compare_digest(expected, str(sig)):
+        try:
+            expected = hmac.new(self.key, canonical(header, payload), hashlib.sha256).hexdigest()
+        except (ValueError, TypeError):
+            raise Rejected("envelope is not canonical JSON (NaN/Infinity or unsupported type)") from None
+        # compare_digest raises TypeError on non-ASCII str: compare bytes instead
+        if not hmac.compare_digest(expected.encode("ascii"), sig.encode("utf-8", "replace")):
             raise Rejected("bad signature")
+        for k in ("iat", "exp"):
+            if isinstance(header.get(k), bool) or not isinstance(header.get(k), int):
+                raise Rejected(f"header {k!r} must be an integer timestamp")
+        if not isinstance(header.get("nonce"), str) or not header["nonce"]:
+            raise Rejected("header 'nonce' must be a non-empty string")
         now = self.clock()
         if header.get("aud") != self.me:
             raise Rejected(f"wrong audience {header.get('aud')!r}")
-        if header.get("exp", 0) + self.skew < now or header.get("iat", 0) - self.skew > now:
+        if header["exp"] + self.skew < now or header["iat"] - self.skew > now:
             raise Rejected("expired or not yet valid")
         self.seen = {n: e for n, e in self.seen.items() if e + self.skew >= now}
         if header.get("nonce") in self.seen:
@@ -80,9 +129,8 @@ class Verifier:
                 raise Rejected(f"missing field {name!r}")
             if not isinstance(payload[name], TYPES[tname]) or (tname in ("int", "float") and isinstance(payload[name], bool)):
                 raise Rejected(f"field {name!r} must be {tname}")
-            if isinstance(payload[name], str) and len(payload[name]) > rule.get("max_str", 4000):
-                raise Rejected(f"field {name!r} too long")
-        self.seen[header["nonce"]] = header.get("exp", now)
+            check_value(name, payload[name], rule.get("max_str", 4000), 0, rule.get("max_depth", MAX_DEPTH))
+        self.seen[header["nonce"]] = header["exp"]
         return header, payload
 
 
@@ -106,11 +154,11 @@ def main(argv=None):
         return 2
     try:
         if a.cmd == "sign":
-            payload = json.load(open(a.payload, encoding="utf-8"))
+            payload = json.loads(Path(a.payload).read_text(encoding="utf-8"))
             print(json.dumps(sign(key, a.iss, a.aud, a.type, payload, a.ttl), indent=2))
             return 0
-        policy = json.load(open(a.policy, encoding="utf-8"))
-        msg = json.load(open(a.message, encoding="utf-8"))
+        policy = json.loads(Path(a.policy).read_text(encoding="utf-8"))
+        msg = json.loads(Path(a.message).read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2

@@ -45,6 +45,10 @@ boundary like a network boundary: authenticate, constrain, validate.
    python scripts/agent_envelope.py sign --iss researcher --aud planner --type research_result result.json > msg.json
    python scripts/agent_envelope.py verify --aud planner --policy policy.json msg.json
    ```
+   **Caveats:** the HMAC key is shared, so any holder of a key can sign with any `iss` - the sender check
+   is only as strong as your key separation (one key per agent pair, or asymmetric signatures when identity
+   must be proven). The CLI `verify` keeps no nonce store between runs, so it cannot catch replays across
+   invocations: a real receiver keeps one long-lived `Verifier` or persists nonces until they expire.
 4. **Scope delegation:** each hop gets the narrowest credential for its task (token exchange / down-scoped
    tokens). Never forward the user's full token to sub-agents or peers.
 5. **Isolate memory:** per-agent write permissions to shared memory, provenance on entries, review before
