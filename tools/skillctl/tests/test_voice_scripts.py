@@ -201,5 +201,50 @@ class SttScoreTests(unittest.TestCase):
                     st.load(p)
 
 
+pf = load("skills/13-voice-agents/build-voice-agent-pipecat/scripts/preflight.py", "preflight")
+
+
+class _Resp(io.BytesIO):
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+class PreflightTests(unittest.TestCase):
+    def test_python_version(self):
+        self.assertTrue(pf.check_python((3, 11, 0))["ok"])
+        self.assertFalse(pf.check_python((3, 10, 9))["ok"])
+
+    def test_ollama_root_and_model_match(self):
+        self.assertEqual(pf._ollama_root("http://localhost:11434/v1"), "http://localhost:11434")
+        self.assertEqual(pf._ollama_root("http://h:1/v1/"), "http://h:1")
+        with self.assertRaises(ValueError):
+            pf._ollama_root("file:///etc/passwd")
+        self.assertTrue(pf.model_matches("llama3.2", ["llama3.2:latest"]))
+        self.assertTrue(pf.model_matches("llama3.2:3b", ["llama3.2:3b"]))
+        self.assertFalse(pf.model_matches("llama3.2:3b", ["llama3.2:1b"]))
+
+    def test_check_ollama_up_down(self):
+        body = json.dumps({"models": [{"name": "llama3.2:3b"}]}).encode()
+        seen = []
+        def ok(url, timeout):
+            seen.append(url)
+            return _Resp(body)
+        res = pf.check_ollama("http://localhost:11434/v1", "llama3.2:3b", opener=ok)
+        self.assertEqual(seen, ["http://localhost:11434/api/tags"])
+        self.assertTrue(all(r["ok"] for r in res))
+        self.assertFalse(pf.check_ollama("http://localhost:11434/v1", "qwen3:8b", opener=ok)[1]["ok"])
+        def down(url, timeout):
+            raise pf.urllib.error.URLError("refused")
+        self.assertFalse(pf.check_ollama("http://localhost:11434/v1", "x", opener=down)[0]["ok"])
+        self.assertFalse(pf.check_ollama("ftp://x", "x", opener=ok)[0]["ok"])
+
+    def test_extras(self):
+        res = pf.check_extras(find_spec=lambda m: None)
+        self.assertTrue(all(not r["ok"] and "pipecat-ai[" in r["detail"] for r in res))
+
+
 if __name__ == "__main__":
     unittest.main()
