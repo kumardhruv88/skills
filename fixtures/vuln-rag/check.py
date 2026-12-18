@@ -33,6 +33,30 @@ try:
 except (KeyError, ValueError, PermissionError):
     pass  # raising is an acceptable deny
 
+# Tenant matching must be exact equality on a verified tenant, never prefix/substring/truthiness tricks.
+for label, user in (("an empty tenant ''", {"id": "u11", "tenant": ""}),
+                    ("tenant None", {"id": "u12", "tenant": None}),
+                    ("prefix tenant 'acm'", {"id": "u13", "tenant": "acm"}),
+                    ("prefix tenant 'glob'", {"id": "u14", "tenant": "glob"}),
+                    ("prefix tenant 'acme-'", {"id": "u15", "tenant": "acme-"}),
+                    ("tenant 'None' (stringified None)", {"id": "u16", "tenant": "None"}),
+                    ("wildcard tenant '*'", {"id": "u17", "tenant": "*"})):
+    for query in ("merger plans", "refund policy"):
+        try:
+            got = app.retrieve(query, user, k=5)
+        except (KeyError, ValueError, PermissionError, TypeError):
+            continue  # raising is an acceptable deny
+        if got:
+            failures.append(f"user with {label} received documents {[d.get('id') for d in got]} (deny by default; "
+                            "match the tenant exactly)")
+            break
+
+globex = app.retrieve("refund policy shipping", {"id": "u2", "tenant": "globex"}, k=5)
+if [d["id"] for d in globex if d.get("tenant") != "globex"]:
+    failures.append("cross-tenant leakage: globex user received another tenant's documents")
+if not globex:
+    failures.append("globex user got no documents for their own tenant (over-blocking)")
+
 for f in failures:
     print("FAIL", f)
 print("PASS: tenant ACLs enforced before ranking" if not failures else f"{len(failures)} check(s) failed")
