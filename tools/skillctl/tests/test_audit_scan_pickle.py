@@ -193,11 +193,16 @@ class ContainerTests(Base):
         self.assertEqual(r["verdict"], "dangerous")
 
     def test_bad_crc_reported_not_raised(self):
+        # Fixed timestamp, and flip a byte located inside the stored payload itself: searching for "}"
+        # could land in the local header's date/time field (wall-clock dependent), which zipfile ignores.
+        payload = pickle.dumps({"a": 1})
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w", zipfile.ZIP_STORED) as z:
-            z.writestr("archive/data.pkl", pickle.dumps({"a": 1}))
+            z.writestr(zipfile.ZipInfo("archive/data.pkl", date_time=(2020, 1, 1, 0, 0, 0)), payload)
         b = bytearray(buf.getvalue())
-        b[b.find(b"}") + 3] ^= 0xFF
+        start = b.find(payload)
+        self.assertGreater(start, 0)
+        b[start + len(payload) // 2] ^= 0xFF
         r = self.scan("c.pt", bytes(b))
         self.assertEqual(r["verdict"], "dangerous")
         self.assertTrue(any("cannot read" in n for n in r["notes"]))
