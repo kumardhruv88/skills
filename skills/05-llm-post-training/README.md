@@ -8,5 +8,7 @@ Available (each with eval cases and a tested standard-library script):
 - [finetune-regression-check](finetune-regression-check/SKILL.md): Paired base-vs-fine-tune gate for target gain, forgetting and safety.
 - [lora-qlora-finetuning](lora-qlora-finetuning/SKILL.md): LoRA/QLoRA on a free T4: adapter planner, resumable TRL training script, merge and GGUF export.
 
+Claude Code: `/plugin install aiforge-llm-post-training --marketplace kumardhruv88/skills`
+
 More planned skills and priorities: see [docs/CATALOG.md](../../docs/CATALOG.md).
 Want to write one? See [CONTRIBUTING.md](../../CONTRIBUTING.md).

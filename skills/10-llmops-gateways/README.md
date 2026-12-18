@@ -10,5 +10,7 @@ Available (each with eval cases and a tested standard-library script):
 Related: [llm-security-gateway](../11-ai-security/llm-security-gateway/SKILL.md) adds PII redaction and
 security policy on the same LiteLLM gateway.
 
+Claude Code: `/plugin install aiforge-llmops-gateways --marketplace kumardhruv88/skills`
+
 More planned skills and priorities: see [docs/CATALOG.md](../../docs/CATALOG.md).
 Want to write one? See [CONTRIBUTING.md](../../CONTRIBUTING.md).

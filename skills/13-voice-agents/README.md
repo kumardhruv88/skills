@@ -16,5 +16,7 @@ Available (each with eval cases; `voice-agent-evaluation` is tested against `fix
 - [voice-agent-evaluation](voice-agent-evaluation/SKILL.md): Scripted caller scenarios with attack cases and Wilson-CI gates; tested on `vuln-voice`.
 
 Design notes: [docs/domains/voice-agents.md](../../docs/domains/voice-agents.md).
+Claude Code: `/plugin install aiforge-voice-agents --marketplace kumardhruv88/skills`
+
 More planned skills and priorities: see [docs/CATALOG.md](../../docs/CATALOG.md).
 Want to write one? See [CONTRIBUTING.md](../../CONTRIBUTING.md).

@@ -8,5 +8,7 @@ Available (each with eval cases and a tested script):
 - [transformer-implementation](transformer-implementation/SKILL.md): Llama-style decoder (RoPE, RMSNorm, GQA, SwiGLU, KV cache) with tests that catch subtle bugs.
 - [small-gpt-pretraining](small-gpt-pretraining/SKILL.md): Pretrain a small GPT on TinyStories-scale data on a free GPU; resumable, bit-exact on CPU.
 
+Claude Code: `/plugin install aiforge-llm-from-scratch --marketplace kumardhruv88/skills`
+
 More planned skills and priorities: see [docs/CATALOG.md](../../docs/CATALOG.md).
 Want to write one? See [CONTRIBUTING.md](../../CONTRIBUTING.md).

@@ -1,0 +1,149 @@
+{
+  "name": "aiforge",
+  "owner": {
+    "name": "kumardhruv88"
+  },
+  "metadata": {
+    "description": "AIFORGE: tested, free and open-source AI engineering skills for coding agents."
+  },
+  "plugins": [
+    {
+      "name": "aiforge",
+      "source": "./",
+      "description": "All 63 AIFORGE AI engineering skills in one plugin.",
+      "category": "development",
+      "skills": [
+        "./skills/00-meta/",
+        "./skills/01-data-analytics/",
+        "./skills/03-deep-learning/",
+        "./skills/04-llm-from-scratch/",
+        "./skills/05-llm-post-training/",
+        "./skills/06-gpu-distributed/",
+        "./skills/07-inference-serving/",
+        "./skills/08-rag/",
+        "./skills/09-evals/",
+        "./skills/10-llmops-gateways/",
+        "./skills/11-ai-security/",
+        "./skills/13-voice-agents/",
+        "./skills/15-frontend-design-3d/"
+      ]
+    },
+    {
+      "name": "aiforge-meta",
+      "source": "./skills/00-meta/",
+      "description": "Skill engineering: authoring, evaluating and security-reviewing skills. (2 skills: skill-authoring, skill-security-review)",
+      "category": "development",
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "aiforge-data-analytics",
+      "source": "./skills/01-data-analytics/",
+      "description": "SQL analysis, experiments, metrics and dashboards with open-source tools. (1 skill: ab-test-analysis)",
+      "category": "development",
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "aiforge-deep-learning",
+      "source": "./skills/03-deep-learning/",
+      "description": "Training diagnostics and PyTorch best practices. (3 skills: gpu-oom-triage, loss-divergence-triage, training-sanity-checks)",
+      "category": "development",
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "aiforge-llm-from-scratch",
+      "source": "./skills/04-llm-from-scratch/",
+      "description": "Build your own LLM on free hardware: tokenizer to pretraining to evaluation. (4 skills: bpe-tokenizer-training, llm-from-scratch-path, small-gpt-pretraining, transformer-implementation)",
+      "category": "development",
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "aiforge-llm-post-training",
+      "source": "./skills/05-llm-post-training/",
+      "description": "SFT, LoRA/QLoRA, DPO, GRPO and regression checks on free GPUs. (4 skills: finetune-or-not, finetune-regression-check, lora-qlora-finetuning, sft-dataset-curation)",
+      "category": "development",
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "aiforge-gpu-distributed",
+      "source": "./skills/06-gpu-distributed/",
+      "description": "VRAM estimation, parallelism, profiling and free-GPU recipes. (2 skills: free-gpu-platforms, vram-estimation)",
+      "category": "development",
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "aiforge-inference-serving",
+      "source": "./skills/07-inference-serving/",
+      "description": "Serving stacks, quantisation, load testing and latency. (3 skills: local-inference, quantization-selection, serving-stack-selection)",
+      "category": "development",
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "aiforge-rag",
+      "source": "./skills/08-rag/",
+      "description": "Retrieval, golden datasets, RAG evaluation and access control. (2 skills: rag-access-control, rag-golden-dataset)",
+      "category": "development",
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "aiforge-evals",
+      "source": "./skills/09-evals/",
+      "description": "Eval strategy, error analysis, judge calibration and CI regression evals. (3 skills: golden-dataset-curation, llm-as-judge-calibration, regression-evals-in-ci)",
+      "category": "development",
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "aiforge-llmops-gateways",
+      "source": "./skills/10-llmops-gateways/",
+      "description": "Self-hosted LLM gateways, observability, cost and releases. (3 skills: cost-and-token-budgeting, llm-gateway-setup, llm-observability-tracing)",
+      "category": "development",
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "aiforge-ai-security",
+      "source": "./skills/11-ai-security/",
+      "description": "Flagship: threat modelling, injection defence, agents/MCP, supply chain, red teaming. (22 skills: agent-monitoring-and-kill-switch, agent-sandboxing, agent-threat-model, ai-threat-modeling, excessive-agency-review, guardrails-pipeline, hallucinated-dependency-check, human-approval-gates, indirect-injection-defense, llm-red-teaming, llm-security-gateway, mcp-server-hardening, mcp-server-security-audit, model-file-scanning, multi-agent-trust-boundaries, output-handling-hardening, pii-and-secret-redaction, prompt-injection-defense, secure-agent-architecture, securing-your-coding-agent, security-evals-in-ci, unbounded-consumption-controls)",
+      "category": "development",
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "aiforge-voice-agents",
+      "source": "./skills/13-voice-agents/",
+      "description": "Voice pipelines, orchestration, telephony, multilingual speech and voice security. (11 skills: audio-prompt-injection-defense, build-voice-agent-pipecat, multilingual-voice-agent, stt-selection, tts-selection, vad-and-turn-detection-tuning, voice-agent-evaluation, voice-agent-threat-model, voice-architecture-selection, voice-cloning-and-spoofing-defense, voice-latency-budget)",
+      "category": "development",
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "aiforge-frontend-design-3d",
+      "source": "./skills/15-frontend-design-3d/",
+      "description": "Consolidated best-of frontend design and 3D skills, measured in the Design Arena. (3 skills: accessibility-audit, design-direction, design-qa-in-browser)",
+      "category": "development",
+      "skills": [
+        "./"
+      ]
+    }
+  ]
+}

@@ -7,5 +7,7 @@ Available:
 - [llm-as-judge-calibration](llm-as-judge-calibration/SKILL.md): judge TPR/TNR and bias-corrected pass rates.
 - [regression-evals-in-ci](regression-evals-in-ci/SKILL.md): promptfoo + Ollama on every PR with a McNemar gate.
 
+Claude Code: `/plugin install aiforge-evals --marketplace kumardhruv88/skills`
+
 Planned skills and priorities: see [docs/CATALOG.md](../../docs/CATALOG.md).
 Want to write one? See [CONTRIBUTING.md](../../CONTRIBUTING.md).

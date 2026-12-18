@@ -7,5 +7,7 @@ Available (each with eval cases and a tested standard-library script):
 - [loss-divergence-triage](loss-divergence-triage/SKILL.md): Find the first bad step: NaN, spikes, divergence after warm-up, plateau, overfitting; reads trainer_state.json.
 - [training-sanity-checks](training-sanity-checks/SKILL.md): Initial loss, overfit one batch, gradient flow, label checks before a long run; PyTorch harness.
 
+Claude Code: `/plugin install aiforge-deep-learning --marketplace kumardhruv88/skills`
+
 More planned skills and priorities: see [docs/CATALOG.md](../../docs/CATALOG.md).
 Want to write one? See [CONTRIBUTING.md](../../CONTRIBUTING.md).

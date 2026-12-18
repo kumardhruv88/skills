@@ -28,5 +28,7 @@ Available (each with eval cases; most are tested against a `fixtures/vuln-*` app
 
 Coverage against OWASP: [reports/coverage/owasp.md](../../reports/coverage/owasp.md).
 
+Claude Code: `/plugin install aiforge-ai-security --marketplace kumardhruv88/skills`
+
 Planned skills and priorities: see [docs/CATALOG.md](../../docs/CATALOG.md).
 Want to write one? See [CONTRIBUTING.md](../../CONTRIBUTING.md).

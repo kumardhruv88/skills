@@ -7,5 +7,7 @@ Available (each with eval cases and a tested script):
 - [local-inference](local-inference/SKILL.md): Ollama and llama.cpp on your machine, bound to localhost; TTFT and tokens/s benchmark.
 - [serving-stack-selection](serving-stack-selection/SKILL.md): vLLM vs SGLang vs llama.cpp vs Ollama; KV-cache capacity and decode-bound planner, ADR template.
 
+Claude Code: `/plugin install aiforge-inference-serving --marketplace kumardhruv88/skills`
+
 More planned skills and priorities: see [docs/CATALOG.md](../../docs/CATALOG.md).
 Want to write one? See [CONTRIBUTING.md](../../CONTRIBUTING.md).
