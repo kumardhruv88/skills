@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 64,
+  "count": 65,
   "skills": [
     {
       "name": "skill-authoring",
@@ -108,6 +108,35 @@
       "description": "Profile a dataset and enforce data-quality rules before it feeds analysis, dashboards or models - schema and inferred types, null rates, uniqueness, ranges, allowed values, freshness, referential integrity, and distribution drift between two snapshots (PSI). Catches the problems that pass a schema check - sentinel values like -999, N/A or 1900-01-01, mixed types, trailing or non-breaking spaces, Unicode lookalikes, BOMs, case variants, leading zeros lost to numeric parsing. Includes a standard-library script with profile, check (JSON rules file, exit 1 on failure for CI) and drift subcommands. Use when receiving a new CSV or table export, before trusting a dataset, when adding data tests to a pipeline, when a metric shifts and the data may have changed, or when asked about nulls, duplicates, freshness or data drift. Mentions pandas, Polars, DuckDB SUMMARIZE, Great Expectations, Soda Core and pandera.",
       "files": 9,
       "sha256": "299161af08e3261c9e842e64717a20017e082c79caa1bf26132ca3e2d8a91013"
+    },
+    {
+      "name": "exploratory-sql-analysis",
+      "path": "skills/01-data-analytics/exploratory-sql-analysis",
+      "domain": "01-data-analytics",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "analytics",
+        "data-quality",
+        "duckdb",
+        "eda",
+        "joins",
+        "postgresql",
+        "sql",
+        "sqlite"
+      ],
+      "requires": [
+        "data-profiling-and-quality"
+      ],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Explore an unfamiliar table or answer a question in SQL without the classic silent errors - confirm the grain (what one row means) and the key before aggregating, profile row counts, NULLs, distinct values and date coverage, check every join for fan-out (rows before and after), look at outliers and sentinel dates, and reconcile totals against a trusted number. Works on DuckDB, SQLite and PostgreSQL. Includes a standard-library script that lints .sql files for pitfalls (joins without keys, NOT IN with NULLs, = NULL, division without NULLIF, LIMIT without ORDER BY, SELECT *, unfiltered partitioned tables) and checks key uniqueness and join fan-out on SQLite. Use when exploring a new dataset or warehouse table, writing analysis SQL, when totals look too high after a join, when counts disagree between two queries, or when asked to review a SQL query before its numbers are reported.",
+      "files": 6,
+      "sha256": "b06ccf9c3fa6a8f58a358edff07f55d215f81523317858b4082939e59a7c2fc4"
     },
     {
       "name": "gpu-oom-triage",

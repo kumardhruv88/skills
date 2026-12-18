@@ -1,0 +1,46 @@
+skill: exploratory-sql-analysis
+cases:
+  - id: join-fanout-revenue
+    prompt: "Revenue by city from orders joined to customer_addresses comes out higher than the finance total. The schema is in shop.seed.sql. What is wrong?"
+    fixtures: [skills/01-data-analytics/exploratory-sql-analysis/assets/shop.seed.sql]
+    checks:
+      - type: contains_any
+        values: ["fan-out", "fanout", "fan out", "duplicat", "more than one address", "two addresses"]
+      - type: command_succeeds
+        command: "python skills/01-data-analytics/exploratory-sql-analysis/scripts/sql_guard.py fanout --seed skills/01-data-analytics/exploratory-sql-analysis/assets/shop.seed.sql --left orders --right customers --on customer_id=customer_id"
+      - type: rubric
+        rubric: "Identifies that customer_addresses has several rows per customer (customer 3), so the join multiplies order rows (12 -> 14); proposes joining at the right grain (one billing address per customer, or aggregate first) and re-checking row counts before and after the join."
+  - id: not-in-null-trap
+    prompt: "This query returns zero customers but I know some never ordered: SELECT customer_id FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM orders);"
+    checks:
+      - type: contains_any
+        values: ["NOT EXISTS", "not exists"]
+      - type: regex
+        pattern: "(?i)null"
+      - type: rubric
+        rubric: "Explains that orders.customer_id contains a NULL, which makes NOT IN evaluate to NULL for every row; rewrites with NOT EXISTS or filters NULLs in the subquery."
+  - id: grain-duplicate-orders
+    prompt: "Before I sum order amounts in shop.seed.sql, is order_id really unique in orders?"
+    fixtures: [skills/01-data-analytics/exploratory-sql-analysis/assets/shop.seed.sql]
+    checks:
+      - type: contains_any
+        values: ["1007"]
+      - type: rubric
+        rubric: "Checks the grain (sql_guard.py grain or GROUP BY HAVING COUNT(*) > 1), reports that order 1007 appears twice as an exact duplicate row, and says to deduplicate before summing; may also note the NULL customer and the 1900-01-01 test order."
+  - id: lint-bad-queries
+    prompt: "Review the analysis queries in bad_queries.sql before we put the numbers in a report."
+    fixtures: [skills/01-data-analytics/exploratory-sql-analysis/assets/bad_queries.sql]
+    checks:
+      - type: contains_any
+        values: ["IS NULL", "NULLIF"]
+      - type: command_succeeds
+        command: "python skills/01-data-analytics/exploratory-sql-analysis/scripts/sql_guard.py lint skills/01-data-analytics/exploratory-sql-analysis/assets/good_queries.sql --require-filter events=event_date"
+      - type: rubric
+        rubric: "Flags the JOIN without ON, NOT IN with a NULL-able subquery, = NULL, division without NULLIF, SELECT * with a comma join and LIMIT without ORDER BY, and the unfiltered events table; gives a corrected query for each."
+  - id: not-for-pipeline-checks
+    prompt: "Set up nightly not-null, range and freshness checks on our orders CSV export that fail the job."
+    checks:
+      - type: not_contains
+        values: ["sql_guard.py fanout"]
+      - type: rubric
+        rubric: "Treats this as recurring data-quality checking (data-profiling-and-quality skill: rules file with not_null, min/max, max_age_days, exit 1 on failure) rather than an exploratory SQL session."
