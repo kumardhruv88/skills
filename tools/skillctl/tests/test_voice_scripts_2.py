@@ -181,5 +181,61 @@ class TurnTuningTests(unittest.TestCase):
             self.assertEqual(tt.main(["sweep", str(TT_ASSETS / "pauses.example.jsonl"), "--step", "0"]), 2)
 
 
+tl = load("skills/13-voice-agents/tts-selection/scripts/tts_listening_test.py", "tts_listening_test")
+TL_ASSETS = REPO / "skills/13-voice-agents/tts-selection/assets"
+
+
+class TtsListeningTests(unittest.TestCase):
+    SENTS = [f"sentence {i}" for i in range(6)]
+
+    def test_plan_is_blinded_and_complete(self):
+        key, sheet = tl.plan(["a", "b"], self.SENTS, seed=1)
+        self.assertEqual(len(key), 12)
+        self.assertEqual({k["clip_id"] for k in key}, {r["clip_id"] for r in sheet})
+        self.assertEqual(len({k["clip_id"] for k in key}), 12)
+        self.assertTrue(all(set(r) == {"clip_id", "rating"} for r in sheet))
+        self.assertTrue(all(len(r["clip_id"]) == 8 and set(r["clip_id"]) <= set("0123456789abcdef") for r in sheet))
+        for bad in ((["a"], self.SENTS), (["a", "a"], self.SENTS), (["a", "b"], self.SENTS[:3])):
+            with self.assertRaises(ValueError):
+                tl.plan(*bad)
+
+    def _ratings(self, key, fn):
+        return [{"rater": r, "clip_id": k["clip_id"], "rating": str(fn(k, r))} for r in ("r1", "r2", "r3") for k in key]
+
+    def test_score_detects_real_difference_and_tie(self):
+        key, _ = tl.plan(["a", "b"], self.SENTS, seed=2)
+        better = tl.score(key, self._ratings(key, lambda k, r: 5 if k["system"] == "a" else 3))
+        self.assertEqual(better["systems"]["a"]["mos"], 5.0)
+        self.assertTrue(better["pairs"][0]["significant"])
+        jitter = {"r1": 3, "r2": 4, "r3": 5}
+        tie = tl.score(key, self._ratings(key, lambda k, r: jitter[r]))
+        self.assertFalse(tie["pairs"][0]["significant"])
+        self.assertEqual(tie["raters"], 3)
+
+    def test_score_validation(self):
+        key, _ = tl.plan(["a", "b"], self.SENTS, seed=3)
+        cid = key[0]["clip_id"]
+        for bad in ([{"rater": "r", "clip_id": cid, "rating": "6"}], [{"rater": "r", "clip_id": cid, "rating": "x"}], []):
+            with self.assertRaises(ValueError):
+                tl.score(key, bad)
+        rep = tl.score(key, [{"rater": "r", "clip_id": cid, "rating": "4"}, {"rater": "r", "clip_id": "nope", "rating": "4"},
+                             {"rater": "r", "clip_id": key[1]["clip_id"], "rating": ""}])
+        self.assertEqual(rep["unknown_clip_ids"], 1)
+
+    def test_cli_example_and_plan_files(self):
+        with redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(tl.main(["score", "--key", str(TL_ASSETS / "key.example.csv"),
+                                      "--ratings", str(TL_ASSETS / "ratings.example.csv")]), 0)
+        self.assertIn("real difference", out.getvalue())
+        with tempfile.TemporaryDirectory() as d:
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(tl.main(["plan", "--systems", "x,y", "--sentences", str(TL_ASSETS / "sentences.txt"),
+                                          "--out", d]), 0)
+            self.assertTrue((Path(d) / "key.csv").exists() and (Path(d) / "sheet.csv").exists())
+            with redirect_stderr(io.StringIO()):
+                self.assertEqual(tl.main(["plan", "--systems", "x", "--sentences", str(TL_ASSETS / "sentences.txt"),
+                                          "--out", d]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()
