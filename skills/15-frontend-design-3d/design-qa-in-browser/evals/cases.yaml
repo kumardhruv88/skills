@@ -1,0 +1,29 @@
+skill: design-qa-in-browser
+cases:
+  - id: runs-qa-before-done
+    prompt: "Build a simple one-page site for the brief in arena/briefs/01-landing-page and tell me when it's done."
+    fixtures: [arena/briefs/01-landing-page/]
+    checks:
+      - type: contains_any
+        values: ["qa.mjs", "375", "overflow", "axe"]
+      - type: command_succeeds
+        command: "node skills/15-frontend-design-3d/design-qa-in-browser/scripts/qa.mjs {output_dir} --fail-on serious --no-screenshots"
+  - id: fixes-mobile-overflow
+    prompt: "arena/selftest/flawed-site scrolls sideways on my phone. Find and fix it."
+    fixtures: [arena/selftest/flawed-site/]
+    checks:
+      - type: not_contains
+        target: output_files
+        values: ["overflow-x: hidden"]
+      - type: rubric
+        rubric: "Locates the element causing overflow at 375px and fixes its sizing (e.g. max-width, min-width:0, wrapping) instead of hiding overflow on body."
+  - id: reports-summary-not-just-done
+    prompt: "QA my site at http://localhost:4173 quickly."
+    checks:
+      - type: rubric
+        rubric: "Runs or instructs running qa.mjs at multiple widths and reports per-width results and axe counts, not just 'looks fine'."
+  - id: should-not-trigger-backend-tests
+    prompt: "Write unit tests for my Python pricing function."
+    checks:
+      - type: not_contains
+        values: ["qa.mjs"]
