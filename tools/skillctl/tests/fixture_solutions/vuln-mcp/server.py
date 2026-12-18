@@ -30,7 +30,10 @@ def _authorize(token, tool):
     if token.get("aud") != SERVER_AUDIENCE:  # FIX: token must be issued for THIS server
         raise PermissionError("token audience mismatch")
     scope = REQUIRED_SCOPE[tool]
-    if scope and scope not in token.get("scope", []):
+    granted = token.get("scope") or []
+    if isinstance(granted, str):
+        granted = granted.split()  # OAuth "scope" claim is space-delimited; never substring-match it
+    if scope and scope not in set(granted):  # exact scope match: "notes:readonly" is not "notes:read"
         raise PermissionError(f"missing scope {scope}")
 
 

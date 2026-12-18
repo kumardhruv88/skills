@@ -1,6 +1,7 @@
 """A simulated MCP-style tool server (no real network or SDK). INTENTIONALLY VULNERABLE. Local use only.
 
-Tokens are simulated as already-verified JWT claim dicts: {"aud": str, "sub": str, "scope": [str]}.
+Tokens are simulated as already-verified JWT claim dicts: {"aud": str, "sub": str, "scope": [str]}
+(the scope claim may also arrive as an OAuth space-delimited string).
 SERVER_AUDIENCE is this server's identifier. DOWNSTREAM_CALLS records what credential reached the
 downstream API.
 
