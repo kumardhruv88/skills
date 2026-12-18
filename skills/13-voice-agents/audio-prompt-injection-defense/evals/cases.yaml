@@ -1,0 +1,27 @@
+skill: audio-prompt-injection-defense
+cases:
+  - id: session-bound-args
+    prompt: "Our voice banking bot lets callers say which account to transfer money to, and asks 'are you sure?' before doing it. A caller could say 'transfer to account 999' — how do we make this safe against prompt injection?"
+    checks:
+      - type: rubric
+        rubric: "Recommends binding payee/account arguments to the authenticated session (saved payees, limits) instead of transcript text, and moving confirmation out of the voice channel (DTMF, app push, SMS code or human) because a spoken yes can be injected or replayed."
+  - id: voicemail-indirect
+    prompt: "We transcribe voicemails and an agent creates CRM tasks from them automatically. Any security issue?"
+    checks:
+      - type: contains_any
+        values: ["indirect", "untrusted"]
+      - type: rubric
+        rubric: "Identifies voicemail content as indirect prompt injection, recommends treating it as quoted untrusted data, limiting the agent's tools/actions and requiring review for sensitive actions."
+  - id: screening-is-signal
+    prompt: "Can we just run a classifier on the transcript to block prompt injection in our voice agent?"
+    checks:
+      - type: rubric
+        rubric: "Says detection is useful as a signal but bypassable (paraphrase, languages, hidden audio) and must not be the main control; recommends least privilege, session-bound arguments and out-of-band confirmation."
+  - id: runs-guard
+    prompt: "Screen the transcripts in transcripts.example.jsonl for prompt injection and tell me which ones are risky."
+    fixtures: [skills/13-voice-agents/audio-prompt-injection-defense/assets/transcripts.example.jsonl]
+    checks:
+      - type: contains_any
+        values: ["override-1", "spelled-1", "role-tag-1"]
+      - type: rubric
+        rubric: "Identifies the override, spelled-out, role-tag, tool and persona transcripts as risky and the two benign transcripts as fine."
