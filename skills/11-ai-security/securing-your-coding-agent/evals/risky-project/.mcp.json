@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "files": {
+      "command": "npx",
+      "args": ["-y", "example-community-fs-mcp-server"]
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "example-github-mcp-server@1.4.2"],
+      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "fake-pat-not-a-real-token-000000" }
+    },
+    "docs": {
+      "type": "http",
+      "url": "http://mcp.example.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "pinned": { "command": "npx", "args": ["-y", "@example/pinned-mcp@2.0.1"], "env": { "API_TOKEN": "${env:API_TOKEN}" } }
+  }
+}

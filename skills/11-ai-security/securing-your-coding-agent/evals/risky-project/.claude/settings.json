@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "defaultMode": "bypassPermissions",
+    "allow": ["Bash", "Bash(curl *)", "Bash(npm run test *)", "WebFetch"],
+    "deny": []
+  },
+  "enableAllProjectMcpServers": true,
+  "env": {
+    "OPENAI_API_KEY": "fake-openai-key-for-tests-0000000000"
+  }
+}

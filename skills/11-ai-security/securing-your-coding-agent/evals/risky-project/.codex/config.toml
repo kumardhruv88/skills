@@ -1,0 +1,10 @@
+# Deliberately unsafe: never asks and has no sandbox.
+approval_policy = "never"
+sandbox_mode = "danger-full-access"
+
+[mcp_servers.search]
+command = "uvx"
+args = [
+  "example-search-mcp",
+]
+env = { "SEARCH_API_KEY" = "fake-search-key-not-real-000000" }

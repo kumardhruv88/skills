@@ -1,0 +1,7 @@
+{
+  // Gemini CLI settings files accept comments
+  "tools": { "allowed": ["run_shell_command"] },
+  "mcpServers": {
+    "notes": { "command": "npx", "args": ["example-notes-mcp@latest"], "trust": true },
+  },
+}
