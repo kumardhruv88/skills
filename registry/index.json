@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 5,
+  "count": 7,
   "skills": [
     {
       "name": "skill-authoring",
@@ -55,6 +55,67 @@
       "description": "Security-review an agent skill, plugin, MCP server config or instruction bundle BEFORE installing or merging it. Detects hidden Unicode instructions, prompt-injection phrases, remote-code execution, secret access, undeclared network use and over-broad tool permissions, then gives an install/reject verdict. Use when the user wants to install a third-party skill, review a skill pull request, vet a SKILL.md, CLAUDE.md/AGENTS.md or plugin, or asks \"is this skill safe?\".",
       "files": 3,
       "sha256": "6eef6f3c4a2f4ce3576b6928c7ce3a3683a2fd1d24cfaf92326089a27221895d"
+    },
+    {
+      "name": "agent-threat-model",
+      "path": "skills/11-ai-security/agent-threat-model",
+      "domain": "11-ai-security",
+      "type": "decision",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "agents",
+        "mcp",
+        "prompt-injection",
+        "rule-of-two",
+        "security",
+        "threat-modeling"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM01",
+        "LLM06"
+      ],
+      "owasp_agentic": [
+        "ASI01",
+        "ASI02",
+        "ASI03",
+        "ASI09"
+      ],
+      "atlas": [
+        "AML.T0051"
+      ],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Quickly decide whether an AI agent design is dangerous using the Agents Rule of Two and the lethal trifecta (untrusted input + sensitive data + external actions), then fix it with approval gates or proven patterns (plan-then-execute, dual LLM, CaMeL, map-reduce). Includes a checker script for agent designs. Use when the user builds or reviews an agent, coding agent, browser agent, email/calendar assistant or MCP setup, adds a tool to an agent, or asks whether an agent can be hijacked by prompt injection.",
+      "files": 4,
+      "sha256": "c9d5d879b730778226edcf819bb1ddda62fb9451baa51b28a701ce124de8c2a3"
+    },
+    {
+      "name": "ai-threat-modeling",
+      "path": "skills/11-ai-security/ai-threat-modeling",
+      "domain": "11-ai-security",
+      "type": "workflow",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "agents",
+        "atlas",
+        "llm",
+        "owasp",
+        "rag",
+        "security",
+        "threat-modeling"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Threat-model an LLM, RAG or agent application before building or shipping it. Maps data flows and trust boundaries, enumerates threats against OWASP LLM Top 10 2025, OWASP Agentic Top 10 2026 and MITRE ATLAS, rates them, and produces a THREAT_MODEL.md with owners and tests. Use when the user is designing or reviewing an AI feature, chatbot, copilot, RAG system or agent, asks \"is this secure?\", needs a security review or risk assessment of an AI system, or prepares for a launch, audit or pentest.",
+      "files": 3,
+      "sha256": "df7783b8edf8bacdba1223ef204c64cf5299f285d7e274776cdb08c8b323c161"
     },
     {
       "name": "accessibility-audit",
