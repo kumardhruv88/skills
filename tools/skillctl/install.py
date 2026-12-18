@@ -71,7 +71,21 @@ def select(skills: List[dict], names: List[str], packs: List[str], tags: List[st
         chosen.update({s["name"]: s for s in matched})
     for t in tags:
         chosen.update({s["name"]: s for s in skills if t.lower() in s["tags"]})
-    return sorted(chosen.values(), key=lambda s: (s["domain"], s["name"]))
+    return sorted(with_requirements(chosen, by_name).values(), key=lambda s: (s["domain"], s["name"]))
+
+
+def with_requirements(chosen: Dict[str, dict], by_name: Dict[str, dict]) -> Dict[str, dict]:
+    """Add skills listed in metadata.requires, transitively (a skill may reuse another skill's scripts)."""
+    queue = list(chosen.values())
+    while queue:
+        s = queue.pop()
+        for req in s.get("requires", []):
+            if req not in by_name:
+                raise InstallError(f"{s['name']} requires unknown skill {req!r}")
+            if req not in chosen:
+                chosen[req] = by_name[req]
+                queue.append(by_name[req])
+    return chosen
 
 
 def target_dirs(args, agents: Dict[str, Dict[str, str]]) -> List[Path]:

@@ -115,6 +115,16 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertFalse((self.target / "alpha-skill").exists())
 
+    def test_requirements_are_added_transitively(self):
+        skills = [dict(s) for s in self.skills]
+        skills[0]["requires"] = ["beta-skill"]
+        skills[1]["requires"] = ["gamma-skill"]
+        names = [s["name"] for s in inst.select(skills, ["alpha-skill"], [], [], False)]
+        self.assertEqual(sorted(names), ["alpha-skill", "beta-skill", "gamma-skill"])
+        skills[2]["requires"] = ["missing"]
+        with self.assertRaises(inst.InstallError):
+            inst.select(skills, ["gamma-skill"], [], [], False)
+
     def test_agent_scope_paths(self):
         agents = inst.load_agents()
         self.assertEqual(agents["claude"]["project"], ".claude/skills")

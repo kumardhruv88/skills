@@ -44,6 +44,7 @@ Project `metadata` keys (all values are strings):
 | `owasp-llm` | `LLM01,LLM06` | Security mapping (security skills only) |
 | `owasp-agentic` | `ASI01,ASI02` | Security mapping |
 | `atlas` | `AML.T0051` | MITRE ATLAS technique IDs |
+| `requires` | `golden-dataset-curation` | Comma-separated skills this one depends on (e.g. reuses their scripts); installers add them automatically |
 | `network` | `"true"` | Declare that scripts use the network (e.g. a local server or browser). Undeclared network use is flagged by the scanner |
 | `verified` | `2026-12-18` | Last date tools and framework versions were checked |
 | `version` | `0.1.0` | Semantic version of the skill |
