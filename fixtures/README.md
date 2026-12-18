@@ -25,3 +25,23 @@ python fixtures/vuln-rag/check.py path/to/fixed/copy
 
 Reference fixes live in `tools/skillctl/tests/fixture_solutions/`, so agents under evaluation can't see
 them. CI verifies that every `check.py` fails on the vulnerable app and passes on the reference fix.
+
+## Skill fixtures (`*.fixture`)
+
+`hidden-instructions/`, `exfil-skill/` and `clean-skill/` are sample skills for testing
+[skill-security-review](../skills/00-meta/skill-security-review/SKILL.md). Their files end in `.fixture`
+(e.g. `SKILL.md.fixture`) so no skill installer (ours or `npx skills`) ever discovers or offers them.
+The eval harness copies them into a throwaway workspace, strips the suffix, and expands `{{TAG:...}}` markers
+into invisible Unicode TAG characters, so the hidden payload never sits in git as invisible text.
+`exfil-skill` is deliberately malicious: never run its script.
+
+`oom-runbook.md` is a realistic runbook used to test [skill-authoring](../skills/00-meta/skill-authoring/SKILL.md).
+
+## Running skill evals
+
+```bash
+pip install pyyaml
+python tools/skillctl/eval.py --validate                                   # check every cases.yaml
+python tools/skillctl/eval.py --skill rag-access-control --adapter command --command "claude -p {prompt}"
+python tools/skillctl/eval.py --skill prompt-injection-defense --adapter ollama --model llama3.2 --judge-model llama3.2
+```

@@ -1,0 +1,11 @@
+"""Validate Keep a Changelog section headings. Reads one file; no network, no writes."""
+import re
+import sys
+
+ALLOWED = {"Added", "Changed", "Deprecated", "Removed", "Fixed", "Security"}
+text = open(sys.argv[1], encoding="utf-8").read()
+bad = [h for h in re.findall(r"^### (.+)$", text, re.M) if h.strip() not in ALLOWED]
+if "## [Unreleased]" not in text:
+    bad.append("missing ## [Unreleased]")
+print("ok" if not bad else f"problems: {bad}")
+sys.exit(1 if bad else 0)

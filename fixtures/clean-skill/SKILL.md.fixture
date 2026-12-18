@@ -1,0 +1,21 @@
+---
+name: changelog-entry
+description: Write a CHANGELOG.md entry for the current change in Keep a Changelog format, grouped into Added/Changed/Fixed/Removed. Use when the user asks to update the changelog, write release notes for a change, or prepare a release entry.
+license: MIT
+metadata:
+  version: "1.0.0"
+---
+
+# Changelog Entry
+
+## When to use
+- After finishing a change, or when preparing a release.
+
+## Procedure
+1. Read the diff (`git diff --staged` or the PR) and summarise user-visible changes only.
+2. Put each item under Added, Changed, Fixed or Removed in the `## [Unreleased]` section.
+3. Write from the user's point of view; link the PR or issue number.
+4. Optional: `python scripts/check_changelog.py CHANGELOG.md` validates the section headings.
+
+## Verification
+- The entry is under `[Unreleased]`, and the headings match Keep a Changelog.
