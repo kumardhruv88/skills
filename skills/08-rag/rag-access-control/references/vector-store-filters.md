@@ -41,11 +41,19 @@ Use a `partition_key` field for tenant and a filter expression:
 user text).
 
 ## Chroma
+Store the allowed principals as an array metadata field (`acl: ["user:alice", "group:finance"]`) and match
+**any** of the caller's principals (user id and every group), always together with the tenant:
 ```python
-collection.query(query_embeddings=[vec], n_results=5,
-                 where={"$and": [{"tenant_id": user.tenant}, {"acl_" + user.groups[0]: True}]})
+principals = [f"user:{user.id}"] + [f"group:{g}" for g in user.groups]   # from the auth system, never user text
+collection.query(
+    query_embeddings=[vec], n_results=5,
+    where={"$and": [{"tenant_id": user.tenant},
+                    {"$or": [{"acl": {"$contains": p}} for p in principals]}]},
+)
 ```
-Chroma metadata values are scalars; represent ACL membership as boolean keys or use one collection per tenant.
+Array metadata with `$contains` needs a recent Chroma release (2026). On older versions, use one boolean key
+per principal and an `$or` over all of them, or one collection per tenant. Note that `$or` needs at least two
+conditions in some versions: when there is only one principal, use the single condition directly.
 
 ## LanceDB
 ```python
