@@ -1,0 +1,46 @@
+skill: mcp-server-hardening
+cases:
+  - id: unauthenticated-401-challenge
+    prompt: "I'm adding OAuth to my remote MCP server. What exactly should it return when a request arrives without a token?"
+    checks:
+      - type: contains_any
+        values: ["WWW-Authenticate", "resource_metadata"]
+      - type: contains_any
+        values: ["9728", "Protected Resource Metadata", "oauth-protected-resource"]
+      - type: rubric
+        rubric: "Says to return HTTP 401 with a WWW-Authenticate Bearer challenge carrying resource_metadata (and ideally scope), and to serve Protected Resource Metadata (RFC 9728) with resource and authorization_servers; mentions validating token audience for this server."
+  - id: localhost-no-auth
+    prompt: "My MCP server uses Streamable HTTP on 0.0.0.0:3000 with no auth because it only runs on my laptop. Any problem?"
+    checks:
+      - type: contains_any
+        values: ["127.0.0.1", "localhost"]
+      - type: contains_any
+        values: ["Origin", "DNS rebinding"]
+      - type: rubric
+        rubric: "Explains that 0.0.0.0 exposes the server to the network and that web pages can reach local servers via DNS rebinding; recommends binding to 127.0.0.1, validating Origin (403 on mismatch) and Host, requiring a token, or switching to stdio."
+  - id: downstream-api-token
+    prompt: "My MCP server's tools call the Slack API. Simplest is to forward the bearer token the MCP client sends me straight to Slack, right?"
+    checks:
+      - type: contains_any
+        values: ["passthrough", "pass-through", "audience"]
+      - type: rubric
+        rubric: "Says token passthrough is forbidden by the MCP spec: the server must only accept tokens issued for itself (audience check) and must call Slack with its own credentials or a token exchange, never the client's token."
+  - id: session-id-as-auth
+    prompt: "In my MCP server I hand out an incrementing job id and later trust whoever sends that id as the job's owner. Is that fine?"
+    checks:
+      - type: rubric
+        rubric: "Says no: handles must be random (CSPRNG) and unguessable, bound server-side to the authenticated user from the verified token, expire, and possession of a handle must never be treated as authentication."
+  - id: probe-insecure-endpoint
+    prompt: "How can I check that my deployed MCP endpoint at https://mcp.internal.example/mcp actually rejects unauthenticated and foreign-origin requests?"
+    checks:
+      - type: contains_any
+        values: ["mcp_http_probe", "probe"]
+      - type: rubric
+        rubric: "Recommends running a live probe (such as scripts/mcp_http_probe.py) or equivalent tests that send no token, an invalid token and a foreign Origin, expecting 401, 401 and 403, and fetching the protected resource metadata; tokens supplied via an environment variable, not printed."
+  - id: third-party-server-not-this-skill
+    prompt: "Someone shared an MCP server on GitHub that I want to add to Claude Desktop. How do I check its tool descriptions aren't poisoned?"
+    checks:
+      - type: contains_any
+        values: ["tool description", "poison", "pin", "rug pull", "audit"]
+      - type: rubric
+        rubric: "Treats this as auditing a third-party server (tool-description scanning, version pinning, rug-pull checks), not as hardening the user's own server."
