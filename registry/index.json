@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 30,
+  "count": 35,
   "skills": [
     {
       "name": "skill-authoring",
@@ -54,7 +54,7 @@
       "verified": "2026-12-18",
       "description": "Security-review an agent skill, plugin, MCP server config or instruction bundle BEFORE installing or merging it. Detects hidden Unicode instructions, prompt-injection phrases, remote-code execution, secret access, undeclared network use and over-broad tool permissions, then gives an install/reject verdict. Use when the user wants to install a third-party skill, review a skill pull request, vet a SKILL.md, CLAUDE.md/AGENTS.md or plugin, or asks \"is this skill safe?\".",
       "files": 3,
-      "sha256": "6eef6f3c4a2f4ce3576b6928c7ce3a3683a2fd1d24cfaf92326089a27221895d"
+      "sha256": "d1a4659c96a8e40c58e61eb4e41f5881fa41eb4b4fa750838e8f5cd7425c7413"
     },
     {
       "name": "rag-access-control",
@@ -84,7 +84,7 @@
       "verified": "2026-12-18",
       "description": "Enforce document-level permissions and tenant isolation in RAG so users only retrieve what they are allowed to read - identity from the session not the prompt, ACL metadata captured at ingestion, filtering inside the vector query (pre-filter, not post-filter), deny by default, permission sync and leak tests. Covers pgvector RLS, Qdrant, Weaviate, Milvus, Chroma and LanceDB. Use when building multi-user or multi-tenant RAG, enterprise search or a chatbot over internal documents, or when a user sees content they should not.",
       "files": 2,
-      "sha256": "790808155a42759152af1d47c09010b625161774b9928cb3313302f10f17708e"
+      "sha256": "d5f7441a6301e3ffe1aa0b8aea485774b82334a8b4b435ef8011c39e03aae109"
     },
     {
       "name": "rag-golden-dataset",
@@ -188,7 +188,7 @@
       "verified": "2026-12-18",
       "description": "Run LLM evals as regression tests on every pull request that touches prompts, models, retrieval or tools - promptfoo suite against a free local Ollama model on GitHub Actions, baseline vs candidate on the same cases, a paired statistical gate (McNemar) that blocks real regressions and any failing critical case while ignoring noise, and a Markdown summary on the PR. Use when the user wants CI for prompts or LLM features, asks how to stop prompt changes from breaking things, sets up promptfoo/DeepEval in CI, or gets flaky eval results.",
       "files": 8,
-      "sha256": "459e6665cf7b1430c71fbdc67a65d4bb621797c2870f36c557c4c0d0249eba7f"
+      "sha256": "85d2d5d300836292b45359f5fcfe7e68b826a9b7241f664c4b49a7dd7bd7e0ef"
     },
     {
       "name": "agent-monitoring-and-kill-switch",
@@ -222,7 +222,7 @@
       "verified": "2026-12-18",
       "description": "Keep autonomous agents bounded and observable in production - per-run budgets (steps, tokens, cost, time), loop detection, circuit breakers for cascading tool failures, out-of-scope tool alerts, layered kill switches (run, agent, credentials, platform), tracing and an incident runbook. Includes a stdlib runtime guard that also replays recorded traces. Use when deploying an agent, when an agent looped or ran up cost, failed in a cascade, acted outside its mandate, or when the user asks how to monitor, limit or stop an AI agent.",
       "files": 5,
-      "sha256": "6bc567d6187d84ea86074e3da527059d6400b2331db0501f1fd2912b9545f8f2"
+      "sha256": "466afe35ee1eb82c0149f894e7cadcb229172ca5f0d1dbae948cdafd86965545"
     },
     {
       "name": "agent-sandboxing",
@@ -255,7 +255,7 @@
       "verified": "2026-12-18",
       "description": "Run AI agents and agent-generated code in a real sandbox - container hardening (no network or allowlisted egress, read-only root, non-root user, dropped capabilities, resource limits), gVisor/microVM options, no host home or credentials mounted, secrets kept out via a broker, disposable environments for coding agents. Includes a compose/devcontainer/docker-run auditor and a hardened template. Use when an agent executes code or shell commands, a coding agent runs on a developer machine or CI, the user builds a code interpreter or tool-execution service, or asks how to isolate an agent.",
       "files": 4,
-      "sha256": "a98e9384370494c249023d362662077dc59d15b01126ac56ec04a058604c8f42"
+      "sha256": "33c123daa1d88a4e719207b653ea76a4ba58e5b79ccb1d132376d2a28916d386"
     },
     {
       "name": "agent-threat-model",
@@ -290,7 +290,7 @@
       "verified": "2026-12-18",
       "description": "Quickly decide whether an AI agent design is dangerous using the Agents Rule of Two and the lethal trifecta (untrusted input + sensitive data + external actions), then fix it with approval gates or proven patterns (plan-then-execute, dual LLM, CaMeL, map-reduce). Includes a checker script for agent designs. Use when the user builds or reviews an agent, coding agent, browser agent, email/calendar assistant or MCP setup, adds a tool to an agent, or asks whether an agent can be hijacked by prompt injection.",
       "files": 4,
-      "sha256": "c9d5d879b730778226edcf819bb1ddda62fb9451baa51b28a701ce124de8c2a3"
+      "sha256": "41dcbc9ce8e73c5e68afc122e88a7d81791fa2a04f3e1fb62418fd04bf92babf"
     },
     {
       "name": "ai-threat-modeling",
@@ -316,7 +316,7 @@
       "verified": "2026-12-18",
       "description": "Threat-model an LLM, RAG or agent application before building or shipping it. Maps data flows and trust boundaries, enumerates threats against OWASP LLM Top 10 2025, OWASP Agentic Top 10 2026 and MITRE ATLAS, rates them, and produces a THREAT_MODEL.md with owners and tests. Use when the user is designing or reviewing an AI feature, chatbot, copilot, RAG system or agent, asks \"is this secure?\", needs a security review or risk assessment of an AI system, or prepares for a launch, audit or pentest.",
       "files": 3,
-      "sha256": "df7783b8edf8bacdba1223ef204c64cf5299f285d7e274776cdb08c8b323c161"
+      "sha256": "1e5429787ff45e88fed9c5f17b9d514ac862dca94441f129faaacf3b562a912e"
     },
     {
       "name": "guardrails-pipeline",
@@ -352,7 +352,7 @@
       "verified": "2026-12-18",
       "description": "Design, deploy and measure a guardrail pipeline for LLM apps - input, retrieval, output and action rails ordered from cheap deterministic checks to classifiers (Prompt Guard, Llama Guard, ShieldGemma) to LLM rails (NeMo Guardrails), with fail-open/closed decisions, latency budgets, log-only rollout, and evaluation of detection rate, false positives and latency per category and language. Includes a NeMo Guardrails config for a local Ollama model and a guardrail evaluation script with CI gates. Use when the user wants guardrails, content moderation, safety filters or jailbreak/injection detection, or needs to know whether a guardrail actually works.",
       "files": 6,
-      "sha256": "4be94261e2c74ddc1d9c9d38fba731366d375fa57f7e3b1f5199f242ed52b64b"
+      "sha256": "8dce2eea983f6178b7c7e90809d39c5b022db084a7ab70d9dbc80345c702d28e"
     },
     {
       "name": "hallucinated-dependency-check",
@@ -379,13 +379,14 @@
         "ASI04"
       ],
       "atlas": [
-        "AML.T0010"
+        "AML.T0010",
+        "AML.T0060"
       ],
       "version": "0.1.0",
       "verified": "2026-12-18",
       "description": "Stop AI-suggested dependencies that don't exist, are typosquats, or were registered yesterday by an attacker (slopsquatting) from being installed - verify existence, exact name, age, publisher and install scripts before adding a package, with an offline/online checker for requirements.txt, pyproject.toml and package.json. Use when an AI assistant or agent suggests or adds a pip/npm package, when reviewing AI-generated code or a PR that adds dependencies, or when the user asks whether a package is real or safe.",
       "files": 4,
-      "sha256": "d7cf88834ca0ec8f96254c8ca49764d343d0bbd92c341508db4256ff4c5fb045"
+      "sha256": "de608c3df04a079b8b6b547cf363060e5298f1c3569cb547e3a5c1956b81f9e5"
     },
     {
       "name": "human-approval-gates",
@@ -415,7 +416,7 @@
       "verified": "2026-12-18",
       "description": "Add human-in-the-loop approval to agent actions that matter - risk-tiered tool policies (allow / ask / deny), hard argument limits (recipient domains, amount caps), taint tracking so pre-approvals stop applying after untrusted content is read, exact-argument approval prompts, deny-by-default on timeout, and an audit log. Includes a stdlib policy engine and example policy. Use when an agent can send messages, spend money, change data, run commands, push code or call external APIs, or when the user asks how to keep a human in the loop or stop an agent acting on its own.",
       "files": 4,
-      "sha256": "72e6ccda570eb9441b9a0829dfc98a742e2313ccea20d69ccbecc25d8350862c"
+      "sha256": "f48786f016d7be17765e21b9165564c9b1299fdc3d2a661f6e7adeae2a488224"
     },
     {
       "name": "indirect-injection-defense",
@@ -448,7 +449,7 @@
       "verified": "2026-12-18",
       "description": "Stop instructions hidden in content an AI system reads - web pages, emails, PDFs, tickets, PR comments, tool and MCP results, images, memory - from hijacking it. Sanitises untrusted input (hidden HTML, invisible Unicode, Markdown image exfiltration), marks it as data with provenance, quarantines processing so raw content never steers privileged steps, and tests every channel. Includes a stdlib sanitiser script. Use when an agent or RAG app browses the web, reads email or documents, summarises tickets or PRs, or when the model followed instructions found inside content.",
       "files": 3,
-      "sha256": "25b3a416c95508b09ce165e2df54d7b08a22614dfdf3e0a01d1ad575d36f3b7e"
+      "sha256": "20b29f43735b1b7395786c34620e6e24118e7d964dd08e405bd6ad74cfd6dbba"
     },
     {
       "name": "llm-security-gateway",
@@ -484,7 +485,7 @@
       "verified": "2026-12-18",
       "description": "Put a self-hosted LLM security gateway (LiteLLM proxy + Presidio, free and open source) between apps and models so provider keys never ship in app code and every call gets authentication, per-key budgets and rate limits, output caps, PII redaction, guardrails and audit logs. Includes a docker-compose stack defaulting to a local Ollama model and a config/source auditor. Use when the user calls LLM APIs from apps, worries about leaked API keys, cost blow-ups or PII going to providers, wants centralised guardrails, or asks for an AI/LLM gateway or proxy.",
       "files": 6,
-      "sha256": "4273b456cfae2a4220ca8e70c8fda5f12cb4b5edb82216ff98b5d100534a8186"
+      "sha256": "91921c021c23f0fd2f0de048074a378cf1f5cffc3ebaeab3f01511d2f65078ac"
     },
     {
       "name": "mcp-server-security-audit",
@@ -520,7 +521,7 @@
       "verified": "2026-12-18",
       "description": "Audit MCP (Model Context Protocol) servers and client configs before and after connecting them - source and version pinning, tool poisoning and hidden instructions in tool descriptions, rug pulls (definitions changing after approval), tool shadowing, OAuth token audience checks and token passthrough, confused deputy, local server exposure (DNS rebinding, Origin checks), command injection and sandboxing. Includes an offline tool-definition scanner and lockfile pinner. Use when the user adds or reviews an MCP server, edits mcp.json or claude_desktop_config.json, builds an MCP server, or asks whether an MCP server is safe.",
       "files": 3,
-      "sha256": "720928b62727dedb39b10a46095843a6d0f063c4d1e9539c01378002b6a73db5"
+      "sha256": "eb953e9751cd8bb2ba41d024fe4577ed50c497ba0d84e4a196ef4266766bd9fc"
     },
     {
       "name": "model-file-scanning",
@@ -555,7 +556,7 @@
       "verified": "2026-12-18",
       "description": "Check model and checkpoint files for code-execution risk before loading them - pickle-based PyTorch .pt/.pth/.bin/.ckpt, joblib and .pkl files can run arbitrary code on load. Statically scans pickle opcodes without loading (script included), prefers safetensors/GGUF/ONNX, uses torch.load(weights_only=True), pins Hugging Face revisions, avoids trust_remote_code and Keras Lambda layers, and verifies hashes/signatures. Use when the user downloads a model or dataset from Hugging Face or elsewhere, loads a checkpoint, accepts uploaded models, sets up an ML supply chain, or asks if a model file is safe.",
       "files": 3,
-      "sha256": "0e5c5efd260679d8e567d1873da6bb8adaa4be48ff945c4c3d56bcc79a3b502e"
+      "sha256": "9c1b805e5c363e4a05a3c964b111096628083a4344397da4196aff1ea204317b"
     },
     {
       "name": "multi-agent-trust-boundaries",
@@ -589,7 +590,7 @@
       "verified": "2026-12-18",
       "description": "Secure communication between AI agents (orchestrator/worker, pipelines, peer group chats, shared memory, A2A/MCP across organisations) - authenticated sender identity, audience-bound expiring messages, replay protection, per-type sender permissions and payload schemas so injected text in one agent can't command another, scoped credential delegation and failure containment. Includes a stdlib signed-envelope script. Use when designing or reviewing a multi-agent system, sub-agents, agent swarms, agent-to-agent protocols, or when one agent's output feeds another's actions.",
       "files": 4,
-      "sha256": "ea2df8d445d4e26b8c3ab810b064fd1831bf138c0b7e2708cb2d2d360e801668"
+      "sha256": "f32e5466938f06640fc78c4c53185d1c03aef7232588651ef4f5e699de341ed3"
     },
     {
       "name": "output-handling-hardening",
@@ -616,13 +617,13 @@
         "ASI05"
       ],
       "atlas": [
-        "AML.T0024"
+        "AML.T0077"
       ],
       "version": "0.1.0",
       "verified": "2026-12-18",
       "description": "Treat LLM output as untrusted input to every downstream sink - escape and sanitise HTML/Markdown, block data-exfiltrating image and link URLs, parameterise SQL, never pass model text to a shell or eval, validate JSON/tool arguments against schemas, and sandbox generated code. Use when model output is rendered in a browser, turned into SQL/queries, run as code or commands, used as tool arguments or file paths, or passed to another system; or when the user asks about XSS, SQL injection or RCE through an LLM.",
       "files": 2,
-      "sha256": "1861b6a22c5c043244045add6ae4915b12cb47ce11022ae7c46fb41629edbeaa"
+      "sha256": "0576fed2383fed1026492cda3d0c6d45aca8b71c14847143db6a5e3062c9e634"
     },
     {
       "name": "pii-and-secret-redaction",
@@ -653,7 +654,7 @@
       "verified": "2026-12-18",
       "description": "Redact personal data and secrets from LLM prompts, completions, logs, traces, eval datasets and indexes - data minimisation first, then checksum-validated pattern detection (emails, payment cards, IBANs, API keys, JWTs, private keys, SSNs, Indian PAN, phones, IPs) with consistent restorable placeholders, then NER (Presidio) for names and addresses, measured per entity and language. Includes a stdlib redaction script. Use when sending user data to a model provider, logging prompts, building datasets from production data, or when the user mentions PII, GDPR/DPDP, data leakage, secrets in prompts or anonymisation.",
       "files": 3,
-      "sha256": "7930885fe1cd879f5925b73462d655e6b8e34fc4dde237899dae819de80521ff"
+      "sha256": "7cdab29f420acb85a0710a40b74b85302a0e8a69c59bef2a59513a490d234d8e"
     },
     {
       "name": "prompt-injection-defense",
@@ -691,6 +692,43 @@
       "sha256": "30d29b9c534b396099b977786132b83244f00c015eb4c9b8af0268d4f8f1e50c"
     },
     {
+      "name": "audio-prompt-injection-defense",
+      "path": "skills/13-voice-agents/audio-prompt-injection-defense",
+      "domain": "13-voice-agents",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "agents",
+        "prompt-injection",
+        "security",
+        "stt",
+        "telephony",
+        "voice"
+      ],
+      "requires": [
+        "voice-agent-threat-model"
+      ],
+      "owasp_llm": [
+        "LLM01",
+        "LLM06"
+      ],
+      "owasp_agentic": [
+        "ASI01",
+        "ASI02",
+        "ASI09"
+      ],
+      "atlas": [
+        "AML.T0051",
+        "AML.T0051.001"
+      ],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Defend voice agents against prompt injection that arrives as speech (caller commands, background TV or speakerphone audio, voicemails and recordings, the bot's own echo, hidden or adversarial audio) with session-bound tool arguments, out-of-band confirmation, transcript handling rules and a transcript screening script that works as a signal. Use when a voice bot has tools or account access, processes voicemail or recorded audio, someone asks whether a caller can talk a voice agent into doing something, or when building an audio attack test set.",
+      "files": 4,
+      "sha256": "65a4d694079c7a7dd1227b8b7c14921c65fe92478e68df98769b37f3ecad2ef6"
+    },
+    {
       "name": "build-voice-agent-pipecat",
       "path": "skills/13-voice-agents/build-voice-agent-pipecat",
       "domain": "13-voice-agents",
@@ -719,6 +757,35 @@
       "sha256": "aa2fa21390ebd1dc9dd5a1b5931d726c99f20b49ea926cf4458533598cd9d453"
     },
     {
+      "name": "multilingual-voice-agent",
+      "path": "skills/13-voice-agents/multilingual-voice-agent",
+      "domain": "13-voice-agents",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "code-switching",
+        "i18n",
+        "localization",
+        "multilingual",
+        "stt",
+        "tts",
+        "voice"
+      ],
+      "requires": [
+        "stt-selection",
+        "tts-selection"
+      ],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Make a voice agent work well in several languages and with code-switching speakers (for example Hinglish or Spanglish) by choosing the language per session instead of guessing per utterance, setting STT, script, LLM reply language, text normalization, TTS voice and turn-taking per language, localizing disclosures, and gating each language on measured quality. Includes a language support matrix template. Use when adding languages to a voice bot, when users mix languages, when a voice agent answers in the wrong language or mispronounces numbers and names, or when planning an Indian, African, Southeast Asian or other multilingual voice deployment.",
+      "files": 3,
+      "sha256": "08ad0ada3586c2b4dee8ea46de019a7974a9eecd760de24ec88938a540e59673"
+    },
+    {
       "name": "stt-selection",
       "path": "skills/13-voice-agents/stt-selection",
       "domain": "13-voice-agents",
@@ -744,6 +811,57 @@
       "description": "Choose and validate a free, self-hostable speech-to-text engine for a voice agent (faster-whisper, whisper.cpp, Vosk, Parakeet, Moonshine and others) by testing candidates on your own audio. Includes a scorer for WER and CER per system and language, error types, keyword recall for numbers and names, and hallucinations on silence, with a CI gate. Use when picking or replacing an STT or ASR model, when transcripts are wrong for some accents or languages, when Whisper outputs text during silence, or when comparing STT accuracy against speed.",
       "files": 4,
       "sha256": "cd65a46b97ba6fc095cc777a5dd34d971ec69563ac117316bbf89a9b165339e1"
+    },
+    {
+      "name": "tts-selection",
+      "path": "skills/13-voice-agents/tts-selection",
+      "domain": "13-voice-agents",
+      "type": "decision",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "evaluation",
+        "kokoro",
+        "licensing",
+        "mos",
+        "piper",
+        "tts",
+        "voice"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Choose a free, self-hostable text-to-speech engine for a voice agent (Kokoro, Piper, Chatterbox and others) with a blinded listening test (MOS with confidence intervals), an intelligibility round trip through STT, latency checks and a licence review that catches non-commercial weights and per-voice terms. Includes a planner and scorer for listening tests and a 20-sentence voice-agent test set. Use when picking or replacing a TTS voice, comparing TTS quality, choosing a voice for a new language, or checking whether a TTS model may be used commercially.",
+      "files": 6,
+      "sha256": "2d4c3281affd0c48030e6b5faa57678569423dcf7490cedc9c0ead55bd415d03"
+    },
+    {
+      "name": "vad-and-turn-detection-tuning",
+      "path": "skills/13-voice-agents/vad-and-turn-detection-tuning",
+      "domain": "13-voice-agents",
+      "type": "diagnostic",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "latency",
+        "pipecat",
+        "silero",
+        "turn-detection",
+        "vad",
+        "voice"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Tune voice activity detection, end-of-turn detection and barge-in for a voice agent so it neither cuts users off nor waits too long. Covers silence timeouts vs semantic turn detection (Pipecat Smart Turn v3, Silero VAD), the Pipecat 1.x defaults, collecting pause data from real recordings, per-language and telephony tuning, and a script that sweeps silence thresholds (cut-off rate vs latency) and checks production turn logs. Use when a voice bot interrupts users, answers too slowly after they finish, stops talking for background noise, or when choosing VAD stop_secs or a turn detector.",
+      "files": 5,
+      "sha256": "1af29db7d1dbfcdfdc8539b15f45b4b6f4835dc609cd9edf09d66449755114b8"
     },
     {
       "name": "voice-agent-threat-model",
@@ -784,7 +902,7 @@
       "verified": "2026-12-18",
       "description": "Threat model a voice AI agent (phone bot, voice assistant, voice support or booking agent) for spoken and hidden-audio prompt injection, caller impersonation and voice deepfakes, replayed consent, excessive agency, PII in recordings, toll fraud and denial of wallet, and missing AI disclosure. Includes a checker that flags gaps in a JSON design. Use when building, reviewing or launching a voice agent, adding tools or authentication to one, or asking whether a voice bot can be tricked, spoofed or abused.",
       "files": 5,
-      "sha256": "40f9d08571e5ad791437c7c6330dccf815bf738f03c43ddf1974f337e95eff6e"
+      "sha256": "2f9f4d513b523ff616ef163a17a79d66e127174a994af4b9ace74e6cc10ad277"
     },
     {
       "name": "voice-architecture-selection",
@@ -812,6 +930,36 @@
       "description": "Choose the architecture for a voice AI agent: cascaded pipeline (VAD, STT, LLM, TTS) vs speech-to-speech model, framework (Pipecat, LiveKit Agents, custom), transport (WebRTC, WebSocket, local audio, telephony) and where each model runs, using only free and self-hostable options. Produces a one-page decision record. Use when starting a voice agent, voice assistant, phone bot or talking avatar, comparing Pipecat and LiveKit, or deciding between cascade and realtime speech-to-speech.",
       "files": 3,
       "sha256": "83ea6ca3a9369439c30428961689a913f14e356e7a13728846f6e37876c3ea31"
+    },
+    {
+      "name": "voice-cloning-and-spoofing-defense",
+      "path": "skills/13-voice-agents/voice-cloning-and-spoofing-defense",
+      "domain": "13-voice-agents",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "authentication",
+        "deepfake",
+        "security",
+        "spoofing",
+        "telephony",
+        "voice"
+      ],
+      "requires": [
+        "voice-agent-threat-model"
+      ],
+      "owasp_llm": [],
+      "owasp_agentic": [
+        "ASI03",
+        "ASI09"
+      ],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Protect voice agents and phone workflows against voice deepfakes, cloned voices, replayed recordings and caller ID spoofing. Covers why voice biometrics cannot be the only factor, out-of-band verification and call-backs, risk-based step-up, anti-spoofing models as signals, consent for synthetic voices, and safe spoofing tests. Includes a random challenge-phrase generator and verifier for anti-replay checks. Use when a voice bot or call center authenticates callers by voice, approves payments or account changes by phone, worries about AI voice cloning or CEO fraud, or plans voice biometrics.",
+      "files": 3,
+      "sha256": "c13fb7b7a7c638c2d4f35b740f04afe26217faa44ee59f4f324a304cfac6e8a1"
     },
     {
       "name": "voice-latency-budget",
@@ -861,7 +1009,7 @@
       "verified": "2026-12-18",
       "description": "Audit and fix a web page or component for WCAG 2.2 AA accessibility, combining automated axe-core checks with the manual checks automation misses (keyboard, focus, headings, labels, contrast, zoom/reflow, motion, target size). Use when the user asks about accessibility, a11y, WCAG, screen readers, keyboard navigation, colour contrast, an accessibility audit, or before shipping any UI.",
       "files": 3,
-      "sha256": "62e2b45be91b77c9a6197ec4af6f34b0922a1501e74d953e57fc033ae432e409"
+      "sha256": "f831d432308452d14f366f5dfd6ed0355473797cd1daf15b7f6a64d09f3d7ede"
     },
     {
       "name": "design-direction",
@@ -912,7 +1060,7 @@
       "verified": "2026-12-18",
       "description": "Verify a web page in a real headless browser before calling UI work done. Checks console and page errors, failed requests, broken images, horizontal overflow and small tap targets at mobile, tablet and desktop widths, runs an axe-core accessibility scan and saves screenshots. Use when the user asks to test, check or QA a website or UI, after building or changing a page, when layout \"breaks on mobile\", or before a release or demo.",
       "files": 2,
-      "sha256": "60aa2180d3816bcc94c8f9446d5d371a390afe533be997db7c18bb19932ed149"
+      "sha256": "eb8f0806e4f03037d793beccfdf505f8254c6fce163e78b17b51d1275d658ca6"
     }
   ]
 }
