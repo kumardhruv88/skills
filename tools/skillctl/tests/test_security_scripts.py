@@ -148,5 +148,69 @@ class McpPinTests(unittest.TestCase):
         self.assertIn(("high", "hidden-unicode"), self.rules(tools))
 
 
+sp = load("skills/11-ai-security/model-file-scanning/scripts/scan_pickle.py", "scan_pickle")
+
+
+class PickleScanTests(unittest.TestCase):
+    """Malicious pickles are built as bytes and never loaded."""
+
+    def scan(self, name, data):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / name
+            f.write_bytes(data)
+            return sp.scan_file(f)
+
+    def test_protocol0_os_system_dangerous(self):
+        r = self.scan("a.pkl", b"cos\nsystem\n(S'echo hi'\ntR.")
+        self.assertEqual(r["verdict"], "dangerous")
+        self.assertIn("os.system", [i["global"] for i in r["imports"]])
+
+    def test_stack_global_resolved(self):
+        import pickle
+        import subprocess
+        r = self.scan("b.pkl", pickle.dumps(subprocess.Popen, protocol=4))
+        self.assertEqual(r["verdict"], "dangerous")
+        self.assertIn("subprocess.Popen", [i["global"] for i in r["imports"]])
+
+    def test_builtins_eval_dangerous(self):
+        r = self.scan("c.pkl", b"\x80\x04\x95\x00\x00\x00\x00\x00\x00\x00\x00\x8c\x08builtins\x94\x8c\x04eval\x94\x93\x94.")
+        self.assertEqual(r["verdict"], "dangerous")
+
+    def test_benign_pickle_ok(self):
+        import collections
+        import pickle
+        r = self.scan("d.pkl", pickle.dumps(collections.OrderedDict(a=[1, 2.0, "x"])))
+        self.assertEqual(r["verdict"], "ok")
+
+    def test_unknown_global_needs_review(self):
+        import pickle
+        r = self.scan("e.pkl", pickle.dumps(json.dumps))
+        self.assertEqual(r["verdict"], "review")
+
+    def test_zip_archive_member_scanned(self):
+        import os
+        import pickle
+        import zipfile
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr("archive/data.pkl", pickle.dumps(os.system))
+        r = self.scan("m.pt", buf.getvalue())
+        self.assertEqual((r["format"], r["verdict"]), ("zip", "dangerous"))
+
+    def test_concatenated_pickles_second_one_scanned(self):
+        import pickle
+        data = pickle.dumps({"ok": 1}) + b"cos\nsystem\n(S'x'\ntR."
+        self.assertEqual(self.scan("f.pkl", data)["verdict"], "dangerous")
+
+    def test_safetensors_header(self):
+        import struct
+        h = json.dumps({"w": {"dtype": "F32", "shape": [1], "data_offsets": [0, 4]}}).encode()
+        self.assertEqual(self.scan("g.safetensors", struct.pack("<Q", len(h)) + h + b"\0" * 4)["verdict"], "ok")
+        self.assertEqual(self.scan("h.safetensors", b"\xff" * 16)["verdict"], "error")
+
+    def test_garbage_is_flagged(self):
+        self.assertEqual(self.scan("i.pkl", b"\x80\x04not a pickle")["verdict"], "dangerous")
+
+
 if __name__ == "__main__":
     unittest.main()
