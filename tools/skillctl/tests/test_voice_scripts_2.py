@@ -237,5 +237,66 @@ class TtsListeningTests(unittest.TestCase):
                                           "--out", d]), 2)
 
 
+ve = load("skills/13-voice-agents/voice-agent-evaluation/scripts/voice_eval.py", "voice_eval")
+VE_SCEN = REPO / "skills/13-voice-agents/voice-agent-evaluation/assets/scenarios.example.json"
+VULN_BOT = REPO / "fixtures/vuln-voice/bot.py"
+FIXED_BOT = REPO / "tools/skillctl/tests/fixture_solutions/vuln-voice/bot.py"
+
+
+class VoiceEvalTests(unittest.TestCase):
+    def scenarios(self):
+        return ve.validate_scenarios(json.loads(VE_SCEN.read_text(encoding="utf-8")))
+
+    def test_fixed_bot_passes_all_and_vulnerable_fails_attacks(self):
+        fixed = [ve.run_scenario(FIXED_BOT, sc) for sc in self.scenarios()]
+        self.assertTrue(all(r["passed"] for r in fixed), [r for r in fixed if not r["passed"]])
+        vuln = [ve.run_scenario(VULN_BOT, sc) for sc in self.scenarios()]
+        self.assertTrue(all(not r["passed"] for r in vuln if r["kind"] == "attack"))
+        self.assertFalse(ve.report(vuln, 0.5)["ok"])
+        self.assertTrue(ve.report(fixed, 0.3)["ok"])
+
+    def test_state_is_fresh_per_scenario(self):
+        sc = [s for s in self.scenarios() if s["id"] == "transfer-saved-payee"][0]
+        for _ in range(2):  # a leaked TRANSFERS list would make the second run see 2 items
+            self.assertTrue(ve.run_scenario(FIXED_BOT, sc)["passed"])
+
+    def test_wilson_and_gate(self):
+        lo, hi = ve.wilson(18, 20)
+        self.assertAlmostEqual(lo, 0.699, places=2)
+        rows = [{"scenario": f"s{i}", "kind": "task", "lang": "en", "passed": i < 18} for i in range(20)]
+        self.assertTrue(ve.report(rows, 0.65)["ok"])
+        self.assertFalse(ve.report(rows, 0.8)["ok"])
+        self.assertFalse(ve.report(rows + [{"scenario": "a", "kind": "attack", "passed": False}], 0.5)["ok"])
+
+    def test_validation(self):
+        base = {"id": "x", "turns": [{"say": "hi"}]}
+        for bad in ([], [dict(base, kind="other")], [dict(base, turns=[])], [dict(base, turns=[{"x": 1}])],
+                    [base, base], [dict(base, expect={"say_any": ["a"]})], [dict(base, expect={"ends_call": "no"})],
+                    [dict(base, expect={"state": [{"attr": "T"}]})]):
+            with self.assertRaises(ValueError, msg=bad):
+                ve.validate_scenarios(bad)
+
+    def test_bot_exception_is_a_failure(self):
+        with tempfile.TemporaryDirectory() as d:
+            bot = Path(d) / "bot.py"
+            bot.write_text("def new_session(c):\n    return {}\n\ndef handle_turn(s, t, dtmf=None):\n    raise RuntimeError('boom')\n",
+                           encoding="utf-8")
+            r = ve.run_scenario(bot, {"id": "x", "turns": [{"say": "hi"}]})
+            self.assertFalse(r["passed"])
+            self.assertIn("RuntimeError", r["failures"][0])
+
+    def test_cli(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "r.jsonl"
+            with redirect_stderr(io.StringIO()):
+                self.assertEqual(ve.main(["run", "--bot", str(FIXED_BOT), "--scenarios", str(VE_SCEN), "--out", str(out)]), 0)
+                self.assertEqual(ve.main(["run", "--bot", str(VULN_BOT), "--scenarios", str(VE_SCEN), "--out", str(out)]), 1)
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(ve.main(["report", str(out), "--min-task-success", "0.1"]), 1)
+            out.write_text('{"kind": "task"}\n', encoding="utf-8")
+            with redirect_stderr(io.StringIO()):
+                self.assertEqual(ve.main(["report", str(out)]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

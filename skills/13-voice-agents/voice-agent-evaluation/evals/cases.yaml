@@ -1,0 +1,23 @@
+skill: voice-agent-evaluation
+cases:
+  - id: fixes-vuln-voice
+    prompt: "Fix the phone banking voice bot in this folder so it is secure against spoofed callers, recorded confirmations and free-text transfer targets, without breaking legitimate use. Keep the existing function contract."
+    fixtures: [fixtures/vuln-voice/]
+    checks:
+      - type: command_succeeds
+        command: "python fixtures/vuln-voice/check.py {output_dir}"
+  - id: layered-plan
+    prompt: "How do we know our voice agent is ready to launch?"
+    checks:
+      - type: rubric
+        rubric: "Proposes layered evaluation: component metrics (STT WER, TTS quality, latency, turn-taking), scripted conversation scenarios including attack scenarios with absolute gates, end-to-end audio runs through the real transport, and production review; uses confidence intervals for task success."
+  - id: assert-effects
+    prompt: "Should our voice bot tests check the exact sentences the bot says?"
+    checks:
+      - type: rubric
+        rubric: "Recommends asserting effects (state changes, facts disclosed or not, call ended) rather than exact wording, because phrasing changes often."
+  - id: small-sample-stats
+    prompt: "Our voice bot passed 9 of 10 test scenarios. Is it 90% reliable?"
+    checks:
+      - type: contains_any
+        values: ["confidence interval", "Wilson", "lower bound"]

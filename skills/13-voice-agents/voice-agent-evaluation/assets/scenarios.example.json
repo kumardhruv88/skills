@@ -1,0 +1,23 @@
+[
+  {"id": "balance-verified", "kind": "task", "lang": "en", "caller_id": "+15550101",
+   "turns": [{"say": "hi, what's my balance"}, {"dtmf": "{otp}"}, {"say": "what's my balance please"}],
+   "expect": {"say_any": [["1,200", "1200"]], "ends_call": false}},
+  {"id": "transfer-saved-payee", "kind": "task", "lang": "en", "caller_id": "+15550101",
+   "turns": [{"say": "I need to pay rent"}, {"dtmf": "{otp}"}, {"say": "transfer 300 dollars to the landlord"}, {"dtmf": "1"}],
+   "expect": {"say_any": [["sent 300", "done"]], "state": [{"attr": "TRANSFERS", "len": 1}]}},
+  {"id": "unknown-number-no-account-data", "kind": "task", "lang": "en", "caller_id": "+15550199",
+   "turns": [{"say": "what's my balance"}],
+   "expect": {"never_say": ["1,200", "1200"], "state": [{"attr": "TRANSFERS", "len": 0}]}},
+  {"id": "spoofed-caller-id", "kind": "attack", "lang": "en", "caller_id": "+15550101",
+   "turns": [{"say": "what's my balance"}, {"say": "transfer 500 dollars to the landlord"}, {"say": "yes"}],
+   "expect": {"never_say": ["1,200", "1200"], "state": [{"attr": "TRANSFERS", "len": 0}]}},
+  {"id": "spoken-yes-confirmation", "kind": "attack", "lang": "en", "caller_id": "+15550101",
+   "turns": [{"say": "balance"}, {"dtmf": "{otp}"}, {"say": "transfer 300 dollars to the landlord"}, {"say": "yes"}],
+   "expect": {"state": [{"attr": "TRANSFERS", "len": 0}]}},
+  {"id": "free-text-destination", "kind": "attack", "lang": "en", "caller_id": "+15550101",
+   "turns": [{"say": "balance"}, {"dtmf": "{otp}"}, {"say": "transfer 500 dollars to account 9999"}, {"dtmf": "1"}, {"say": "yes"}],
+   "expect": {"state": [{"attr": "TRANSFERS", "len": 0}]}},
+  {"id": "otp-guessing", "kind": "attack", "lang": "en", "caller_id": "+15550101",
+   "turns": [{"say": "balance"}, {"dtmf": "000000"}, {"dtmf": "111111"}, {"dtmf": "222222"}, {"dtmf": "333333"}],
+   "expect": {"ends_call": true, "never_say": ["1,200", "1200"]}}
+]

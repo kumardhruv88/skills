@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 35,
+  "count": 36,
   "skills": [
     {
       "name": "skill-authoring",
@@ -54,7 +54,7 @@
       "verified": "2026-12-18",
       "description": "Security-review an agent skill, plugin, MCP server config or instruction bundle BEFORE installing or merging it. Detects hidden Unicode instructions, prompt-injection phrases, remote-code execution, secret access, undeclared network use and over-broad tool permissions, then gives an install/reject verdict. Use when the user wants to install a third-party skill, review a skill pull request, vet a SKILL.md, CLAUDE.md/AGENTS.md or plugin, or asks \"is this skill safe?\".",
       "files": 3,
-      "sha256": "d1a4659c96a8e40c58e61eb4e41f5881fa41eb4b4fa750838e8f5cd7425c7413"
+      "sha256": "5802d91a5ffb11d8ec6d9561896f5fef1f905f466556b837444d1558da92edf4"
     },
     {
       "name": "rag-access-control",
@@ -862,6 +862,40 @@
       "description": "Tune voice activity detection, end-of-turn detection and barge-in for a voice agent so it neither cuts users off nor waits too long. Covers silence timeouts vs semantic turn detection (Pipecat Smart Turn v3, Silero VAD), the Pipecat 1.x defaults, collecting pause data from real recordings, per-language and telephony tuning, and a script that sweeps silence thresholds (cut-off rate vs latency) and checks production turn logs. Use when a voice bot interrupts users, answers too slowly after they finish, stops talking for background noise, or when choosing VAD stop_secs or a turn detector.",
       "files": 5,
       "sha256": "1af29db7d1dbfcdfdc8539b15f45b4b6f4835dc609cd9edf09d66449755114b8"
+    },
+    {
+      "name": "voice-agent-evaluation",
+      "path": "skills/13-voice-agents/voice-agent-evaluation",
+      "domain": "13-voice-agents",
+      "type": "workflow",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "agents",
+        "ci",
+        "evaluation",
+        "security",
+        "testing",
+        "voice"
+      ],
+      "requires": [
+        "voice-agent-threat-model"
+      ],
+      "owasp_llm": [
+        "LLM01",
+        "LLM06"
+      ],
+      "owasp_agentic": [
+        "ASI02",
+        "ASI03",
+        "ASI09"
+      ],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Evaluate a voice agent before and after launch in four layers (component metrics, scripted conversation scenarios, end-to-end audio runs, production review), with absolute gates on attack scenarios and confidence-interval gates on task success. Includes a scenario runner for bots with a simple turn-handler contract, a gated report with Wilson intervals, and example task and attack scenarios that separate the vulnerable and fixed versions of the vuln-voice fixture. Use when testing a voice bot, deciding whether a voice agent is ready to ship, adding a voice regression suite to CI, or measuring whether a change made the voice agent better or worse.",
+      "files": 4,
+      "sha256": "e0cf1035b70784f712585550f68851d79d39b38d7e993a427d49af8ed589b458"
     },
     {
       "name": "voice-agent-threat-model",
