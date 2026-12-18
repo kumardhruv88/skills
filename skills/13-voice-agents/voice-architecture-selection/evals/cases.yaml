@@ -1,0 +1,28 @@
+skill: voice-architecture-selection
+cases:
+  - id: defaults-to-cascade-for-tool-agent
+    prompt: "I want to build a voice agent that books appointments by calling our scheduling API and must log every decision for audits. Should I use a speech-to-speech model or a pipeline?"
+    checks:
+      - type: contains_any
+        values: ["cascade", "pipeline", "STT"]
+      - type: rubric
+        rubric: "Recommends a cascaded STT-LLM-TTS pipeline because of tool calling, auditability and guardrail hooks; explains when speech-to-speech would be reasonable; keeps everything free/self-hostable."
+  - id: free-telephony-path
+    prompt: "We need our voice bot reachable by phone but we have zero budget. What do we do?"
+    checks:
+      - type: contains_any
+        values: ["Asterisk", "FreeSWITCH", "softphone", "SIP", "WebRTC"]
+      - type: rubric
+        rubric: "Explains that PSTN numbers/minutes are usually paid, offers a free SIP/softphone or WebRTC path with self-hosted Asterisk/FreeSWITCH or browser calling, and marks paid PSTN as optional rather than pretending it is free."
+  - id: transport-choice
+    prompt: "Pipecat or LiveKit for a browser voice assistant used on mobile networks? And WebSocket or WebRTC?"
+    checks:
+      - type: contains_any
+        values: ["WebRTC"]
+      - type: rubric
+        rubric: "Recommends WebRTC for real/mobile networks (mentions packet loss, jitter or TCP head-of-line blocking), compares Pipecat and LiveKit Agents fairly with licences, and mentions TURN (e.g. coturn) for NAT traversal or self-hosting."
+  - id: hardware-honesty
+    prompt: "Can I serve 50 concurrent voice calls from my laptop CPU with Whisper large and a 70B model?"
+    checks:
+      - type: rubric
+        rubric: "Says no clearly; explains a laptop CPU is demo-grade, suggests smaller models or GPU servers, and recommends measuring per-stage latency under load."
