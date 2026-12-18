@@ -4,7 +4,8 @@ A focused project beats a big pile. This document is the filter every skill prop
 
 ## In scope
 
-The **lifecycle of building AI and data systems**:
+The **lifecycle of building AI and data systems**, plus a consolidated **frontend design & 3D** pack
+(the most fragmented skill category on GitHub, and the pilot for our Design Arena benchmark):
 
 | # | Domain | Folder |
 |---|---|---|
@@ -23,6 +24,7 @@ The **lifecycle of building AI and data systems**:
 | 12 | Agents & MCP | `skills/12-agents-mcp/` |
 | 13 | **Voice agents** | `skills/13-voice-agents/` |
 | 14 | AI platform infrastructure | `skills/14-ai-platform/` |
+| 15 | **Frontend design & 3D** (consolidated + measured) | `skills/15-frontend-design-3d/` |
 
 Cross-cutting tags (not folders): `multilingual`, `security`, `cost`, `free-gpu`, `cpu-only`.
 
@@ -30,7 +32,8 @@ Cross-cutting tags (not folders): `multilingual`, `security`, `cost`, `free-gpu`
 
 A skill is accepted only if **all** of the following are true:
 
-1. **AI/data-specific.** It helps build, train, serve, evaluate, secure or operate AI or data systems.
+1. **In a listed domain.** It helps build, train, serve, evaluate, secure or operate AI or data systems, or
+   it belongs to the frontend design & 3D pack (domain 15).
 2. **Judgment, not just API.** It encodes decisions, ordering, diagnosis or verification that a strong model
    would not reliably do on its own. "How to call function X" alone is rejected.
 3. **Free to run.** It completes using free/open-source tools on a laptop, free Colab/Kaggle GPU, or free CI.
@@ -44,7 +47,8 @@ A skill is accepted only if **all** of the following are true:
 | Excluded | Why | Go here instead |
 |---|---|---|
 | General SDLC workflows (TDD, planning, code review) | Saturated, done well elsewhere | obra/superpowers, mattpocock/skills |
-| Frontend/React/UI design | Saturated | vercel-labs/agent-skills |
+| Frontend skills that duplicate the consolidated pack, or need paid design services | Covered by domain 15 / not free | `skills/15-frontend-design-3d/` |
+| Slides, presentation decks, games | Out of domain | zarazhangrui/frontend-slides, gamedev-skills |
 | Generic backend/DevOps not specific to AI | Saturated | addyosmani/agent-skills, wshobson/agents |
 | Vendor-locked managed ML (SageMaker, Vertex, Bedrock, Azure ML) | Paid; violates the free principle | Vendor repos |
 | Library API dumps | Models already know APIs; documentation goes stale | Official docs, Orchestra-Research |

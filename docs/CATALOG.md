@@ -1,6 +1,6 @@
 # Skill Catalogue (Master Plan)
 
-The complete planned catalogue: **15 domains, ~185 skills**. This is the backlog contributors pick from.
+The complete planned catalogue: **16 domains, ~215 skills**. This is the backlog contributors pick from.
 
 **Skill types**
 - **Playbook**: step-by-step procedure to produce something
@@ -259,6 +259,19 @@ Prefect/Dagster OSS, GitHub Actions, Grafana/Prometheus.
 | `ci-cd-for-ml` | Playbook | P1 |
 | `ai-infra-monitoring` (GPU util, queue depth, cost) | Playbook | P2 |
 
+## 15 · Frontend design & 3D (consolidated + measured)
+
+Detailed design in [domains/frontend-and-3d.md](domains/frontend-and-3d.md). Consolidated from the most-starred
+MIT/Apache frontend skill repos (with attribution) and validated in the **Design Arena**.
+
+| Sub-pack | Skills (priority) |
+|---|---|
+| **A. Design direction** | `design-direction` (P0), `design-system-generation` (P0), `anti-slop-design-review` (P0), `typography-and-color` (P1), `layout-and-spacing` (P1), `ui-copywriting` (P1), `platform-design-review` (P2) |
+| **B. Engineering quality** | `accessibility-audit` (P0), `web-performance-vitals` (P0), `responsive-and-mobile-layout` (P0), `motion-and-scroll-animation` (P1), `react-performance` (link-only) (P2) |
+| **C. 3D web** | `threejs-current-api` (P0), `3d-performance-budget` (P0), `react-three-fiber-scenes` (P1), `gltf-asset-pipeline` (P1), `3d-accessibility-and-fallbacks` (P1) |
+| **D. AI-product UI** | `chat-ui-streaming` (P0), `safe-llm-output-rendering` 🛡 (P0), `rag-citations-ui` (P1), `agent-approval-ui` 🛡 (P1), `voice-agent-ui` (P1), `eval-and-observability-dashboards` (P2) |
+| **E. Design QA** | `design-qa-in-browser` (P0), `visual-regression-testing` (P1) |
+
 ---
 
 ## Workflows (chains of skills)
@@ -271,12 +284,14 @@ Prefect/Dagster OSS, GitHub Actions, Grafana/Prometheus.
 | `secure-an-agent` | agent-threat-model → secure-agent-architecture → excessive-agency-review → agent-sandboxing → llm-red-teaming → security-evals-in-ci |
 | `ship-a-voice-agent` | voice-architecture-selection → stt/tts-selection → build-voice-agent-pipecat → turn-detection tuning → voice-agent-threat-model → voice-agent-evaluation |
 | `analytics-to-dashboard` | data-profiling → exploratory-sql → metric-definition → chart-selection → dashboard-design |
+| `ship-a-website` | design-direction → design-system-generation → responsive layout → accessibility-audit → web-performance-vitals → design-qa-in-browser |
+| `ship-an-ai-chat-ui` | chat-ui-streaming → safe-llm-output-rendering → rag-citations-ui → design-qa-in-browser |
 
 ## Counts
 
 | Priority | Approx. skills |
 |---|---|
-| P0 | ~72 |
-| P1 | ~80 |
-| P2 | ~32 |
-| **Total** | **~185** |
+| P0 | ~84 |
+| P1 | ~94 |
+| P2 | ~37 |
+| **Total** | **~215** |
