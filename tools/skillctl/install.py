@@ -24,7 +24,9 @@ import json
 import os
 import re
 import shutil
+import stat
 import sys
+import uuid
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -32,12 +34,12 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from banner import show as show_banner  # noqa: E402
+from common import is_ignored  # noqa: E402
 from index import skill_checksum  # noqa: E402
 
 DEFAULT_SOURCE = HERE.parents[1]
 MANIFEST = ".ai-eng-skills.json"
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-IGNORE_ALWAYS = ("__pycache__", "*.pyc", "node_modules", ".DS_Store")
 
 
 class InstallError(Exception):
@@ -55,7 +57,10 @@ def load_index(source: Path) -> List[dict]:
     return json.loads(path.read_text(encoding="utf-8"))["skills"]
 
 
-def select(skills: List[dict], names: List[str], packs: List[str], tags: List[str], all_: bool) -> List[dict]:
+def select(skills: List[dict], names: List[str], packs: List[str], tags: List[str], all_: bool,
+           expand: bool = True) -> List[dict]:
+    """Skills matching the selectors. expand=False skips metadata.requires (used by --uninstall, which must
+    never remove a dependency the user installed on its own)."""
     if all_:
         return list(skills)
     chosen = {}
@@ -71,8 +76,10 @@ def select(skills: List[dict], names: List[str], packs: List[str], tags: List[st
             raise InstallError(f"no skills in pack {p!r} (use --list)")
         chosen.update({s["name"]: s for s in matched})
     for t in tags:
-        chosen.update({s["name"]: s for s in skills if t.lower() in s["tags"]})
-    return sorted(with_requirements(chosen, by_name).values(), key=lambda s: (s["domain"], s["name"]))
+        chosen.update({s["name"]: s for s in skills if t.lower() in {x.lower() for x in s["tags"]}})
+    if expand:
+        chosen = with_requirements(chosen, by_name)
+    return sorted(chosen.values(), key=lambda s: (s["domain"], s["name"]))
 
 
 def with_requirements(chosen: Dict[str, dict], by_name: Dict[str, dict]) -> Dict[str, dict]:
@@ -127,25 +134,67 @@ def write_manifest(target: Path, installed: Dict[str, dict]) -> None:
 
 
 def _safe_dest(target: Path, name: str) -> Path:
+    """target/<name>, without resolving the last component: a --link install is a symlink (or junction) to
+    the source checkout, and resolving it would point outside the target."""
     if not NAME_RE.match(name):
         raise InstallError(f"refusing unsafe skill name {name!r}")
-    dest = (target / name).resolve()
-    if dest.parent != target.resolve():
+    root = target.resolve()
+    dest = root / name
+    if dest.parent != root:
         raise InstallError(f"refusing path outside target: {dest}")
     return dest
 
 
+def _is_link(path: Path) -> bool:
+    """Symlink or Windows junction (any reparse point): something to unlink, never to recurse into."""
+    if os.path.islink(path):
+        return True
+    isjunction = getattr(os.path, "isjunction", None)  # Python 3.12+
+    if isjunction is not None and isjunction(path):
+        return True
+    try:
+        st = os.lstat(path)
+    except OSError:
+        return False
+    # Windows before 3.12: a junction is a mount-point reparse point. Other reparse points (e.g. OneDrive
+    # cloud placeholders) are ordinary folders and must not be treated as links.
+    return getattr(st, "st_reparse_tag", 0) == getattr(stat, "IO_REPARSE_TAG_MOUNT_POINT", 0xA0000003)
+
+
+def _exists(path: Path) -> bool:
+    return os.path.lexists(path) or _is_link(path)
+
+
 def _remove(path: Path) -> None:
-    if path.is_symlink() or path.is_file():
+    """Remove an installed skill. A link is removed itself; its target (the source checkout) is never touched."""
+    if _is_link(path):
+        try:
+            os.unlink(path)
+        except OSError:
+            os.rmdir(path)  # a directory junction/symlink on Windows: rmdir removes the link only
+    elif path.is_file():
         path.unlink()
     elif path.exists():
         shutil.rmtree(path)
 
 
+def _copy_ignore(with_evals: bool):
+    extra = () if with_evals else ("evals",)
+    return lambda _dir, names: [n for n in names if is_ignored(n, extra)]
+
+
+def _list_scripts(src: Path) -> List[str]:
+    if not (src / "scripts").is_dir():
+        return []
+    return sorted(p.relative_to(src).as_posix() for p in (src / "scripts").rglob("*")
+                  if p.is_file() and not any(is_ignored(x) for x in p.relative_to(src).parts))
+
+
 def install(source: Path, target: Path, skills: List[dict], *, link: bool = False, with_evals: bool = False,
             force: bool = False, verify: bool = True, dry_run: bool = False, log=print) -> int:
     installed = read_manifest(target)
-    changes = 0
+    # Verify everything before touching the target, so a bad checksum never leaves a half-done install.
+    sources = {}
     for s in skills:
         src = (source / s["path"]).resolve()
         if not (src / "SKILL.md").is_file():
@@ -153,44 +202,54 @@ def install(source: Path, target: Path, skills: List[dict], *, link: bool = Fals
         if verify and skill_checksum(src) != s["sha256"]:
             raise InstallError(f"checksum mismatch for {s['name']}: files differ from registry/index.json "
                                f"(re-run index.py if you edited it, or use --no-verify)")
-        dest = _safe_dest(target, s["name"])
+        sources[s["name"]] = (src, _safe_dest(target, s["name"]))
+    changes = 0
+    for s in skills:
+        src, dest = sources[s["name"]]
         managed = s["name"] in installed
-        if dest.exists() or dest.is_symlink():
-            if not managed and not force:
-                log(f"  skip     {s['name']}: {dest} exists and was not installed by this tool (use --force)")
-                continue
-        action = "update" if (dest.exists() or dest.is_symlink()) else "install"
+        present = _exists(dest)
+        if present and not managed and not force:
+            log(f"  skip     {s['name']}: {dest} exists and was not installed by this tool (use --force)")
+            continue
+        action = "update" if present else "install"
         mode = "link" if link else "copy"
         log(f"  {action:8} {s['name']} -> {dest} ({mode})")
         changes += 1
         if dry_run:
             continue
         target.mkdir(parents=True, exist_ok=True)
-        _remove(dest)
         if link:
+            _remove(dest)
             try:
                 os.symlink(src, dest, target_is_directory=True)
             except (OSError, NotImplementedError):
                 log("           symlink not permitted here; copying instead")
                 mode = "copy"
         if mode == "copy":
-            ignore = IGNORE_ALWAYS if with_evals else IGNORE_ALWAYS + ("evals",)
-            shutil.copytree(src, dest, ignore=shutil.ignore_patterns(*ignore))
+            # Copy into a hidden sibling first, then swap it in: a failed copy leaves the old version intact.
+            staging = dest.parent / f".{s['name']}.installing-{uuid.uuid4().hex[:8]}"
+            try:
+                shutil.copytree(src, staging, ignore=_copy_ignore(with_evals))
+                if _exists(dest):
+                    _remove(dest)
+                os.replace(staging, dest)
+            finally:
+                if _exists(staging):
+                    _remove(staging)
         installed[s["name"]] = {"version": s.get("version", ""), "sha256": s["sha256"], "mode": mode,
                                 "source": s["path"]}
-        scripts = sorted(p.relative_to(src).as_posix() for p in (src / "scripts").rglob("*")
-                         if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc") \
-            if (src / "scripts").is_dir() else []
+        write_manifest(target, installed)  # after every skill, so nothing on disk is ever unrecorded
+        scripts = _list_scripts(src)
         if scripts:
             log(f"           contains scripts (review before your agent runs them): {', '.join(scripts)}")
-    if not dry_run:
-        write_manifest(target, installed)
     return changes
 
 
 def uninstall(target: Path, names: Optional[List[str]], *, dry_run: bool = False, log=print) -> int:
+    """Remove skills recorded in the target's manifest. Works from manifest names alone, so a skill that has
+    since left the index can still be removed."""
     installed = read_manifest(target)
-    to_remove = list(installed) if names is None else [n for n in names if n in installed]
+    to_remove = list(installed) if names is None else [n for n in dict.fromkeys(names) if n in installed]
     for n in names or []:
         if n not in installed:
             log(f"  skip     {n}: not installed by this tool in {target}")
@@ -200,8 +259,7 @@ def uninstall(target: Path, names: Optional[List[str]], *, dry_run: bool = False
         if not dry_run:
             _remove(dest)
             installed.pop(n, None)
-    if not dry_run:
-        write_manifest(target, installed)
+            write_manifest(target, installed)
     return len(to_remove)
 
 
@@ -256,10 +314,16 @@ def main(argv: Optional[List[str]] = None) -> int:
         if not targets:
             ap.error("choose --agent and/or --target (see --help for agents)")
         if args.uninstall:
-            names = None if args.all else [s["name"] for s in select(skills, args.skill, args.pack, args.tag, False)] \
-                + [n for n in args.skill if n not in {s["name"] for s in skills}]
-            if names is not None and not names:
-                ap.error("choose --skill/--pack/--tag or --all")
+            if args.all:
+                names = None
+            else:
+                if not (args.skill or args.pack or args.tag):
+                    ap.error("choose --skill/--pack/--tag or --all")
+                # --skill names are taken as-is (they may no longer be in the index); packs and tags are looked
+                # up in the index. Requirements are NOT expanded: a dependency may have been installed on its own.
+                names = list(args.skill)
+                if args.pack or args.tag:
+                    names += [s["name"] for s in select(skills, [], args.pack, args.tag, False, expand=False)]
             for t in targets:
                 print(f"{'[dry-run] ' if args.dry_run else ''}uninstall from {t}")
                 uninstall(t, names, dry_run=args.dry_run)
@@ -267,10 +331,16 @@ def main(argv: Optional[List[str]] = None) -> int:
         chosen = select(skills, args.skill, args.pack, args.tag, args.all)
         if not chosen:
             ap.error("choose --skill, --pack, --tag or --all (see --list)")
+        changes = 0
         for t in targets:
             print(f"{'[dry-run] ' if args.dry_run else ''}install into {t}")
-            install(source, t, chosen, link=args.link, with_evals=args.with_evals, force=args.force,
-                    verify=not args.no_verify, dry_run=args.dry_run)
+            changes += install(source, t, chosen, link=args.link, with_evals=args.with_evals, force=args.force,
+                               verify=not args.no_verify, dry_run=args.dry_run)
+        if not changes:
+            print("error: nothing was installed: every requested skill was skipped because a folder with that "
+                  "name already exists and was not installed by this tool (use --force to overwrite)",
+                  file=sys.stderr)
+            return 1
         print("\nDone. Restart your agent (or start a new session) so it picks up the skills.")
         return 0
     except InstallError as e:
