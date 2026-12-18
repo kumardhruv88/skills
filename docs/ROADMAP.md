@@ -32,12 +32,12 @@ The website is the smoke test for the entire repo.
 - [x] OWASP coverage report generated and checked in CI ([reports/coverage/owasp.md](../reports/coverage/owasp.md))
 - [x] AIFORGE launcher: `npx github:kumardhruv88/skills`
 - [ ] First published uplift reports (needs local Ollama or CLI-agent runs) → first Silver skills
-- [ ] 8 more skills to reach 25, closing coverage gaps first: `hallucinated-dependency-check` (LLM09),
+- [x] 8 more skills to reach 25, closing coverage gaps: `hallucinated-dependency-check` (LLM09),
       `multi-agent-trust-boundaries` (ASI07), `agent-sandboxing`, `human-approval-gates`,
       `agent-monitoring-and-kill-switch` (ASI08/ASI10), `pii-and-secret-redaction`, `guardrails-pipeline`,
-      `indirect-injection-defense`
+      `indirect-injection-defense`. OWASP LLM Top 10 and Agentic Top 10 now 10/10 each.
 
-**v0.2 flagship set = 25 skills** (Phase 1 + Phase 2), all Bronze, at least 5 Silver. Shipped: 17.
+**v0.2 flagship set = 25 skills** (Phase 1 + Phase 2), all Bronze, at least 5 Silver. Shipped: 25 (all Bronze; Silver needs the uplift reports).
 
 ## Phase 3 — Voice agents + LLMOps (v0.3)
 - [ ] Voice P0: architecture, latency budget, Pipecat build, STT/TTS selection, turn detection, threat model,
