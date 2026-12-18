@@ -18,7 +18,8 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import List
+from typing import Iterator, List, Tuple
+from urllib.parse import unquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -41,7 +42,31 @@ SECURITY_HINT_TAGS = {"security", "rag", "agents", "mcp", "llm", "voice", "gatew
 MAX_BODY_LINES = 500
 MIN_DESCRIPTION = 40
 MIN_EVAL_CASES = 3
-LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+# [text](target "title") or [text](<target with spaces>)
+LINK_RE = re.compile(r"\[[^\]]*\]\(\s*(<[^>\n]*>|[^)\s]+)")
+FENCE_RE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
+INLINE_CODE_RE = re.compile(r"(`+).+?\1")
+
+
+def iter_links(text: str) -> Iterator[Tuple[int, str]]:
+    """(line number, link target) for markdown links outside fenced code blocks and inline code spans.
+    <...> targets are unwrapped and %-escapes decoded."""
+    fence = None
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        m = FENCE_RE.match(line)
+        if m:
+            marker = m.group(1)
+            if fence is None:
+                fence = marker
+            elif marker[0] == fence[0] and len(marker) >= len(fence):
+                fence = None
+            continue
+        if fence is not None:
+            continue
+        for target in LINK_RE.findall(INLINE_CODE_RE.sub("", line)):
+            if target.startswith("<") and target.endswith(">"):
+                target = target[1:-1].strip()
+            yield lineno, target
 
 
 def lint_skill(skill_dir: Path) -> Report:
@@ -157,20 +182,24 @@ def lint_skill(skill_dir: Path) -> Report:
             text = md.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             continue
-        for lineno, line in enumerate(text.splitlines(), start=1):
-            for target in LINK_RE.findall(line):
-                if re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I) or target.startswith("#"):
-                    continue
-                path = target.split("#", 1)[0]
-                if path and not (md.parent / path).exists():
-                    report.add("error", "broken-link", f"link target not found: {target}", rel(md), lineno)
+        for lineno, target in iter_links(text):
+            if not target or re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I) or target.startswith("#"):
+                continue
+            path = unquote(target.split("#", 1)[0].split("?", 1)[0])
+            if path and not (md.parent / path).exists():
+                report.add("error", "broken-link", f"link target not found: {target}", rel(md), lineno)
 
     # ---- evals --------------------------------------------------------------
     cases_file = skill_dir / "evals" / "cases.yaml"
     if not cases_file.is_file():
         report.add("error", "evals-missing", "evals/cases.yaml is required (docs/QUALITY.md)", rel(skill_dir))
     else:
-        text = cases_file.read_text(encoding="utf-8")
+        try:
+            text = cases_file.read_text(encoding="utf-8")
+        except UnicodeDecodeError as e:
+            report.add("error", "encoding", f"cases.yaml must be UTF-8 ({e.reason} at byte {e.start})",
+                       rel(cases_file))
+            return report
         ids = re.findall(r"^\s*-\s+id:\s*(\S+)", text, re.M)
         if len(ids) < MIN_EVAL_CASES:
             report.add("error", "evals-count", f"{len(ids)} eval cases found; at least {MIN_EVAL_CASES} required",
