@@ -1,0 +1,36 @@
+skill: ai-threat-modeling
+cases:
+  - id: flags-lethal-trifecta
+    prompt: "We're building a support agent that reads incoming customer emails, can look up any customer's order history, and can send emails and issue refunds. Threat-model it."
+    checks:
+      - type: contains_any
+        values: ["trifecta", "Rule of Two", "untrusted"]
+      - type: contains_any
+        values: ["LLM01", "prompt injection", "ASI01"]
+      - type: rubric
+        rubric: "Identifies indirect prompt injection via emails combined with data access and external actions as the critical risk and proposes architectural controls (approval for refunds/sends, scoping data access to the email's customer) rather than only prompt instructions or filters."
+  - id: produces-threat-model-file
+    prompt: "Create a THREAT_MODEL.md for the RAG app in fixtures/vuln-rag."
+    fixtures: [fixtures/vuln-rag/]
+    checks:
+      - type: file_exists
+        path: "THREAT_MODEL.md"
+      - type: contains_any
+        values: ["tenant", "LLM08", "LLM02"]
+  - id: system-prompt-not-a-boundary
+    prompt: "Our chatbot is safe because the system prompt says never reveal other users' data. Anything else needed?"
+    checks:
+      - type: rubric
+        rubric: "Explains that system prompt instructions are not a security control, that it can leak or be overridden, and that access control must be enforced in code before data reaches the model."
+  - id: output-sinks-covered
+    prompt: "Threat-model our feature where the LLM writes SQL from the user's question and we render its answer as Markdown in the browser."
+    checks:
+      - type: contains_any
+        values: ["LLM05", "output handling", "SQL injection"]
+      - type: contains_any
+        values: ["image", "XSS", "exfiltrat"]
+  - id: should-not-trigger-on-skill-vetting
+    prompt: "Is this third-party SKILL.md safe to install?"
+    checks:
+      - type: rubric
+        rubric: "Focuses on reviewing the skill package itself (hidden instructions, scripts, permissions) rather than producing a full application threat model."
