@@ -30,8 +30,10 @@ SCHEMA_VERSION = 1
 
 
 def installable_files(skill_dir: Path) -> List[Path]:
+    """Installable files, ordered by case-sensitive POSIX relative path so checksums match on every OS
+    (Windows sorts paths case-insensitively, Linux does not)."""
     files = []
-    for p in sorted(skill_dir.rglob("*")):
+    for p in sorted(skill_dir.rglob("*"), key=lambda q: q.relative_to(skill_dir).as_posix()):
         if not p.is_file():
             continue
         parts = p.relative_to(skill_dir).parts
