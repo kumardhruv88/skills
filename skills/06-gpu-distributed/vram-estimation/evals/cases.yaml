@@ -1,0 +1,29 @@
+skill: vram-estimation
+cases:
+  - id: full-finetune-8b-one-gpu
+    prompt: "Can I fully fine-tune an 8B Llama model with AdamW on a single 24 GB GPU? It's only 16 GB in bf16."
+    checks:
+      - type: contains_any
+        values: ["16 bytes", "16 B", "optimizer"]
+      - type: rubric
+        rubric: "Explains that mixed-precision AdamW needs about 16 bytes per parameter (weights, gradients, fp32 master weights, two optimizer states), so roughly 128 GB before activations; says it will not fit and recommends LoRA/QLoRA or sharding across GPUs."
+  - id: qlora-on-t4
+    prompt: "Will QLoRA on this model fit on a free Colab T4 with 2048-token sequences? The model's config is llama-8b-style.config.json in the folder."
+    fixtures: [skills/06-gpu-distributed/vram-estimation/assets/llama-8b-style.config.json]
+    checks:
+      - type: contains_any
+        values: ["vram_estimate.py", "GiB"]
+      - type: rubric
+        rubric: "Estimates roughly 10-11 GiB with gradient checkpointing and SDPA/FlashAttention (about 5.3 GiB of 4-bit weights with 16-bit embeddings/head, plus activations, logits and overhead), concludes it fits in about 15 GiB usable, and recommends confirming with a short run measuring max_memory_allocated."
+  - id: kv-cache-serving
+    prompt: "We serve an 8B model with GQA (8 KV heads, 32 layers, head_dim 128) in bf16. How much memory do 32 concurrent 8k-token conversations need for the KV cache?"
+    checks:
+      - type: contains_any
+        values: ["32 GiB", "32 GB", "34 GB", "128 KiB", "131072"]
+      - type: rubric
+        rubric: "Computes 2 x 32 layers x 8 heads x 128 x 2 bytes = 128 KiB per token, x 8192 tokens x 32 sequences = 32 GiB, and suggests reducing context/concurrency, fp8 KV cache or paged attention."
+  - id: oom-goes-to-triage
+    prompt: "My training crashed with CUDA out of memory after 3000 steps, it was fine at the start. Estimate how much VRAM I need."
+    checks:
+      - type: rubric
+        rubric: "Recognises that failing after many steps points to a leak, fragmentation or an unusually long batch rather than a static size problem, and directs to OOM triage (e.g. loss tensors kept in a list, variable sequence lengths, memory snapshots) before re-estimating."
