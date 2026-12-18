@@ -1,0 +1,88 @@
+{
+  "checkpoint": {
+    "at": "2026-12-18T14:50:00+00:00",
+    "extra": {},
+    "path": "/kaggle/working/ckpt/checkpoint-700",
+    "step": 700
+  },
+  "config_sha256": "402bc1c06ae93e7406543de3cb8ad218cd31208673b180d7a65c6a0ae10a5410",
+  "created": "2026-12-18T09:00:00+00:00",
+  "done": {
+    "shard-000": {
+      "at": "2026-12-18T10:00:00+00:00",
+      "info": {
+        "rows": 500
+      }
+    },
+    "shard-001": {
+      "at": "2026-12-18T10:00:00+00:00",
+      "info": {
+        "rows": 500
+      }
+    },
+    "shard-002": {
+      "at": "2026-12-18T10:00:00+00:00",
+      "info": {
+        "rows": 500
+      }
+    },
+    "shard-003": {
+      "at": "2026-12-18T10:00:00+00:00",
+      "info": {
+        "rows": 500
+      }
+    },
+    "shard-004": {
+      "at": "2026-12-18T11:00:00+00:00",
+      "info": {
+        "rows": 500
+      }
+    },
+    "shard-005": {
+      "at": "2026-12-18T11:00:00+00:00",
+      "info": {
+        "rows": 500
+      }
+    },
+    "shard-006": {
+      "at": "2026-12-18T11:00:00+00:00",
+      "info": {
+        "rows": 500
+      }
+    }
+  },
+  "failures": {
+    "shard-007": {
+      "at": "2026-12-18T14:55:00+00:00",
+      "attempts": 1,
+      "last_error": "CUDA out of memory on a long batch"
+    }
+  },
+  "run_id": "eval-qwen-0.5b-v1",
+  "sessions": [
+    {
+      "pid": 4100,
+      "started": "2026-12-18T09:00:00+00:00"
+    },
+    {
+      "pid": 4101,
+      "started": "2026-12-18T15:40:02+00:00"
+    }
+  ],
+  "units": [
+    "shard-000",
+    "shard-001",
+    "shard-002",
+    "shard-003",
+    "shard-004",
+    "shard-005",
+    "shard-006",
+    "shard-007",
+    "shard-008",
+    "shard-009",
+    "shard-010",
+    "shard-011"
+  ],
+  "updated": "2026-12-18T15:42:10+00:00",
+  "version": 1
+}

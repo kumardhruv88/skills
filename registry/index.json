@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 59,
+  "count": 60,
   "skills": [
     {
       "name": "skill-authoring",
@@ -301,6 +301,34 @@
       "description": "Build and audit a supervised fine-tuning (SFT) dataset that teaches the behaviour you want - chat, prompt-completion or Alpaca format - by fixing structure (roles, final assistant turn, chat template), removing exact and near duplicates, preventing train/eval leakage, stripping PII and secrets, removing refusal boilerplate, checking language and length, and sizing the set. Includes a standard-library auditor with MinHash near-duplicate detection that scales to large JSONL files. Use when preparing data for LoRA/QLoRA or full fine-tuning with TRL, Unsloth or Axolotl, when a fine-tune learned odd habits, or before sharing or training on a dataset from outside sources.",
       "files": 4,
       "sha256": "bc41acb2d279dc7d1029f60450c90768770c385e3d605492958e3d08fc6f3163"
+    },
+    {
+      "name": "free-gpu-platforms",
+      "path": "skills/06-gpu-distributed/free-gpu-platforms",
+      "domain": "06-gpu-distributed",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "checkpointing",
+        "colab",
+        "free-tier",
+        "gpu",
+        "kaggle",
+        "resume",
+        "t4",
+        "training",
+        "zerogpu"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Run training, fine-tuning and batch inference on free GPUs - Google Colab free tier, Kaggle Notebooks (GPU T4 x2, weekly quota), Hugging Face ZeroGPU Spaces for demos and Lightning AI's free credits - and survive their limits. Covers picking a platform, session and idle limits, the T4's missing bf16, persistent storage (Drive, Kaggle outputs and datasets), checkpointing before the session ends, resuming in the next session, and the rules that get accounts banned. Includes a standard-library planner that turns a job's compute time and the session limit into a checkpoint interval and session count, and an atomic JSON work ledger so restarted sessions continue where they stopped. Use when a job is longer than one free session, a Colab or Kaggle session keeps disconnecting, you need to choose between Colab and Kaggle, or a run crashes on a T4 with bf16 errors.",
+      "files": 3,
+      "sha256": "0c2c51559288d54c8f8569109e4547d6fb49514bc9359a3d050c34af4a631fa3"
     },
     {
       "name": "vram-estimation",
