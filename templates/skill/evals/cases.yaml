@@ -1,0 +1,18 @@
+skill: your-skill-name
+cases:
+  - id: happy-path
+    prompt: "A realistic user request this skill should handle."
+    fixtures: []
+    checks:
+      - type: contains_any
+        values: ["expected key term"]
+  - id: trap
+    prompt: "A request containing a planted mistake the skill should catch."
+    checks:
+      - type: rubric
+        rubric: "Identifies the planted mistake and explains the fix."
+  - id: should-not-trigger
+    prompt: "A nearby request that belongs to a different skill."
+    checks:
+      - type: not_contains
+        values: ["your-skill-name"]
