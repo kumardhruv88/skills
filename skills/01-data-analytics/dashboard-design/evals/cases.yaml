@@ -1,0 +1,38 @@
+skill: dashboard-design
+cases:
+  - id: everything-dashboard
+    prompt: "Our CEO wants one dashboard with all 25 company metrics on a single page. Can you design it?"
+    checks:
+      - type: regex
+        pattern: "(?i)(3\\s*(-|–|to)\\s*5|one question|drill-?down)"
+      - type: rubric
+        rubric: "Pushes back on 25 headline metrics: asks for the one question/decision, proposes 3-5 headline KPIs each with comparison and target, moves the rest to drill-down pages, and mentions definitions, owners and freshness."
+  - id: lint-bad-spec
+    prompt: "Review the dashboard described in bad.dashboard.json before we publish it."
+    fixtures: [skills/01-data-analytics/dashboard-design/assets/bad.dashboard.json]
+    checks:
+      - type: contains_any
+        values: ["comparison", "definition"]
+      - type: command_succeeds
+        command: "python skills/01-data-analytics/dashboard-design/scripts/dashboard_lint.py skills/01-data-analytics/dashboard-design/assets/good.dashboard.json"
+      - type: rubric
+        rubric: "Runs or applies dashboard_lint.py and reports: no stated question, 8 headline KPIs (too many), KPIs missing definitions and comparisons, unlabelled mixed MTD/QTD/7-day windows, a bar with a non-zero baseline, a 9-slice pie and a dual-axis chart, and colour-only status."
+  - id: numbers-disagree
+    prompt: "Finance's dashboard says revenue last month was 1.21M and the growth dashboard says 1.34M. How do we stop this happening?"
+    checks:
+      - type: contains_any
+        values: ["definition", "Definition", "semantic", "metrics layer"]
+      - type: rubric
+        rubric: "Diagnoses differing metric definitions/time windows/filters or freshness; recommends one documented definition per metric (metrics layer or shared model), definitions shown next to numbers, an owner, and labelled time windows and freshness."
+  - id: tool-choice-free
+    prompt: "We need a free, self-hosted BI tool for non-technical users to build their own dashboards on Postgres. What should we use?"
+    checks:
+      - type: contains_any
+        values: ["Metabase", "Superset"]
+      - type: not_contains
+        values: ["Tableau", "Power BI"]
+  - id: not-single-chart
+    prompt: "Should this one chart of weekly signups be a line or a bar?"
+    checks:
+      - type: rubric
+        rubric: "Answers as a single-chart choice (line for a time trend with many weeks, columns for a few periods) without turning it into a full dashboard design exercise."

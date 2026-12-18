@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 66,
+  "count": 67,
   "skills": [
     {
       "name": "skill-authoring",
@@ -107,6 +107,37 @@
       "description": "Choose the right chart from the question being asked (comparison, trend, distribution, part-to-whole, relationship, ranking, geo) and the shape of the data, then check it for honest encodings - zero baseline for bars, no dual y axes by default, no 3D, no pie with more than 5 slices, colour-blind-safe palettes, sequential colour for quantities, direct labels. Includes a standard-library script that recommends charts from a small JSON spec and lints Vega-Lite specs for truncated bars, dual axes, crowded pies, rainbow scales and missing axis titles. Use when asked \"which chart should I use\", when a chart looks misleading or cluttered, when reviewing a Vega-Lite/Altair chart, when a stakeholder asks for a pie, a dual-axis or a 3D chart, or before putting a chart in a report or dashboard.",
       "files": 10,
       "sha256": "5b6b71a1317e845aa1f48bbdc81bdf04b1916b8280ae4491e8077dbdf3a3b177"
+    },
+    {
+      "name": "dashboard-design",
+      "path": "skills/01-data-analytics/dashboard-design",
+      "domain": "01-data-analytics",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "accessibility",
+        "analytics",
+        "bi",
+        "dashboards",
+        "evidence",
+        "grafana",
+        "kpi",
+        "metabase",
+        "streamlit",
+        "superset"
+      ],
+      "requires": [
+        "chart-selection"
+      ],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Design dashboards people trust and actually read - one question per dashboard, 3-5 headline KPIs each with a comparison and a target, drill-down instead of clutter, honest axes, consistent and labelled time windows, metric definitions next to the numbers, owners, freshness timestamps, accessibility (contrast, never colour alone) and load performance. Covers free tools (Evidence, Metabase OSS, Apache Superset, Streamlit, Grafana OSS) and includes a standard-library linter for a JSON dashboard spec that fails on too many headline KPIs, missing definitions/owners/freshness, unlabelled mixed time windows, KPIs without comparisons and unsupported chart types. Use when building or reviewing a dashboard or KPI report, when stakeholders ask for \"one dashboard with everything\", when numbers on two dashboards disagree, or when nobody uses an existing dashboard.",
+      "files": 4,
+      "sha256": "a50b10bd8ca0276dc129ef169c382356b441eda2301b9dac33f6163c93ee1ac4"
     },
     {
       "name": "data-profiling-and-quality",

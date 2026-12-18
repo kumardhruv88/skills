@@ -1,0 +1,23 @@
+{
+  "title": "Self-serve revenue",
+  "question": "Is self-serve revenue on track for the quarter, and which channel is driving the change?",
+  "owner": "growth-analytics",
+  "refresh": "daily 06:00 UTC",
+  "tiles": [
+    {"id": "mrr", "title": "MRR (last 28 days)", "metric": "mrr_usd", "headline": true,
+     "definition": "Sum of active self-serve subscription prices normalised to 30 days; excludes trials and refunds. Source: billing.subscriptions.",
+     "chart": "kpi", "time_window": "last 28 days", "comparison": "vs previous 28 days", "target": 120000},
+    {"id": "new-paid", "title": "New paid accounts (last 28 days)", "metric": "new_paid_accounts", "headline": true,
+     "definition": "Accounts whose first successful payment falls in the window; one per billing account.",
+     "chart": "kpi", "time_window": "last 28 days", "comparison": "vs previous 28 days", "target": 900},
+    {"id": "churn", "title": "Gross revenue churn (last 28 days)", "metric": "gross_revenue_churn_pct", "headline": true,
+     "definition": "MRR lost to cancellations and downgrades in the window divided by MRR at window start.",
+     "chart": "kpi", "time_window": "last 28 days", "comparison": "vs same window last year", "target": "below 3%"},
+    {"id": "mrr-trend", "title": "MRR by week (last 12 months)", "metric": "mrr_usd",
+     "definition": "Same as MRR, measured at each week end.",
+     "chart": "line", "time_window": "last 12 months", "categories": 1},
+    {"id": "by-channel", "title": "New paid accounts by channel (last 28 days)", "metric": "new_paid_accounts",
+     "definition": "As 'New paid accounts', split by first-touch acquisition channel.",
+     "chart": "bar", "time_window": "last 28 days", "y_axis_zero": true, "categories": 5, "owner": "marketing-analytics"}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Company KPIs",
+  "refresh": "daily",
+  "tiles": [
+    {"id": "rev", "title": "Revenue", "metric": "revenue", "headline": true, "chart": "kpi", "time_window": "MTD", "owner": "finance"},
+    {"id": "users", "title": "Users", "metric": "active_users", "headline": true, "chart": "gauge", "time_window": "last 7 days", "comparison": "vs last week", "owner": "product", "definition": "Distinct users with a session."},
+    {"id": "nps", "title": "NPS", "metric": "nps", "headline": true, "chart": "kpi", "time_window": "QTD", "status_colour_only": true},
+    {"id": "tickets", "title": "Support tickets", "metric": "tickets", "headline": true, "chart": "kpi", "time_window": "last 7 days", "owner": "support"},
+    {"id": "conv", "title": "Conversion", "metric": "conversion_rate", "headline": true, "chart": "bar", "time_window": "MTD", "y_axis_zero": false, "owner": "growth"},
+    {"id": "cac", "title": "CAC", "metric": "cac", "headline": true, "chart": "kpi", "time_window": "QTD", "owner": "marketing"},
+    {"id": "ltv", "title": "LTV", "metric": "ltv", "headline": true, "chart": "kpi", "time_window": "QTD", "owner": "finance"},
+    {"id": "uptime", "title": "Uptime", "metric": "uptime_pct", "headline": true, "chart": "kpi", "time_window": "MTD", "owner": "sre"},
+    {"id": "mix", "title": "Revenue mix", "metric": "revenue", "chart": "pie", "categories": 9, "time_window": "MTD", "owner": "finance", "definition": "Revenue by product line."},
+    {"id": "spend", "title": "Spend vs signups", "metric": "ad_spend", "chart": "dual_axis_line", "time_window": "last 7 days", "owner": "marketing", "definition": "Paid media spend."}
+  ]
+}
