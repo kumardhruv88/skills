@@ -5,8 +5,8 @@ Small, shippable steps. Each milestone ends with something installable and measu
 ## Phase 0 — Foundations (v0.0.x) ✅ in progress
 - [x] Research: landscape, gaps, AI security, frontier-lab security, voice agents, frontend/3D
 - [x] Vision, scope, catalogue, domain designs, skill format, architecture, quality bar
-- [ ] ADRs, contribution guide, code of conduct, security policy, templates
-- [ ] Repo scaffolding: `skills/`, `tools/`, `fixtures/`, `arena/`, `registry/`
+- [x] ADRs, contribution guide, code of conduct, security policy, templates
+- [x] Repo scaffolding: `skills/`, `tools/`, `fixtures/`, `arena/`, `registry/`
 
 ## Phase 1 — Prove the pipeline end to end with a website (v0.1)
 **Goal:** install a skill, use it in an agent, build a simple website, and measure the result automatically.
