@@ -21,8 +21,8 @@ jobs:
           - os: ubuntu-latest
             python: "3.10"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
       - name: Unit tests (stdlib only; PyYAML enables the eval-harness end-to-end tests)
@@ -34,8 +34,8 @@ jobs:
     name: validate skills
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Lint skills (Agent Skills spec + house style)
@@ -62,10 +62,10 @@ jobs:
     name: arena (scorer unit tests + browser self-test)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "24"
           cache: npm
       - run: npm ci
       - name: Scorer unit tests
