@@ -58,9 +58,9 @@ The website is the smoke test for the entire repo.
 ## Phase 5 — Breadth and polish (v0.5)
 - [ ] Data analytics P0, ML engineering P0, agents & MCP P0, remaining frontend/3D P0
 - [ ] Design Arena: all 4 briefs; upstream-skill contestants; public leaderboard
-- [ ] MCP discovery server (`search_skills`, `get_skill`)
+- [x] MCP discovery server (`search_skills`, `get_skill`, `list_domains`): [tools/mcp/aiforge_mcp.py](../tools/mcp/aiforge_mcp.py)
 - [ ] Docs site on GitHub Pages
-- [ ] Claude Code plugin marketplace manifest
+- [x] Claude Code plugin marketplace manifest: [.claude-plugin/marketplace.json](../.claude-plugin/marketplace.json)
 
 ## v1.0 — Production-grade library
 - [ ] All P0 skills (~84) at Bronze or better; ≥ 40 at Gold
