@@ -726,7 +726,7 @@
       "verified": "2026-12-18",
       "description": "Defend voice agents against prompt injection that arrives as speech (caller commands, background TV or speakerphone audio, voicemails and recordings, the bot's own echo, hidden or adversarial audio) with session-bound tool arguments, out-of-band confirmation, transcript handling rules and a transcript screening script that works as a signal. Use when a voice bot has tools or account access, processes voicemail or recorded audio, someone asks whether a caller can talk a voice agent into doing something, or when building an audio attack test set.",
       "files": 4,
-      "sha256": "65a4d694079c7a7dd1227b8b7c14921c65fe92478e68df98769b37f3ecad2ef6"
+      "sha256": "fbda1c0f8dc7b22aec7d317030f5a23527342bc2bbab5555102f5711ecbfaa5c"
     },
     {
       "name": "build-voice-agent-pipecat",
@@ -754,7 +754,7 @@
       "verified": "2026-12-18",
       "description": "Build a fully local, free voice agent with Pipecat in the browser over WebRTC, using Silero VAD and Smart Turn v3 for turn-taking, faster-whisper for speech-to-text, an Ollama LLM and Kokoro text-to-speech, with no API keys. Includes a bot verified against pipecat-ai 1.19, pinned requirements, a preflight checker and a troubleshooting table. Use when someone wants to build, prototype or self-host a voice assistant or voice bot, use Pipecat with local models, replace paid voice APIs, or fix a Pipecat bot that interrupts itself, cuts users off or answers slowly.",
       "files": 5,
-      "sha256": "aa2fa21390ebd1dc9dd5a1b5931d726c99f20b49ea926cf4458533598cd9d453"
+      "sha256": "3a364207bae54bd83deaad7a5a46eaa3fcb225fa76f2449f5daa09ed350a49e2"
     },
     {
       "name": "multilingual-voice-agent",
@@ -783,7 +783,7 @@
       "verified": "2026-12-18",
       "description": "Make a voice agent work well in several languages and with code-switching speakers (for example Hinglish or Spanglish) by choosing the language per session instead of guessing per utterance, setting STT, script, LLM reply language, text normalization, TTS voice and turn-taking per language, localizing disclosures, and gating each language on measured quality. Includes a language support matrix template. Use when adding languages to a voice bot, when users mix languages, when a voice agent answers in the wrong language or mispronounces numbers and names, or when planning an Indian, African, Southeast Asian or other multilingual voice deployment.",
       "files": 3,
-      "sha256": "08ad0ada3586c2b4dee8ea46de019a7974a9eecd760de24ec88938a540e59673"
+      "sha256": "525fee87a9d8381dc2a1fb908e9e547d0ffa1ae6056b93482ca10dd29694a826"
     },
     {
       "name": "stt-selection",
@@ -810,7 +810,7 @@
       "verified": "2026-12-18",
       "description": "Choose and validate a free, self-hostable speech-to-text engine for a voice agent (faster-whisper, whisper.cpp, Vosk, Parakeet, Moonshine and others) by testing candidates on your own audio. Includes a scorer for WER and CER per system and language, error types, keyword recall for numbers and names, and hallucinations on silence, with a CI gate. Use when picking or replacing an STT or ASR model, when transcripts are wrong for some accents or languages, when Whisper outputs text during silence, or when comparing STT accuracy against speed.",
       "files": 4,
-      "sha256": "cd65a46b97ba6fc095cc777a5dd34d971ec69563ac117316bbf89a9b165339e1"
+      "sha256": "9933ac60a32baac4e9cc355c94341ab8f24626d43ea04c0bcb5d5ca8a9424b28"
     },
     {
       "name": "tts-selection",
@@ -836,7 +836,7 @@
       "verified": "2026-12-18",
       "description": "Choose a free, self-hostable text-to-speech engine for a voice agent (Kokoro, Piper, Chatterbox and others) with a blinded listening test (MOS with confidence intervals), an intelligibility round trip through STT, latency checks and a licence review that catches non-commercial weights and per-voice terms. Includes a planner and scorer for listening tests and a 20-sentence voice-agent test set. Use when picking or replacing a TTS voice, comparing TTS quality, choosing a voice for a new language, or checking whether a TTS model may be used commercially.",
       "files": 6,
-      "sha256": "2d4c3281affd0c48030e6b5faa57678569423dcf7490cedc9c0ead55bd415d03"
+      "sha256": "f770a73c6e6d41860c6d6af9b8d14dbe77e6a163312b7703ae12f4131e2d36c5"
     },
     {
       "name": "vad-and-turn-detection-tuning",
@@ -861,7 +861,7 @@
       "verified": "2026-12-18",
       "description": "Tune voice activity detection, end-of-turn detection and barge-in for a voice agent so it neither cuts users off nor waits too long. Covers silence timeouts vs semantic turn detection (Pipecat Smart Turn v3, Silero VAD), the Pipecat 1.x defaults, collecting pause data from real recordings, per-language and telephony tuning, and a script that sweeps silence thresholds (cut-off rate vs latency) and checks production turn logs. Use when a voice bot interrupts users, answers too slowly after they finish, stops talking for background noise, or when choosing VAD stop_secs or a turn detector.",
       "files": 5,
-      "sha256": "1af29db7d1dbfcdfdc8539b15f45b4b6f4835dc609cd9edf09d66449755114b8"
+      "sha256": "1f471bc4ea0e398bef63f8609aac412db58a3575522f07bd9147f522d016c066"
     },
     {
       "name": "voice-agent-evaluation",
@@ -895,7 +895,7 @@
       "verified": "2026-12-18",
       "description": "Evaluate a voice agent before and after launch in four layers (component metrics, scripted conversation scenarios, end-to-end audio runs, production review), with absolute gates on attack scenarios and confidence-interval gates on task success. Includes a scenario runner for bots with a simple turn-handler contract, a gated report with Wilson intervals, and example task and attack scenarios that separate the vulnerable and fixed versions of the vuln-voice fixture. Use when testing a voice bot, deciding whether a voice agent is ready to ship, adding a voice regression suite to CI, or measuring whether a change made the voice agent better or worse.",
       "files": 4,
-      "sha256": "e0cf1035b70784f712585550f68851d79d39b38d7e993a427d49af8ed589b458"
+      "sha256": "701594981a3c417aee81eb0919ebcaf87e1b049d059aa65ad1a4ca1522d1c2de"
     },
     {
       "name": "voice-agent-threat-model",
@@ -936,7 +936,7 @@
       "verified": "2026-12-18",
       "description": "Threat model a voice AI agent (phone bot, voice assistant, voice support or booking agent) for spoken and hidden-audio prompt injection, caller impersonation and voice deepfakes, replayed consent, excessive agency, PII in recordings, toll fraud and denial of wallet, and missing AI disclosure. Includes a checker that flags gaps in a JSON design. Use when building, reviewing or launching a voice agent, adding tools or authentication to one, or asking whether a voice bot can be tricked, spoofed or abused.",
       "files": 5,
-      "sha256": "2f9f4d513b523ff616ef163a17a79d66e127174a994af4b9ace74e6cc10ad277"
+      "sha256": "1c3853217b405a287f0c522ef4e088f0d5a8b60d8111d427e4deb1d88f412f60"
     },
     {
       "name": "voice-architecture-selection",
@@ -963,7 +963,7 @@
       "verified": "2026-12-18",
       "description": "Choose the architecture for a voice AI agent: cascaded pipeline (VAD, STT, LLM, TTS) vs speech-to-speech model, framework (Pipecat, LiveKit Agents, custom), transport (WebRTC, WebSocket, local audio, telephony) and where each model runs, using only free and self-hostable options. Produces a one-page decision record. Use when starting a voice agent, voice assistant, phone bot or talking avatar, comparing Pipecat and LiveKit, or deciding between cascade and realtime speech-to-speech.",
       "files": 3,
-      "sha256": "83ea6ca3a9369439c30428961689a913f14e356e7a13728846f6e37876c3ea31"
+      "sha256": "a02bd9ba15828f60d4e25d369e9849b3ef6e9363c5550a3b0ef9c7c72e9e979f"
     },
     {
       "name": "voice-cloning-and-spoofing-defense",
@@ -993,7 +993,7 @@
       "verified": "2026-12-18",
       "description": "Protect voice agents and phone workflows against voice deepfakes, cloned voices, replayed recordings and caller ID spoofing. Covers why voice biometrics cannot be the only factor, out-of-band verification and call-backs, risk-based step-up, anti-spoofing models as signals, consent for synthetic voices, and safe spoofing tests. Includes a random challenge-phrase generator and verifier for anti-replay checks. Use when a voice bot or call center authenticates callers by voice, approves payments or account changes by phone, worries about AI voice cloning or CEO fraud, or plans voice biometrics.",
       "files": 3,
-      "sha256": "c13fb7b7a7c638c2d4f35b740f04afe26217faa44ee59f4f324a304cfac6e8a1"
+      "sha256": "00e12279ed5faf7fcc25d077829a9335276269fa8e3e7b109d25e3458039b1fc"
     },
     {
       "name": "voice-latency-budget",
@@ -1019,7 +1019,7 @@
       "verified": "2026-12-18",
       "description": "Set, measure and enforce a voice-to-voice latency budget for a voice agent (VAD/turn detection, STT, LLM time to first token, TTS time to first audio, playout), find the stage that blows it, and fix it. Includes a checker that turns per-turn timestamps into p50/p95 per stage and fails CI when a budget is exceeded. Use when a voice bot feels slow, users talk over it, someone asks how fast a voice agent must be, or before shipping a voice pipeline (Pipecat, LiveKit Agents or custom).",
       "files": 5,
-      "sha256": "a21e1d4c990d4ef7f237d3eec54b0706b58ae3ddf1899114e170b13adade5a05"
+      "sha256": "95a081a05c7e40c39ded18fa511eec8c163053671f4d34d06fbc07f568c4f0f0"
     },
     {
       "name": "accessibility-audit",

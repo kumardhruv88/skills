@@ -61,6 +61,13 @@ callers, so test on your own audio and judge more than WER.
 - Normalization conventions are documented. The sample shows why: "4521" vs "four five two one" counts as
   errors until the references and the expected formatting agree.
 
+## Common mistakes
+- Choosing by leaderboard WER on clean read speech.
+- Averaging per-utterance WER instead of corpus WER.
+- Ignoring hallucinations on silence because WER does not count them.
+- Comparing systems with different number and spelling conventions in the references.
+- Letting language auto-detection run on short utterances.
+
 ## Security notes
 - Test audio is personal data. Get consent, store it with access control, and do not upload it to third-party
   transcription services when testing "free local" options.
@@ -70,3 +77,8 @@ callers, so test on your own audio and judge more than WER.
   safety bug, not only an accuracy problem.
 - Download model weights from the official repository, pin the revision, and prefer safetensors or
   CTranslate2/ggml formats over pickle-based checkpoints (see model-file-scanning).
+
+## References
+- faster-whisper (MIT): github.com/SYSTRAN/faster-whisper; whisper.cpp (MIT): github.com/ggml-org/whisper.cpp.
+- Vosk (Apache-2.0): alphacephei.com/vosk.
+- [references/candidates.md](references/candidates.md)

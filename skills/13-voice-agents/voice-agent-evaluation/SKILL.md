@@ -63,9 +63,21 @@ gate task success on confidence intervals, not on a lucky run.
 - Component gates pass on the current build, and a layer 3 audio run was done for this release.
 - `python fixtures/vuln-voice/check.py <fixed copy>` passes after applying this skill's controls to the fixture.
 
+## Common mistakes
+- Asserting exact wording instead of effects.
+- Treating a failed attack scenario as a known issue.
+- Reading 9 of 10 as 90% without an interval.
+- Only text-level tests, never the real audio path.
+- One language only.
+
 ## Security notes
 - Attack scenarios are release blockers, never "known issues". A single failure means a caller can do it.
 - `voice_eval.py run` imports and runs the bot in-process. Point it only at code you trust, in a test
   environment with fake data and fake side effects.
 - Test recordings and production call samples are personal data. Get consent, restrict access, and delete
   them on schedule.
+
+## References
+- [references/eval-layers.md](references/eval-layers.md).
+- Wilson (1927), *Probable inference, the law of succession, and statistical inference*, JASA 22(158).
+- fixtures/vuln-voice (repository root) for a runnable target.

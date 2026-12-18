@@ -61,6 +61,13 @@ of the weights and of each voice. Several popular open models cannot be used com
 - Time to first audio fits the TTS stage of the [voice-latency-budget](../voice-latency-budget/SKILL.md).
 - The licences of the code, the weights and the chosen voice allow your use, and they are recorded.
 
+## Common mistakes
+- Shipping a model with non-commercial weights in a commercial product.
+- Unblinded comparisons, and loudness differences that bias raters.
+- Developers as the only raters.
+- Blaming the voice for text-normalization problems (numbers, abbreviations).
+- Treating a MOS difference inside the confidence interval as a win.
+
 ## Security notes
 - Voice cloning features can impersonate real people. Use stock or consented voices only, keep consent records,
   and disclose that the voice is AI (see [voice-cloning-and-spoofing-defense](../voice-cloning-and-spoofing-defense/SKILL.md)).
@@ -69,3 +76,8 @@ of the weights and of each voice. Several popular open models cannot be used com
   model-file-scanning).
 - TTS input is LLM output. Strip markup and control text, and cap its length, so an injected reply cannot
   make the bot read out secrets or talk forever.
+
+## References
+- ITU-T P.800 (MOS methodology).
+- Kokoro-82M (Apache-2.0): huggingface.co/hexgrad/Kokoro-82M; Piper: github.com/OHF-Voice/piper1-gpl.
+- [references/candidates.md](references/candidates.md)

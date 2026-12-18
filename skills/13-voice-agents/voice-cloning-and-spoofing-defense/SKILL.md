@@ -59,9 +59,21 @@ The fix is to stop treating voice as identity, and to add cheap checks that defe
   fails.
 - Staff procedures forbid approving payments or access changes based on a call alone.
 
+## Common mistakes
+- Voiceprint plus caller ID treated as two factors: both can be faked.
+- Fixed passphrases, which recordings replay.
+- Anti-spoofing scores used as a pass/fail gate.
+- Staff approving payments on a call from a familiar voice.
+- Cloning a real person's voice for tests without written consent.
+
 ## Security notes
 - A challenge phrase is a replay check, not authentication. Real-time voice conversion can say any phrase.
 - Anti-spoofing models miss new cloning methods. A high "genuine" score must never skip a required factor.
 - Voice recordings and voiceprints are biometric data in many jurisdictions (for example GDPR special-category
   data, and Illinois BIPA). Get consent, minimize retention, and protect them like passwords.
 - Only test cloning with documented consent of the person whose voice is used.
+
+## References
+- ASVspoof challenge series (asvspoof.org).
+- AudioSeal (MIT): github.com/facebookresearch/audioseal.
+- [references/spoofing-controls.md](references/spoofing-controls.md)

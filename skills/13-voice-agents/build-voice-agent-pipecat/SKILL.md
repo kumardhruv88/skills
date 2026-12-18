@@ -67,6 +67,13 @@ version pinned and upgrade on purpose.
 - Pausing mid-sentence ("I want to book... a table for two") does not trigger a reply before you finish.
 - The log shows TTFB metrics for STT, LLM and TTS, and voice-to-voice latency is within your budget.
 
+## Common mistakes
+- Testing without headphones, so the bot interrupts itself.
+- Copying examples from older Pipecat versions (`PipelineTask`, direct `model=`/`voice_id=` arguments, `OpenAILLMContext`).
+- Putting the system prompt in the context as a "system" message instead of `Settings(system_instruction=...)`.
+- Binding the development runner to `0.0.0.0` without auth.
+- Unpinned `pipecat-ai`: a minor release can change APIs.
+
 ## Security notes
 - The development runner listens on localhost. Do not bind it to `0.0.0.0` or put it on the internet without
   authentication, HTTPS and rate limits: anyone who connects gets free compute and talks to your LLM.
@@ -79,3 +86,8 @@ version pinned and upgrade on purpose.
   switching TTS in a product you distribute.
 - Logs can contain transcripts. Do not ship them to third-party services without redaction (see
   [pii-and-secret-redaction](../../11-ai-security/pii-and-secret-redaction/SKILL.md)).
+
+## References
+- Pipecat docs (docs.pipecat.ai): quickstart, Ollama, Whisper, Kokoro, SmallWebRTC transport, Smart Turn.
+- pipecat-ai on PyPI (1.19.0 verified 2026-12-18).
+- [references/troubleshooting.md](references/troubleshooting.md)

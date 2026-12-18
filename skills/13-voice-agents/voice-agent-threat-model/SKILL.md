@@ -66,6 +66,13 @@ agent still cannot do damage.
 - Load test: limits stop a burst of simulated callers before cost or GPU saturation.
 - The recording notice and AI disclosure are audible in the first seconds of a test call.
 
+## Common mistakes
+- Treating voice biometrics or caller ID as authentication.
+- A spoken "yes" as confirmation for money or account changes.
+- Rate limits and call caps enforced by the prompt instead of the transport or orchestrator.
+- Recording everything forever, and shipping transcripts to third-party logging unredacted.
+- Testing only with text, never with played audio.
+
 ## Security notes
 - The checker only sees what the JSON describes. A clean result is not proof of safety; the catalog walk and
   the audio tests are required.
@@ -75,3 +82,10 @@ agent still cannot do damage.
   consenting team member or stock voices.
 - Recording and AI-disclosure rules differ by country and state. The legal notes here are pointers, not legal
   advice. Confirm with counsel for each market.
+
+## References
+- OWASP Top 10 for LLM Applications 2025, OWASP Top 10 for Agentic Applications 2026, MITRE ATLAS.
+- Zhang et al. (2017), *DolphinAttack: Inaudible Voice Commands*, ACM CCS.
+- Yuan et al. (2018), *CommanderSong*, USENIX Security; Carlini & Wagner (2018), *Audio Adversarial Examples*.
+- ASVspoof challenge series (asvspoof.org); EU AI Act Article 50; FCC declaratory ruling on AI-generated voices (February 2024).
+- [references/voice-threats.md](references/voice-threats.md)

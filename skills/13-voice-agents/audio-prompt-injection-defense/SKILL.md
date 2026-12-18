@@ -64,6 +64,13 @@ injected, then use detection as an early warning.
 - `transcript_guard.py` flags the example attacks and does not flag the benign examples. Its alerts reach a log
   or dashboard someone reads.
 
+## Common mistakes
+- Relying on a transcript classifier as the main control.
+- Taking account, payee or record IDs from transcript text.
+- Accepting a spoken "yes" or a spoken one-time code.
+- Forgetting voicemail, recordings and the bot's own echo as injection sources.
+- Measuring the detection rate instead of unauthorized actions.
+
 ## Security notes
 - Detection is defeated by paraphrase, other languages, and audio that transcribes differently from how it
   sounds. Its job is to raise friction and visibility, not to authorize anything.
@@ -72,3 +79,8 @@ injected, then use detection as an early warning.
 - Ultrasonic attacks are demodulated in the microphone hardware, so software filtering after capture does not
   stop them. Least privilege and out-of-band confirmation do.
 - Keep attack test audio out of production training data and logs that feed fine-tuning.
+
+## References
+- OWASP LLM01:2025 Prompt Injection.
+- Beurer-Kellner et al. (2025), *Design Patterns for Securing LLM Agents against Prompt Injections*, arXiv:2506.08837.
+- [references/defense-layers.md](references/defense-layers.md)

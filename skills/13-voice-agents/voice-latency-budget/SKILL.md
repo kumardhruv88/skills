@@ -62,6 +62,13 @@ fix. Fix the biggest measured stage first.
 - Interruption tests still pass after endpointing changes: the bot does not cut off a speaker who pauses
   mid-sentence.
 
+## Common mistakes
+- Measuring inside one service (LLM time only) instead of voice-to-voice at the edges.
+- Reporting averages: p50 looks fine while p95 is what users remember.
+- Hiding the cold first turn inside the percentiles instead of tracking it separately.
+- Cutting the VAD silence window to win latency and creating cut-offs instead.
+- Mixing timestamps from different machines' wall clocks.
+
 ## Security notes
 - Timing logs can contain turn transcripts if you add them. Keep only timestamps and IDs in latency logs, and
   apply the same retention as call recordings.
@@ -69,3 +76,8 @@ fix. Fix the biggest measured stage first.
   injected inputs or runaway tool loops. Alert on it, not only on errors.
 - Do not "fix" latency by turning off safety steps such as input filtering or PII redaction. Run them in
   parallel or on the streaming path, and budget them as their own stage.
+
+## References
+- Stivers et al. (2009), *Universals and cultural variation in turn-taking in conversation*, PNAS 106(26).
+- Pipecat docs: metrics and `PipelineParams(enable_metrics=True)` (docs.pipecat.ai).
+- [references/latency-sources.md](references/latency-sources.md)

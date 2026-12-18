@@ -54,6 +54,13 @@ every language as its own product: set it up, measure it and ship it only when i
   baseline language).
 - Disclosures and consent prompts play in the caller's language before the conversation starts.
 
+## Common mistakes
+- Per-utterance language detection.
+- Translating only the system prompt and calling the agent multilingual.
+- No native-speaker review of disclosures and consent prompts.
+- Testing code-switching with clean, single-language sentences.
+- Running safety tests only in English.
+
 ## Security notes
 - Safety behaviour is often weaker in lower-resource languages, and attackers switch languages to slip past
   filters. Run your prompt-injection and refusal tests in every supported language.
@@ -61,3 +68,7 @@ every language as its own product: set it up, measure it and ship it only when i
   untrusted after conversion too.
 - Per-language voice data is personal data. Native-speaker recordings for test sets need consent and the same
   protection as call recordings.
+
+## References
+- [references/language-pipeline.md](references/language-pipeline.md), [assets/language-matrix.md](assets/language-matrix.md)
+- Kokoro voice list (language encoded in the voice prefix): huggingface.co/hexgrad/Kokoro-82M.

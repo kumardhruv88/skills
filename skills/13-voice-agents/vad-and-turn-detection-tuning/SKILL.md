@@ -63,6 +63,13 @@ wait too long and they think the bot crashed. Tune with measurements from your o
   cough or a door slam does not stop the bot; saying "stop" while the bot talks does.
 - The settings and the data they were chosen from are committed together.
 
+## Common mistakes
+- Tuning on staff speaking clearly instead of real callers.
+- One silence timeout for every language and channel.
+- Shortening the silence window without a semantic turn detector, which cuts people off.
+- Treating barge-in and end-of-turn as the same setting.
+- Tuning on laptop audio when calls come over the phone.
+
 ## Security notes
 - Pause data comes from voice recordings, which are personal (and often biometric) data. Get consent, keep
   only the timing numbers when possible, and delete the audio after extraction.
@@ -70,3 +77,8 @@ wait too long and they think the bot crashed. Tune with measurements from your o
   Keep a minimum speech duration for interruptions.
 - Very long silence windows let an attacker keep a session open cheaply. Keep idle and maximum call limits
   (see [voice-agent-threat-model](../voice-agent-threat-model/SKILL.md)).
+
+## References
+- Silero VAD (MIT): github.com/snakers4/silero-vad.
+- Pipecat Smart Turn (BSD-2-Clause): github.com/pipecat-ai/smart-turn.
+- [references/turn-taking.md](references/turn-taking.md)

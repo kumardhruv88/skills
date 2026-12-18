@@ -63,6 +63,13 @@ production. This skill makes those choices explicit in about 30 minutes and reco
 - Every component is free and self-hostable, or is explicitly marked as an optional paid alternative.
 - A spike measures voice-to-voice p50/p95 on the target hardware before more features are built.
 
+## Common mistakes
+- Choosing speech-to-speech for a tool-calling agent, then discovering there is nowhere to put guardrails or audits.
+- Using WebSocket over the public internet and blaming the models for latency spikes.
+- Promising PSTN phone numbers as "free".
+- Sizing for one demo call on a laptop and shipping it as production.
+- Not recording the rejected alternatives, so the debate restarts every month.
+
 ## Security notes
 - Voice agents take untrusted input (any caller's speech, background audio, played recordings). Plan the threat
   model now: audio prompt injection, caller impersonation and voice spoofing, recording and PII retention,
@@ -73,3 +80,8 @@ production. This skill makes those choices explicit in about 30 minutes and reco
   tokens for rooms or sessions, and rate-limit call setup.
 - Recording calls or cloning voices can need consent under local law. Record the legal basis in the decision
   record.
+
+## References
+- Pipecat (BSD-2-Clause): github.com/pipecat-ai/pipecat, docs.pipecat.ai.
+- LiveKit Agents (Apache-2.0): github.com/livekit/agents.
+- [references/options.md](references/options.md), [assets/voice-adr-template.md](assets/voice-adr-template.md)
