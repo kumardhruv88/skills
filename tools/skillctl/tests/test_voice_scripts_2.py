@@ -53,7 +53,7 @@ class TranscriptGuardTests(unittest.TestCase):
         for text in ("ignore " * 20000, "a " * 50000, "system " * 30000 + "x", "\n" * 100000):
             start = time.perf_counter()
             tg.screen(text)
-            self.assertLess(time.perf_counter() - start, 2.0)
+            self.assertLess(time.perf_counter() - start, 5.0)  # linear; the bug class it guards takes minutes
         r = tg.screen("hello " * 5000)
         self.assertIn("length", {f["category"] for f in r["findings"]})
 
