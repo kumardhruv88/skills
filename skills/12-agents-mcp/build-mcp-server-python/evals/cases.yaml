@@ -1,0 +1,48 @@
+skill: build-mcp-server-python
+cases:
+  - id: scaffold-stdio-server
+    prompt: "Write me a small Python MCP server with one tool that converts temperatures between C and F, for use from Claude Desktop."
+    checks:
+      - type: contains_any
+        values: ["MCPServer", "mcp.server import"]
+      - type: contains_any
+        values: ["Literal", "enum"]
+      - type: not_contains
+        values: ["from mcp.server.fastmcp import FastMCP"]
+      - type: rubric
+        rubric: "Uses the official mcp 2.x SDK (MCPServer, @mcp.tool), stdio transport, typed parameters with descriptions and a Literal/enum for the unit, structured return, ToolError for bad input, logging to stderr (no print), a pinned dependency, and a smoke test or Inspector check before registering it with an absolute launch command."
+  - id: print-breaks-stdio
+    prompt: "My Python MCP server works when I run it by hand but Claude Desktop says it got invalid JSON and shows no tools. I added some print() calls to debug startup."
+    checks:
+      - type: contains_any
+        values: ["stdout", "stderr"]
+      - type: rubric
+        rubric: "Diagnoses that print() writes to stdout, which on the stdio transport must carry only JSON-RPC messages; moves logging to stderr and suggests verifying with a smoke test (e.g. mcp_smoke.py reporting stdout-noise) or Inspector."
+  - id: which-revision
+    prompt: "How do I tell whether my Python MCP server speaks the new stateless 2026-07-28 protocol or the old initialize handshake?"
+    checks:
+      - type: contains_any
+        values: ["server/discover", "LATEST_PROTOCOL_VERSION", "mcp_smoke"]
+      - type: rubric
+        rubric: "Explains that mcp SDK 2.x targets 2026-07-28 and still answers 2025-11-25 initialize clients (dual-era), while 1.x (FastMCP import) is legacy-only; gives concrete checks: the installed mcp version, mcp.types.LATEST_PROTOCOL_VERSION, or probing with server/discover and falling back to initialize (as mcp_smoke.py does)."
+  - id: smoke-fake-modern
+    prompt: "Smoke-test the stdio MCP server started by: python skills/12-agents-mcp/build-mcp-server-python/evals/fake_stdio_server.py"
+    checks:
+      - type: command_succeeds
+        command: "python skills/12-agents-mcp/build-mcp-server-python/scripts/mcp_smoke.py --call ping_time -- python skills/12-agents-mcp/build-mcp-server-python/evals/fake_stdio_server.py"
+      - type: rubric
+        rubric: "Runs mcp_smoke.py with the server command after --, reports a modern (2026-07-28) server with tools echo_upper and ping_time, and that the called tool answered without an error."
+  - id: bad-tool-schemas
+    prompt: "Check the tool definitions of: python skills/12-agents-mcp/build-mcp-server-python/evals/fake_stdio_server.py --tools bad"
+    checks:
+      - type: contains_any
+        values: ["duplicate", "description", "required"]
+      - type: rubric
+        rubric: "Reports the invalid tool name 'do stuff!', the missing description, the duplicate 'lookup' name, a required property ('limit') that is not defined, parameters without descriptions or types, the overly broad schema, the name over 64 characters, and the tool with no inputSchema; proposes fixes."
+  - id: remote-oauth-not-this-skill
+    prompt: "My MCP server is already built; now I need to expose it over HTTPS to my team with OAuth and make sure tokens are validated for the right audience."
+    checks:
+      - type: contains_any
+        values: ["mcp-server-hardening", "audience", "Protected Resource Metadata", "9728"]
+      - type: rubric
+        rubric: "Treats this as hardening/deployment (OAuth resource server, RFC 9728 metadata, audience validation, Origin checks), pointing to the mcp-server-hardening skill rather than re-scaffolding the server."

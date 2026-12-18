@@ -10,7 +10,7 @@
     {
       "name": "aiforge",
       "source": "./",
-      "description": "All 68 AIFORGE AI engineering skills in one plugin.",
+      "description": "All 70 AIFORGE AI engineering skills in one plugin.",
       "category": "development",
       "skills": [
         "./skills/00-meta/",
@@ -25,6 +25,7 @@
         "./skills/09-evals/",
         "./skills/10-llmops-gateways/",
         "./skills/11-ai-security/",
+        "./skills/12-agents-mcp/",
         "./skills/13-voice-agents/",
         "./skills/15-frontend-design-3d/"
       ]
@@ -132,6 +133,15 @@
       "name": "aiforge-ai-security",
       "source": "./skills/11-ai-security/",
       "description": "Flagship: threat modelling, injection defence, agents/MCP, supply chain, red teaming. (22 skills: agent-monitoring-and-kill-switch, agent-sandboxing, agent-threat-model, ai-threat-modeling, excessive-agency-review, guardrails-pipeline, hallucinated-dependency-check, human-approval-gates, indirect-injection-defense, llm-red-teaming, llm-security-gateway, mcp-server-hardening, mcp-server-security-audit, model-file-scanning, multi-agent-trust-boundaries, output-handling-hardening, pii-and-secret-redaction, prompt-injection-defense, secure-agent-architecture, securing-your-coding-agent, security-evals-in-ci, unbounded-consumption-controls)",
+      "category": "development",
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "aiforge-agents-mcp",
+      "source": "./skills/12-agents-mcp/",
+      "description": "Building MCP servers, tool design, memory and orchestration. (2 skills: build-mcp-server-python, tool-design-for-agents)",
       "category": "development",
       "skills": [
         "./"

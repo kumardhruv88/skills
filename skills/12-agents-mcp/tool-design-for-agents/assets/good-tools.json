@@ -1,0 +1,63 @@
+{
+  "tools": [
+    {
+      "name": "search_tickets",
+      "description": "Search support tickets by free-text query and optional status. Returns at most `limit` compact rows (id, title, status, updated_at) plus `next_cursor` when more exist. Use this to find tickets when you do not know the id; use get_ticket for the full thread of one ticket.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string", "minLength": 2, "maxLength": 200, "description": "Words to match in title or body, e.g. \"refund double charge\""},
+          "status": {"type": "string", "enum": ["open", "pending", "solved", "closed"], "description": "Only tickets in this status; omit for all"},
+          "limit": {"type": "integer", "minimum": 1, "maximum": 50, "default": 10, "description": "Rows per page (1-50)"},
+          "cursor": {"type": "string", "description": "Opaque next_cursor from the previous call, to get the next page"}
+        },
+        "required": ["query"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_ticket",
+      "description": "Fetch one ticket with its last 20 messages, newest first, each truncated to 2,000 characters (`truncated: true` marks cut messages). Use after search_tickets when you need the conversation or customer details of a known ticket id.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {"type": "string", "pattern": "^T-[0-9]{1,10}$", "description": "Ticket id such as \"T-10423\""}
+        },
+        "required": ["ticket_id"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "add_ticket_comment",
+      "description": "Add a comment to a ticket. Internal comments are visible to agents only; public comments are emailed to the customer. Use for notes and replies; do not use it to change status. Repeating a call with the same idempotency_key returns the first result instead of posting twice.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {"type": "string", "pattern": "^T-[0-9]{1,10}$", "description": "Ticket id such as \"T-10423\""},
+          "body": {"type": "string", "minLength": 1, "maxLength": 5000, "description": "Comment text in Markdown"},
+          "visibility": {"type": "string", "enum": ["internal", "public"], "description": "internal = agents only; public = sent to the customer"},
+          "idempotency_key": {"type": "string", "maxLength": 64, "description": "Unique key for this comment, e.g. a UUID; reuse it when retrying"}
+        },
+        "required": ["ticket_id", "body", "visibility", "idempotency_key"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "issue_refund",
+      "description": "Refund part or all of an order payment to the original payment method. Use only after the customer asked for a refund and policy allows it. Call first with dry_run true to see the amount, fees and policy checks; the real refund needs dry_run false and confirm true, and the client asks a human to approve it.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": {"type": "string", "pattern": "^O-[0-9]{1,12}$", "description": "Order id such as \"O-88812\""},
+          "amount_cents": {"type": "integer", "minimum": 1, "maximum": 500000, "description": "Amount to refund in the order currency, in cents"},
+          "reason": {"type": "string", "enum": ["damaged", "not_received", "duplicate_charge", "goodwill"], "description": "Refund reason recorded for finance"},
+          "dry_run": {"type": "boolean", "default": true, "description": "true = validate and preview only; nothing is refunded"},
+          "confirm": {"type": "boolean", "default": false, "description": "Must be true, together with dry_run false, to execute"},
+          "idempotency_key": {"type": "string", "maxLength": 64, "description": "Unique key for this refund; reuse it when retrying so the customer is never refunded twice"}
+        },
+        "required": ["order_id", "amount_cents", "reason", "idempotency_key"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

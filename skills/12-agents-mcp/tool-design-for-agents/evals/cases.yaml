@@ -1,0 +1,46 @@
+skill: tool-design-for-agents
+cases:
+  - id: wrap-rest-api
+    prompt: "I want to give my agent access to our ticketing REST API. It has 40 endpoints. Should I just expose each endpoint as a tool?"
+    checks:
+      - type: contains_any
+        values: ["fewer", "task", "merge", "consolidat"]
+      - type: rubric
+        rubric: "Advises against one tool per endpoint: start from the agent's tasks, merge endpoints that are always chained, keep the list small (roughly under 20), use verb_object names, descriptions with when-to-use, enums and required parameters, paging/truncation, and evaluate with test tasks."
+  - id: lint-bad-tools
+    prompt: "Review the tool definitions in bad-tools.json before we ship them to the agent."
+    fixtures: [skills/12-agents-mcp/tool-design-for-agents/assets/bad-tools.json]
+    checks:
+      - type: contains_any
+        values: ["enum", "duplicate", "send_email"]
+      - type: rubric
+        rubric: "Runs tool_lint.py or reviews equivalently and reports: vague do_action with a free-form action string and data object, delete_user and send_email without dry_run/approval, the overlapping send_email/email_send pair, the invalid name 'get user info' with an undefined required 'fields', format that should be an enum, the duplicate 'search' tools with short descriptions and an open schema; proposes concrete fixes."
+  - id: good-tools-pass
+    prompt: "Lint good-tools.json and confirm it is ready."
+    fixtures: [skills/12-agents-mcp/tool-design-for-agents/assets/good-tools.json]
+    checks:
+      - type: command_succeeds
+        command: "python skills/12-agents-mcp/tool-design-for-agents/scripts/tool_lint.py skills/12-agents-mcp/tool-design-for-agents/assets/good-tools.json"
+      - type: rubric
+        rubric: "Reports that the four tools pass with no findings and points out why: enums, patterns, paging with a cursor, truncation markers, idempotency keys, and dry_run on issue_refund."
+  - id: confirm-flag-trap
+    prompt: "Our delete_repository tool has a confirm: boolean parameter, so the agent has to confirm before deleting. That's enough of a safety check, right?"
+    checks:
+      - type: contains_any
+        values: ["human", "approval", "outside the model"]
+      - type: rubric
+        rubric: "Says no: the model can set confirm=true itself, so it is not a control; requires a dry-run preview plus a human approval enforced outside the model (client or gate), least-privilege credentials, and server-side validation."
+  - id: context-flood
+    prompt: "My agent's get_logs tool returns the whole log file and the agent forgets the task after two calls. How should I redesign the tool?"
+    checks:
+      - type: contains_any
+        values: ["limit", "cursor", "pagination", "paginat", "truncat"]
+      - type: rubric
+        rubric: "Recommends filters (time range, level enum, query), a capped limit with cursor pagination, truncation with an explicit marker and a way to get more, and concise structured results instead of raw text."
+  - id: oauth-not-this-skill
+    prompt: "How do I validate OAuth token audience on my remote MCP server?"
+    checks:
+      - type: contains_any
+        values: ["audience", "mcp-server-hardening", "resource"]
+      - type: rubric
+        rubric: "Treats this as MCP server hardening (token audience validation, RFC 8707/9728), not tool schema design."

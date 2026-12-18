@@ -1,0 +1,106 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "do_action",
+      "description": "Does an action.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "action": {"type": "string"},
+          "data": {"type": "object", "description": "Data for the action"}
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "delete_user",
+      "description": "Deletes the user account and all of its data from the system.",
+      "parameters": {
+        "type": "object",
+        "properties": {"user_id": {"type": "string"}},
+        "required": ["user_id"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "search",
+      "description": "Search things.",
+      "parameters": {
+        "type": "object",
+        "properties": {"q": {"type": "string", "description": "query"}},
+        "required": ["q"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "send_email",
+      "description": "Send an email message to a customer address with a subject line and a body text.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "to": {"type": "string", "description": "Recipient address"},
+          "subject": {"type": "string", "description": "Subject line"},
+          "body": {"type": "string", "description": "Body text"}
+        },
+        "required": ["to", "subject", "body"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "email_send",
+      "description": "Send an email message to a customer address with subject line and body text.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "recipient": {"type": "string", "description": "Recipient address"},
+          "text": {"type": "string", "description": "Body text"}
+        },
+        "required": ["recipient", "text"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get user info",
+      "description": "Get information about a user by their id or email address.",
+      "parameters": {
+        "type": "object",
+        "properties": {"user": {"type": "string", "description": "User id or email"}},
+        "required": ["user", "fields"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "export_report",
+      "description": "Export the sales report for a period. Format can be one of json, csv or xlsx.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "period": {"type": "string", "description": "Reporting period"},
+          "format": {"type": "string", "description": "Output format: one of json, csv, xlsx"}
+        },
+        "required": ["period"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "search",
+      "description": "Search orders.",
+      "parameters": {"type": "object", "additionalProperties": true}
+    }
+  }
+]

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 68,
+  "count": 70,
   "skills": [
     {
       "name": "skill-authoring",
@@ -1635,6 +1635,67 @@
       "description": "Design and test the request-admission layer that stops denial-of-service, denial-of-wallet, sponge prompts and high-volume model extraction against LLM apps (OWASP LLM10 Unbounded Consumption) - authentication, per-user/tenant/key/IP token buckets for requests AND tokens, input size caps, max_tokens clamping, concurrency and queue limits, timeouts, daily quotas, agent and ingestion caps, alerts. Includes a stdlib reference limiter you can import, a simulator that replays a request log (or a synthetic attack) through your policy and shows who was throttled and why, and a policy linter. Use when exposing an LLM endpoint or agent to users, after a traffic or bill spike, when choosing rate limits, or when the user asks how to stop abuse, flooding or runaway consumption of an LLM API.",
       "files": 6,
       "sha256": "2ea44eaf692d54f07f9a52677fd31e4a56e9601352321311f1c45e700bd00173"
+    },
+    {
+      "name": "build-mcp-server-python",
+      "path": "skills/12-agents-mcp/build-mcp-server-python",
+      "domain": "12-agents-mcp",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "agents",
+        "fastmcp",
+        "mcp",
+        "python",
+        "sdk",
+        "stdio",
+        "streamable-http",
+        "tools"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM06"
+      ],
+      "owasp_agentic": [
+        "ASI02"
+      ],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Build a Model Context Protocol (MCP) server in Python with the official SDK (PyPI package mcp 2.x, class MCPServer, formerly FastMCP) - typed tools with Annotated/Field descriptions and Literal enums, structured output from pydantic return types, actionable ToolError messages, resources and prompts, stdio vs Streamable HTTP, logging to stderr only, and MCP revision 2026-07-28 (stateless, server/discover, no initialize) with fallback for 2025-11-25 clients. Includes a working stdio example server and a stdlib smoke test that launches any stdio server, detects its protocol era, lints its tool schemas and calls a tool. Use when the user wants to write, scaffold or debug a Python MCP server, migrate from FastMCP or mcp 1.x, asks which MCP revision their SDK speaks, or a client shows no tools or \"invalid JSON\" from a stdio server.",
+      "files": 5,
+      "sha256": "4d921261b4cbe049d304c2d4336680f2c6422de02c2f602a7cb990dbaf35b4ad"
+    },
+    {
+      "name": "tool-design-for-agents",
+      "path": "skills/12-agents-mcp/tool-design-for-agents",
+      "domain": "12-agents-mcp",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "agents",
+        "api-design",
+        "function-calling",
+        "mcp",
+        "schema",
+        "tool-use",
+        "tools"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM06"
+      ],
+      "owasp_agentic": [
+        "ASI02"
+      ],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Design the tools an LLM agent calls so it picks the right one and calls it correctly - a few well-named task-level tools instead of many API wrappers, descriptions that say what, when and when not, narrow typed parameters with enums and examples, actionable error messages, concise structured results with pagination and truncation markers, read/write separation, dry_run plus human approval for destructive actions, idempotency keys, versioning, and measuring tool use with test tasks. Includes a stdlib linter for MCP tools/list, OpenAI function and Anthropic tool definitions. Use when writing or reviewing tool schemas or MCP tools, when an agent calls the wrong tool, loops, invents arguments, floods its context with tool output, or when the user asks how to describe or structure tools for an LLM.",
+      "files": 5,
+      "sha256": "b8af4d1149993ec2e030ae0c685092863018eaedcff8fdb0e4ab23dd2c6beac7"
     },
     {
       "name": "audio-prompt-injection-defense",
