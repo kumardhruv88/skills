@@ -89,6 +89,14 @@ Full backlog: **[docs/CATALOG.md](docs/CATALOG.md)**
 | [`llm-security-gateway`](skills/11-ai-security/llm-security-gateway/) 🛡 | 11-security | Free LiteLLM + Presidio + Ollama gateway: virtual keys, budgets, limits, PII redaction; config auditor |
 | [`mcp-server-security-audit`](skills/11-ai-security/mcp-server-security-audit/) 🛡 | 11-security | Audit MCP servers: tool poisoning, rug pulls (lockfile), token audience/passthrough, sandboxing |
 | [`model-file-scanning`](skills/11-ai-security/model-file-scanning/) 🛡 | 11-security | Offline pickle-opcode scanner for model files; safe loading and hub pinning |
+| [`indirect-injection-defense`](skills/11-ai-security/indirect-injection-defense/) 🛡 | 11-security | Sanitise web/email/doc/tool content (hidden HTML, invisible Unicode, image exfil) and quarantine it |
+| [`human-approval-gates`](skills/11-ai-security/human-approval-gates/) 🛡 | 11-security | Deny-by-default approval policy engine with argument limits, taint tracking and audit log |
+| [`agent-monitoring-and-kill-switch`](skills/11-ai-security/agent-monitoring-and-kill-switch/) 🛡 | 11-security | Runtime guard: budgets, loop detection, circuit breaker, layered kill switches, incident runbook |
+| [`multi-agent-trust-boundaries`](skills/11-ai-security/multi-agent-trust-boundaries/) 🛡 | 11-security | Signed, audience-bound, schema-checked messages between agents; scoped delegation |
+| [`hallucinated-dependency-check`](skills/11-ai-security/hallucinated-dependency-check/) 🛡 | 11-security | Catch hallucinated/typosquatted pip and npm packages (slopsquatting) before install |
+| [`agent-sandboxing`](skills/11-ai-security/agent-sandboxing/) 🛡 | 11-security | Hardened container template + auditor for compose, devcontainer and docker run |
+| [`pii-and-secret-redaction`](skills/11-ai-security/pii-and-secret-redaction/) 🛡 | 11-security | Checksum-validated PII/secret redaction with consistent, restorable placeholders |
+| [`guardrails-pipeline`](skills/11-ai-security/guardrails-pipeline/) 🛡 | 11-security | Layered rails, local NeMo Guardrails config, detection/FPR/latency evaluation with CI gates |
 | [`rag-access-control`](skills/08-rag/rag-access-control/) 🛡 | 08-rag | Tenant isolation and document ACLs enforced before ranking, for 6 vector stores |
 | [`rag-golden-dataset`](skills/08-rag/rag-golden-dataset/) | 08-rag | RAG eval sets with reference contexts, doc ids and unanswerable questions |
 | [`golden-dataset-curation`](skills/09-evals/golden-dataset-curation/) | 09-evals | Build trustworthy eval sets; validator for leakage, duplicates, PII and grounding |
@@ -98,7 +106,7 @@ Full backlog: **[docs/CATALOG.md](docs/CATALOG.md)**
 Security skills are tested against **intentionally vulnerable apps** in [fixtures/](fixtures/): every
 `check.py` fails on the vulnerable app and passes on a correct fix (proved in CI with reference solutions).
 OWASP coverage is tracked automatically: [reports/coverage/owasp.md](reports/coverage/owasp.md)
-(currently 9/10 LLM Top 10 and 7/10 Agentic Top 10).
+(currently **10/10** LLM Top 10 and **10/10** Agentic Top 10).
 
 Machine-readable catalogue with checksums: [registry/index.json](registry/index.json).
 
@@ -172,7 +180,7 @@ See [arena/README.md](arena/README.md) to benchmark your agent with and without 
 | Version | Milestone |
 |---|---|
 | v0.1 | ✅ Tooling (lint/scan/index/install, CI on 3 OSes) · ✅ 5 skills · ✅ arena scorer + self-test · ⏳ first contestant runs |
-| v0.2 | ✅ 8 security skills · ✅ 4 eval skills · ✅ 5 vulnerable fixtures · ✅ eval harness · ✅ OWASP coverage report · ⏳ uplift reports, 8 more skills → 25 |
+| v0.2 | ✅ 25 skills (16 security, 4 eval) · ✅ 5 vulnerable fixtures · ✅ eval harness · ✅ full OWASP LLM + Agentic coverage · ⏳ first uplift reports |
 | v0.3 | 🎙 Voice agents + LLMOps gateways |
 | v0.4 | Training diagnostics, GPU, serving, build-your-own-LLM path |
 | v0.5 | Breadth, public arena leaderboard, MCP discovery server, docs site |
