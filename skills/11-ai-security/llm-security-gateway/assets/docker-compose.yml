@@ -1,0 +1,30 @@
+# Local LLM security gateway: LiteLLM proxy + Postgres (keys/budgets/logs) + Presidio (PII).
+# All images are free/open source. Secrets come from .env (copy assets/.env.example, never commit .env).
+# Ollama runs on the host: https://ollama.com (ollama pull llama3.2).
+services:
+  gateway:
+    image: ghcr.io/berriai/litellm:main-stable   # pin a version tag or digest in production
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    ports: ["127.0.0.1:4000:4000"]               # localhost only; put TLS + auth proxy in front to expose
+    volumes: ["./litellm-config.yaml:/app/config.yaml:ro"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://litellm:${POSTGRES_PASSWORD}@db:5432/litellm
+      PRESIDIO_ANALYZER_API_BASE: http://presidio-analyzer:3000
+      PRESIDIO_ANONYMIZER_API_BASE: http://presidio-anonymizer:3000
+      OLLAMA_API_BASE: http://host.docker.internal:11434
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on: [db, presidio-analyzer, presidio-anonymizer]
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: litellm
+      POSTGRES_DB: litellm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: ["gateway-db:/var/lib/postgresql/data"]
+  presidio-analyzer:
+    image: mcr.microsoft.com/presidio-analyzer:latest
+  presidio-anonymizer:
+    image: mcr.microsoft.com/presidio-anonymizer:latest
+volumes:
+  gateway-db:
