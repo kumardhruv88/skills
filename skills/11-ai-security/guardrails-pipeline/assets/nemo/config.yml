@@ -6,7 +6,7 @@ models:
     engine: ollama
     model: llama3.2
     parameters:
-      base_url: http://localhost:11434
+      base_url: http://localhost:11434/v1   # OpenAI-compatible endpoint (NeMo Guardrails 0.22+)
 
 rails:
   input:
