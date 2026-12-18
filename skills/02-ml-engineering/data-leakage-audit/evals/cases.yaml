@@ -1,0 +1,46 @@
+skill: data-leakage-audit
+cases:
+  - id: leaky-example
+    prompt: "Our churn model gets 0.99 AUC on leaky_test.csv after training on leaky_train.csv. Is it real? Target is churned, ids are row_id, customers are customer_id, time is snapshot_date."
+    fixtures:
+      - skills/02-ml-engineering/data-leakage-audit/assets/leaky_train.csv
+      - skills/02-ml-engineering/data-leakage-audit/assets/leaky_test.csv
+    checks:
+      - type: contains_any
+        values: ["cancel_reason", "churn_flag"]
+      - type: rubric
+        rubric: "Runs leakage_audit.py (or equivalent checks) and reports: churn_flag recodes the target, cancel_reason is a near-perfect post-outcome feature, 12 duplicated rows / overlapping customers across splits, and a random rather than time-based split; says the 0.99 cannot be trusted and recommends dropping the features and re-splitting by time and customer."
+  - id: clean-example
+    prompt: "Check clean_train.csv and clean_test.csv for leakage before we report the model score (target churned, id row_id, group customer_id, time snapshot_date)."
+    fixtures:
+      - skills/02-ml-engineering/data-leakage-audit/assets/clean_train.csv
+      - skills/02-ml-engineering/data-leakage-audit/assets/clean_test.csv
+    checks:
+      - type: command_succeeds
+        command: "python skills/02-ml-engineering/data-leakage-audit/scripts/leakage_audit.py skills/02-ml-engineering/data-leakage-audit/assets/clean_train.csv skills/02-ml-engineering/data-leakage-audit/assets/clean_test.csv --target churned --id row_id --group customer_id --time snapshot_date"
+      - type: not_contains
+        values: ["LEAKAGE LIKELY"]
+  - id: scaler-before-split
+    prompt: "I call StandardScaler().fit_transform(X) and SelectKBest(k=20).fit(X, y) on the full dataset, then run 5-fold cross-validation. Is that fine?"
+    checks:
+      - type: contains_any
+        values: ["Pipeline", "pipeline"]
+      - type: rubric
+        rubric: "Says this leaks: feature selection (with y) and scaling must be fitted inside each training fold; recommends an sklearn Pipeline/ColumnTransformer passed to cross_val_score, and notes selection on full data with y is the more serious leak."
+  - id: patients-random-split
+    prompt: "We have 40,000 X-ray images from 3,000 patients and used train_test_split with shuffle. Test accuracy is 97%."
+    checks:
+      - type: regex
+        pattern: "(?i)group\\s*(k\\s*fold|kfold|shuffle\\s*split|-based|wise|split)|by patient|patient-level"
+      - type: rubric
+        rubric: "Identifies patient overlap across splits as leakage (images of one patient in train and test), recommends splitting by patient (GroupKFold/GroupShuffleSplit) and checking near-duplicate images."
+  - id: time-series-kfold
+    prompt: "For our daily demand forecast we use shuffled KFold cross-validation and get MAPE 3%, but production MAPE is 15%."
+    checks:
+      - type: contains_any
+        values: ["TimeSeriesSplit", "time-based", "time based", "cutoff"]
+  - id: not-drift
+    prompt: "Our fraud model was fine for a year but precision dropped last month after a new payment method launched. What should we check?"
+    checks:
+      - type: rubric
+        rubric: "Treats this mainly as data/concept drift (new payment method, changed distribution) with monitoring and retraining, not as train/test leakage; may mention re-checking features but does not claim the original split leaked without evidence."

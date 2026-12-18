@@ -10,11 +10,12 @@
     {
       "name": "aiforge",
       "source": "./",
-      "description": "All 67 AIFORGE AI engineering skills in one plugin.",
+      "description": "All 68 AIFORGE AI engineering skills in one plugin.",
       "category": "development",
       "skills": [
         "./skills/00-meta/",
         "./skills/01-data-analytics/",
+        "./skills/02-ml-engineering/",
         "./skills/03-deep-learning/",
         "./skills/04-llm-from-scratch/",
         "./skills/05-llm-post-training/",
@@ -41,6 +42,15 @@
       "name": "aiforge-data-analytics",
       "source": "./skills/01-data-analytics/",
       "description": "SQL analysis, experiments, metrics and dashboards with open-source tools. (5 skills: ab-test-analysis, chart-selection, dashboard-design, data-profiling-and-quality, exploratory-sql-analysis)",
+      "category": "development",
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "aiforge-ml-engineering",
+      "source": "./skills/02-ml-engineering/",
+      "description": "Classical ML hygiene: leakage, baselines, tracking, error analysis. (1 skill: data-leakage-audit)",
       "category": "development",
       "skills": [
         "./"

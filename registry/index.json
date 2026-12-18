@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 67,
+  "count": 68,
   "skills": [
     {
       "name": "skill-authoring",
@@ -194,6 +194,32 @@
       "description": "Explore an unfamiliar table or answer a question in SQL without the classic silent errors - confirm the grain (what one row means) and the key before aggregating, profile row counts, NULLs, distinct values and date coverage, check every join for fan-out (rows before and after), look at outliers and sentinel dates, and reconcile totals against a trusted number. Works on DuckDB, SQLite and PostgreSQL. Includes a standard-library script that lints .sql files for pitfalls (joins without keys, NOT IN with NULLs, = NULL, division without NULLIF, LIMIT without ORDER BY, SELECT *, unfiltered partitioned tables) and checks key uniqueness and join fan-out on SQLite. Use when exploring a new dataset or warehouse table, writing analysis SQL, when totals look too high after a join, when counts disagree between two queries, or when asked to review a SQL query before its numbers are reported.",
       "files": 6,
       "sha256": "b06ccf9c3fa6a8f58a358edff07f55d215f81523317858b4082939e59a7c2fc4"
+    },
+    {
+      "name": "data-leakage-audit",
+      "path": "skills/02-ml-engineering/data-leakage-audit",
+      "domain": "02-ml-engineering",
+      "type": "review",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "cross-validation",
+        "data-leakage",
+        "ml-engineering",
+        "reproducibility",
+        "review",
+        "scikit-learn",
+        "train-test-split"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Audit an ML dataset and pipeline for data leakage before trusting a score - target leakage (features recorded after the outcome, label proxies, columns identical to the target) and train/test contamination (exact and near-duplicate rows across splits, the same customer/patient/device in both splits, test rows earlier than training data, preprocessing or feature engineering fitted on the full dataset). Includes a standard-library script that compares train.csv and test.csv and reports duplicates, group overlap, time overlap, near-perfect single-feature predictors (rank AUC / category purity) and suspicious column names, exiting 1 on high-severity findings. Use when a model scores suspiciously well, when offline accuracy collapses in production, before publishing or shipping a model, when reviewing a train/test split or a Kaggle-style notebook, or when asked \"is there leakage in this data?\".",
+      "files": 7,
+      "sha256": "ce0a3663d7a262cfb649704d621e44c89adb685964dceb0d3a30b9909dd5a852"
     },
     {
       "name": "gpu-oom-triage",
