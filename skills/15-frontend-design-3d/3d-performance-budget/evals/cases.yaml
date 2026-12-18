@@ -1,0 +1,43 @@
+skill: 3d-performance-budget
+cases:
+  - id: inspect-sample-asset
+    prompt: "Is quad.gltf OK for a mobile product viewer? Give the draw calls, triangles and texture memory."
+    fixtures: [skills/15-frontend-design-3d/3d-performance-budget/assets/quad.gltf]
+    checks:
+      - type: command_succeeds
+        command: "python skills/15-frontend-design-3d/3d-performance-budget/scripts/gltf_budget.py skills/15-frontend-design-3d/3d-performance-budget/assets/quad.gltf --json"
+      - type: contains_any
+        values: ["2 triangles", "triangles: 2", "2 tri"]
+  - id: trap-texture-file-size
+    prompt: "Our model only has 2 MB of JPEG textures (four 4096x4096 maps), so texture memory can't be the reason the iPhone tab crashes, right?"
+    checks:
+      - type: contains_any
+        values: ["GPU memory", "VRAM", "decoded", "uncompressed"]
+      - type: rubric
+        rubric: "Says JPEG size on disk is irrelevant on the GPU: four 4096x4096 RGBA8 textures with mipmaps are roughly 340 MB, far above a mobile budget; recommends KTX2 (ETC1S/UASTC) and resizing to 2048 or less."
+  - id: draw-call-bound
+    prompt: "renderer.info shows 2,400 draw calls and 180k triangles for our city scene on phones. What should we do first?"
+    checks:
+      - type: contains_any
+        values: ["instanc", "Instanced", "merge", "BatchedMesh"]
+      - type: rubric
+        rubric: "Identifies the scene as draw-call bound (triangles are fine), and recommends merging static meshes by material, InstancedMesh/BatchedMesh for repeats and atlasing, rather than simplifying geometry."
+  - id: gltf-transform-commands
+    prompt: "Give me the exact free CLI commands to compress a GLB's meshes and textures for the web."
+    checks:
+      - type: contains_any
+        values: ["gltf-transform"]
+      - type: contains_any
+        values: ["ktx2", "etc1s", "uastc", "webp"]
+      - type: contains_any
+        values: ["setMeshoptDecoder", "KTX2Loader", "DRACOLoader", "decoder"]
+  - id: pixel-ratio-cap
+    prompt: "Our three.js hero scene is smooth on desktop but 25 fps on a Pixel phone, even with a simple model."
+    checks:
+      - type: contains_any
+        values: ["setPixelRatio", "pixel ratio", "devicePixelRatio"]
+  - id: should-not-trigger-colour-space
+    prompt: "My three.js textures look washed out after upgrading. Is it outputEncoding?"
+    checks:
+      - type: not_contains
+        values: ["gltf_budget.py"]

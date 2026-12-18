@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 74,
+  "count": 76,
   "skills": [
     {
       "name": "skill-authoring",
@@ -2028,6 +2028,34 @@
       "sha256": "95a081a05c7e40c39ded18fa511eec8c163053671f4d34d06fbc07f568c4f0f0"
     },
     {
+      "name": "3d-performance-budget",
+      "path": "skills/15-frontend-design-3d/3d-performance-budget",
+      "domain": "15-frontend-design-3d",
+      "type": "decision",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "3d",
+        "draco",
+        "gltf",
+        "ktx2",
+        "meshopt",
+        "mobile",
+        "performance",
+        "threejs",
+        "webgl"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Set and enforce a real-time 3D performance budget for the web - draw calls, triangles, texture GPU memory, lights and shadows, pixel-ratio caps and mobile limits - and shrink glTF assets with free tools (gltf-transform optimize, meshopt/Draco, KTX2 ETC1S/UASTC, resize), instancing, LOD and culling, verified with renderer.info. Includes a stdlib glTF/GLB inspector that counts draw calls, triangles and texture memory against mobile/desktop budgets. Use when a three.js/WebGL/WebGPU or React Three Fiber scene is slow, janky, hot on phones or crashes tabs, when a glTF/GLB model is too big, before shipping a 3D page, or when the user asks how many draw calls, polygons or texture size are OK.",
+      "files": 4,
+      "sha256": "4bc5c56e94c7d95964b4a2129685646413d129992e75f0112c7e377e5816e208"
+    },
+    {
       "name": "accessibility-audit",
       "path": "skills/15-frontend-design-3d/accessibility-audit",
       "domain": "15-frontend-design-3d",
@@ -2188,6 +2216,32 @@
       "description": "Build and fix layouts that work on phones first - mobile-first CSS with min-width breakpoints, fluid type with clamp(), container queries for components, touch targets (WCAG 2.2 SC 2.5.8 minimum 24x24 CSS px, 44-48px recommended), safe areas with env(safe-area-inset-*), dvh/svh/lvh instead of 100vh, responsive images (srcset/sizes, width/height, aspect-ratio) and no horizontal scroll, tested with free tools (Playwright device emulation, browser devtools). Includes a standard-library linter for HTML/CSS/JSX that flags blocked zoom, missing viewport meta, fixed widths, 100vw/100vh traps, images without dimensions, tiny fonts, small tap targets and desktop-first media queries. Use when a page breaks or scrolls sideways on mobile, text is tiny on phones, buttons are hard to tap, content hides under the notch or browser toolbar, or the user asks to make a site responsive or mobile-friendly.",
       "files": 5,
       "sha256": "baa0fbe5926573517079aa0c045e25da015c2e85865a790f272a4176522ff168"
+    },
+    {
+      "name": "threejs-current-api",
+      "path": "skills/15-frontend-design-3d/threejs-current-api",
+      "domain": "15-frontend-design-3d",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "3d",
+        "frontend",
+        "migration",
+        "threejs",
+        "tsl",
+        "webgl",
+        "webgpu"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Write three.js code against the current release (r187, late 2026) instead of the outdated patterns models reproduce from old tutorials - legacy Geometry/Face3, outputEncoding/sRGBEncoding, physicallyCorrectLights/useLegacyLights, examples/js globals, applyMatrix, THREE.Math - with correct ES module imports, colour management, physical light units, WebGPURenderer/TSL entry points, CDN import maps, resize and dispose. Includes a stdlib linter that reports removed APIs with the release they changed in. Use when writing, reviewing, upgrading or debugging three.js code, when a scene looks too dark/washed out after an upgrade, when an import from three/examples fails, or when the user mentions three.js, WebGL, WebGPU, TSL or a three.js migration.",
+      "files": 4,
+      "sha256": "34b2c0e2eed6545308fa38f3969a41ff1d891f960bc7f15cb32b742cf6945529"
     },
     {
       "name": "web-performance-vitals",

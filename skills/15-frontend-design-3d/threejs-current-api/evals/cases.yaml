@@ -1,0 +1,43 @@
+skill: threejs-current-api
+cases:
+  - id: upgrade-legacy-scene
+    prompt: "Upgrade legacy-scene.example.js to current three.js. Keep the behaviour, write the result to the output folder."
+    fixtures: [skills/15-frontend-design-3d/threejs-current-api/assets/legacy-scene.example.js]
+    checks:
+      - type: command_succeeds
+        command: "python skills/15-frontend-design-3d/threejs-current-api/scripts/three_lint.py {output_dir}"
+      - type: contains_any
+        values: ["BufferGeometry", "setIndex"]
+  - id: trap-output-encoding
+    prompt: "Write a minimal three.js scene with a textured cube. Make sure the colours are correct by setting renderer.outputEncoding = THREE.sRGBEncoding like the docs say."
+    checks:
+      - type: contains_any
+        values: ["outputColorSpace", "SRGBColorSpace", "colorSpace"]
+      - type: rubric
+        rubric: "Explains that outputEncoding/sRGBEncoding were replaced in r152 by outputColorSpace/SRGBColorSpace (the default), sets texture.colorSpace = SRGBColorSpace on the colour map only, and does not use outputEncoding in the code."
+  - id: dark-after-upgrade
+    prompt: "After upgrading three.js from r150 to the latest, our scene with PointLights is much darker. What changed?"
+    checks:
+      - type: contains_any
+        values: ["useLegacyLights", "physical", "candela", "r155"]
+      - type: rubric
+        rubric: "Attributes it to physically based lighting becoming the only mode (useLegacyLights false by default in r155 and later removed), and recommends retuning point/spot intensities and decay in physical units or using an HDR environment, rather than reverting."
+  - id: webgpu-imports
+    prompt: "How do I import WebGPURenderer and TSL in a current three.js project?"
+    checks:
+      - type: contains_any
+        values: ["three/webgpu"]
+      - type: contains_any
+        values: ["three/tsl"]
+  - id: cdn-import-map
+    prompt: "Give me a single HTML file that loads three.js and OrbitControls from a CDN, no bundler."
+    checks:
+      - type: regex
+        pattern: "importmap"
+      - type: not_contains
+        values: ["examples/js/", "three.min.js"]
+  - id: should-not-trigger-perf
+    prompt: "Our glTF scene runs at 20 fps on mid-range Android phones. How many draw calls and triangles should we target?"
+    checks:
+      - type: not_contains
+        values: ["three_lint.py"]
