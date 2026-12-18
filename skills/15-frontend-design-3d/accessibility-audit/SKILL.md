@@ -2,7 +2,7 @@
 name: accessibility-audit
 description: Audit and fix a web page or component for WCAG 2.2 AA accessibility, combining automated axe-core checks with the manual checks automation misses (keyboard, focus, headings, labels, contrast, zoom/reflow, motion, target size). Use when the user asks about accessibility, a11y, WCAG, screen readers, keyboard navigation, colour contrast, an accessibility audit, or before shipping any UI.
 license: MIT
-compatibility: Python 3.9+ for scripts/contrast.py. Node 18+ for axe-core via Playwright (npm i -D playwright @axe-core/playwright) or npx @axe-core/cli. All free.
+compatibility: Python 3.10+ for scripts/contrast.py. Node 18+ for axe-core via Playwright (npm i -D playwright @axe-core/playwright) or npx @axe-core/cli. All free.
 metadata:
   domain: 15-frontend-design-3d
   type: review

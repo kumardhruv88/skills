@@ -1,6 +1,6 @@
 """Shared helpers for skillctl: skill discovery and frontmatter parsing.
 
-Standard library only (Python 3.9+), so the tools run anywhere with no installs.
+Standard library only (Python 3.10+), so the tools run anywhere with no installs.
 
 The parser supports the subset of YAML that Agent Skills frontmatter uses:
 top-level ``key: value`` pairs, plus one nested mapping (``metadata:``) of

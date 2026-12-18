@@ -2,7 +2,7 @@
 name: skill-security-review
 description: Security-review an agent skill, plugin, MCP server config or instruction bundle BEFORE installing or merging it. Detects hidden Unicode instructions, prompt-injection phrases, remote-code execution, secret access, undeclared network use and over-broad tool permissions, then gives an install/reject verdict. Use when the user wants to install a third-party skill, review a skill pull request, vet a SKILL.md, CLAUDE.md/AGENTS.md or plugin, or asks "is this skill safe?".
 license: MIT
-compatibility: Python 3.9+ (standard library only) for scripts/scan_skill.py. Works offline.
+compatibility: Python 3.10+ (standard library only) for scripts/scan_skill.py. Works offline.
 metadata:
   domain: 00-meta
   type: review

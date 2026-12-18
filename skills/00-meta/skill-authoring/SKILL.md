@@ -2,7 +2,7 @@
 name: skill-authoring
 description: Write a new agent skill (SKILL.md folder) that triggers reliably, encodes real judgment and ships with eval cases, following the open Agent Skills spec. Use when the user wants to create, improve or review a skill, turn a workflow or runbook into a skill, fix a skill that never triggers or triggers too often, or contribute a skill to this repo.
 license: MIT
-compatibility: Any Agent Skills-compatible agent. Optional Python 3.9+ for this repo's lint/scan tools.
+compatibility: Any Agent Skills-compatible agent. Optional Python 3.10+ for this repo's lint/scan tools.
 metadata:
   domain: 00-meta
   type: playbook

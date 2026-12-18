@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """skillctl install: install skills from this repo into your coding agent. Windows, macOS, Linux.
 
-Standard library only (Python 3.9+). Never executes any skill script. Verifies each skill against the
+Standard library only (Python 3.10+). Never executes any skill script. Verifies each skill against the
 checksums in registry/index.json before installing.
 
 Examples:

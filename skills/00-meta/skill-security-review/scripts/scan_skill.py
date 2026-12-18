@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Static security scanner for agent skills (SKILL.md folders), plugins and similar instruction bundles.
 
-Standalone: Python 3.9+, standard library only, no network access. Point it at any skill folder,
+Standalone: Python 3.10+, standard library only, no network access. Point it at any skill folder,
 including third-party skills you are about to install:
 
     python scan_skill.py path/to/skill            # one skill (or a folder of skills)

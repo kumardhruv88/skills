@@ -43,7 +43,7 @@ skills/                                  ← this repo
 ```
 
 ### Installer requirements (`install.py`)
-- **Pure Python standard library**, Python ≥ 3.9. Works the same on Windows, macOS and Linux.
+- **Pure Python standard library**, Python ≥ 3.10. Works the same on Windows, macOS and Linux.
 - Detects installed agents and their skill directories (project or user scope).
 - Installs by skill, pack (domain), tag or workflow. Supports `--dry-run` and `--uninstall`.
 - Copies by default; `--link` symlinks for contributors (falls back to copy on Windows without the
