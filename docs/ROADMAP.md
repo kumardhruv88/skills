@@ -44,11 +44,14 @@ The website is the smoke test for the entire repo.
       audio injection, spoofing defence, multilingual voice, evaluation (11 skills)
 - [x] `vuln-voice` fixture + scripted-caller harness (`voice_eval.py`), reference fix proved in CI
 - [x] LLMOps P0: `llm-gateway-setup`, `llm-observability-tracing`, `cost-and-token-budgeting`
-- [ ] Remaining security P0 batch 2
+- [x] Security P0 batch 2: `secure-agent-architecture`, `excessive-agency-review`, `mcp-server-hardening`,
+      `securing-your-coding-agent`, `llm-red-teaming`, `security-evals-in-ci`, `unbounded-consumption-controls`
+      (`skill-and-plugin-vetting` is covered by `skill-security-review`)
 
 ## Phase 4 — Training, GPU, serving, build-your-own-LLM (v0.4)
-- [ ] Diagnostics: loss divergence, GPU OOM, training sanity checks
-- [ ] Decisions: VRAM estimation, finetune-or-not, quantisation, serving stack
+- [x] Diagnostics: `loss-divergence-triage`, `gpu-oom-triage`, `training-sanity-checks`
+- [x] `vram-estimation`, `sft-dataset-curation`
+- [ ] Decisions: finetune-or-not, quantisation, serving stack
 - [ ] Build-your-own-LLM path (tokenizer → transformer → pretraining → evaluation) with checkpoint tests
 - [ ] Free-GPU recipes (Colab/Kaggle) for LoRA/QLoRA
 

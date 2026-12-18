@@ -18,6 +18,13 @@ Available (each with eval cases; most are tested against a `fixtures/vuln-*` app
 - [agent-sandboxing](agent-sandboxing/SKILL.md): hardened container template and auditor.
 - [pii-and-secret-redaction](pii-and-secret-redaction/SKILL.md): PII/secret redactor with restorable placeholders.
 - [guardrails-pipeline](guardrails-pipeline/SKILL.md): layered rails with measured detection and false positives.
+- [secure-agent-architecture](secure-agent-architecture/SKILL.md): Pick a design pattern that holds when the model is fooled (plan-then-execute, dual LLM, CaMeL).
+- [excessive-agency-review](excessive-agency-review/SKILL.md): Review agent tools for excessive functionality, permissions and autonomy (LLM06).
+- [mcp-server-hardening](mcp-server-hardening/SKILL.md): Harden MCP servers for the 2026-07-28 spec: OAuth resource metadata, audience, Origin checks.
+- [securing-your-coding-agent](securing-your-coding-agent/SKILL.md): Lock down Claude Code, Codex, Gemini CLI, Cursor and Copilot.
+- [llm-red-teaming](llm-red-teaming/SKILL.md): Authorised red teaming with garak, promptfoo and PyRIT.
+- [security-evals-in-ci](security-evals-in-ci/SKILL.md): Security regression suite on every PR: per-category limits, zero-tolerance categories, baseline comparison.
+- [unbounded-consumption-controls](unbounded-consumption-controls/SKILL.md): Admission limits against DoS, denial-of-wallet and extraction (LLM10).
 
 Coverage against OWASP: [reports/coverage/owasp.md](../../reports/coverage/owasp.md).
 

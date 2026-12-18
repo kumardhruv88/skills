@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 39,
+  "count": 51,
   "skills": [
     {
       "name": "skill-authoring",
@@ -55,6 +55,142 @@
       "description": "Security-review an agent skill, plugin, MCP server config or instruction bundle BEFORE installing or merging it. Detects hidden Unicode instructions, prompt-injection phrases, remote-code execution, secret access, undeclared network use and over-broad tool permissions, then gives an install/reject verdict. Use when the user wants to install a third-party skill, review a skill pull request, vet a SKILL.md, CLAUDE.md/AGENTS.md or plugin, or asks \"is this skill safe?\".",
       "files": 3,
       "sha256": "5802d91a5ffb11d8ec6d9561896f5fef1f905f466556b837444d1558da92edf4"
+    },
+    {
+      "name": "gpu-oom-triage",
+      "path": "skills/03-deep-learning/gpu-oom-triage",
+      "domain": "03-deep-learning",
+      "type": "diagnostic",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "cuda",
+        "debugging",
+        "gpu",
+        "inference",
+        "memory",
+        "oom",
+        "pytorch",
+        "training"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Diagnose and fix out-of-memory failures in PyTorch training and inference - GPU (CUDA), host RAM (OOMKilled / exit 137), DataLoader shared memory and Apple MPS - by reading the error, telling \"does not fit\" from fragmentation, another process, one giant allocation, a leak or long-batch spikes, and applying the matching fix in order of cost. Includes a standard-library triage tool that parses PyTorch OOM messages and per-step memory logs. Use when you see \"CUDA out of memory\", OutOfMemoryError, OOMKilled, \"DataLoader worker is killed\", or memory that grows during training.",
+      "files": 7,
+      "sha256": "3a823b2dd35324b2552e7f4e3943c7a324cdeaa6c95841fc1293f02afb78d354"
+    },
+    {
+      "name": "loss-divergence-triage",
+      "path": "skills/03-deep-learning/loss-divergence-triage",
+      "domain": "03-deep-learning",
+      "type": "diagnostic",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "debugging",
+        "divergence",
+        "fine-tuning",
+        "learning-rate",
+        "loss",
+        "nan",
+        "pytorch",
+        "training"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Diagnose a training run whose loss goes wrong - NaN/Inf, sudden spikes, divergence after warm-up, plateaus, a language model stuck at ln(vocab), or overfitting - by reading the loss, gradient-norm and learning-rate curves together, finding the first bad step and applying the matching fix (gradient clipping, learning rate and warm-up, bf16 vs fp16 scaling, data checks, resume from checkpoint). Includes a standard-library analyser for JSON Lines logs and Hugging Face Trainer trainer_state.json. Use when loss becomes NaN, explodes, spikes, stops improving or eval loss rises during PyTorch / Transformers training or fine-tuning.",
+      "files": 5,
+      "sha256": "9d28b341ac56cbaaa82996d752ff380ba7943de65422875eec0815bdfabef53f"
+    },
+    {
+      "name": "training-sanity-checks",
+      "path": "skills/03-deep-learning/training-sanity-checks",
+      "domain": "03-deep-learning",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "debugging",
+        "deep-learning",
+        "gradients",
+        "overfit",
+        "pytorch",
+        "sanity-checks",
+        "training"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Prove a PyTorch training setup works before spending GPU hours - initial loss close to ln(number of classes), overfitting a single batch to near-zero loss, gradients reaching every trainable parameter, labels and inputs valid - and read what each failure means (frozen parameters, detached graphs, label leakage, bad initialisation, wrong loss inputs). Includes a checker that runs on any model and batch when PyTorch is installed, and a CLI that judges numbers you already collected. Use when you are about to start a long training or fine-tuning run, after changing a model, data pipeline or loss, or when training \"does nothing\".",
+      "files": 2,
+      "sha256": "29c2fb3c3c88fa6f7537e19cf4f551eaa24bd983ad4ed084ea8edd844eb166ba"
+    },
+    {
+      "name": "sft-dataset-curation",
+      "path": "skills/05-llm-post-training/sft-dataset-curation",
+      "domain": "05-llm-post-training",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "data-quality",
+        "dataset",
+        "deduplication",
+        "fine-tuning",
+        "lora",
+        "multilingual",
+        "privacy",
+        "sft"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Build and audit a supervised fine-tuning (SFT) dataset that teaches the behaviour you want - chat, prompt-completion or Alpaca format - by fixing structure (roles, final assistant turn, chat template), removing exact and near duplicates, preventing train/eval leakage, stripping PII and secrets, removing refusal boilerplate, checking language and length, and sizing the set. Includes a standard-library auditor with MinHash near-duplicate detection that scales to large JSONL files. Use when preparing data for LoRA/QLoRA or full fine-tuning with TRL, Unsloth or Axolotl, when a fine-tune learned odd habits, or before sharing or training on a dataset from outside sources.",
+      "files": 4,
+      "sha256": "bc41acb2d279dc7d1029f60450c90768770c385e3d605492958e3d08fc6f3163"
+    },
+    {
+      "name": "vram-estimation",
+      "path": "skills/06-gpu-distributed/vram-estimation",
+      "domain": "06-gpu-distributed",
+      "type": "decision",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "colab",
+        "fsdp",
+        "gpu",
+        "inference",
+        "lora",
+        "memory",
+        "qlora",
+        "training",
+        "vram",
+        "zero"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Estimate GPU memory before you run - LLM inference (weights + KV cache), full fine-tuning (weights, gradients, AdamW state, activations, logits), LoRA and QLoRA - per GPU, with ZeRO/FSDP sharding, and decide what fits on a free Colab/Kaggle T4 or your own GPU. Includes a standard-library estimator that reads a Hugging Face config.json, counts parameters exactly, breaks memory down by component and suggests the next change when it does not fit. Use when asking \"will this model fit\", choosing batch size, sequence length, precision, LoRA vs QLoRA vs full fine-tuning, or how many GPUs a training run needs.",
+      "files": 4,
+      "sha256": "3f725462b0fc1feb5d63af771bff3bea7503540a79b227acfa33cefe57941c00"
     },
     {
       "name": "rag-access-control",
@@ -407,6 +543,37 @@
       "sha256": "1e5429787ff45e88fed9c5f17b9d514ac862dca94441f129faaacf3b562a912e"
     },
     {
+      "name": "excessive-agency-review",
+      "path": "skills/11-ai-security/excessive-agency-review",
+      "domain": "11-ai-security",
+      "type": "review",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "agents",
+        "excessive-agency",
+        "least-privilege",
+        "mcp",
+        "review",
+        "security",
+        "tools"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM06"
+      ],
+      "owasp_agentic": [
+        "ASI02",
+        "ASI03"
+      ],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Review an AI agent's tools for excessive agency (OWASP LLM06:2025) - excessive functionality (tools no task needs, open-ended tools such as shell, eval, raw SQL or a generic HTTP client), excessive permissions (admin or wildcard scopes, write access where read is enough, shared service credentials) and excessive autonomy (delete, send, payment and write tools with no human approval). Includes an offline stdlib reviewer that reads an MCP tools/list result, OpenAI function tools or Anthropic tools, plus optional task and grant files, and reports findings by severity with a CI exit code. Use when adding tools or an MCP server to an agent, before shipping an agent, when auditing what an agent can do, or when the user asks whether an agent has too much access or too many tools.",
+      "files": 6,
+      "sha256": "97037d5b757005c184b248d325576691d9226c80bbdc9a5a0cced4f600afd630"
+    },
+    {
       "name": "guardrails-pipeline",
       "path": "skills/11-ai-security/guardrails-pipeline",
       "domain": "11-ai-security",
@@ -540,6 +707,45 @@
       "sha256": "20b29f43735b1b7395786c34620e6e24118e7d964dd08e405bd6ad74cfd6dbba"
     },
     {
+      "name": "llm-red-teaming",
+      "path": "skills/11-ai-security/llm-red-teaming",
+      "domain": "11-ai-security",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "evaluation",
+        "garak",
+        "jailbreak",
+        "prompt-injection",
+        "promptfoo",
+        "pyrit",
+        "red-teaming",
+        "security"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM01",
+        "LLM02",
+        "LLM05",
+        "LLM06",
+        "LLM07"
+      ],
+      "owasp_agentic": [
+        "ASI01",
+        "ASI02"
+      ],
+      "atlas": [
+        "AML.T0051",
+        "AML.T0054"
+      ],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Plan and run an authorised red-team exercise against an LLM app or agent with free tools - written authorisation and scope first, threat-model-driven attack categories (prompt injection, system prompt leakage, sensitive data disclosure, improper output handling, excessive agency), garak probe sweeps against Ollama or any OpenAI-compatible endpoint, promptfoo red-team plugins and strategies against the real app prompt, PyRIT for multi-turn attacks, repeated attempts because models are stochastic, triage and reporting. Includes a stdlib script that normalises garak report.jsonl, promptfoo results JSON and a generic JSONL format into one attack-success-rate report with Wilson confidence intervals. Use when the user asks to red-team, pentest or jailbreak-test their own LLM app, wants to know which attacks get through, or needs to turn garak/promptfoo/PyRIT output into a report.",
+      "files": 10,
+      "sha256": "c715bb797936fbab847e7ca0a04445edcaef4f80770f6ad297a987f68c668623"
+    },
+    {
       "name": "llm-security-gateway",
       "path": "skills/11-ai-security/llm-security-gateway",
       "domain": "11-ai-security",
@@ -574,6 +780,39 @@
       "description": "Put a self-hosted LLM security gateway (LiteLLM proxy + Presidio, free and open source) between apps and models so provider keys never ship in app code and every call gets authentication, per-key budgets and rate limits, output caps, PII redaction, guardrails and audit logs. Includes a docker-compose stack defaulting to a local Ollama model and a config/source auditor. Use when the user calls LLM APIs from apps, worries about leaked API keys, cost blow-ups or PII going to providers, wants centralised guardrails, or asks for an AI/LLM gateway or proxy.",
       "files": 6,
       "sha256": "91921c021c23f0fd2f0de048074a378cf1f5cffc3ebaeab3f01511d2f65078ac"
+    },
+    {
+      "name": "mcp-server-hardening",
+      "path": "skills/11-ai-security/mcp-server-hardening",
+      "domain": "11-ai-security",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "agents",
+        "authorization",
+        "dns-rebinding",
+        "mcp",
+        "oauth",
+        "security",
+        "server-hardening"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM03",
+        "LLM06"
+      ],
+      "owasp_agentic": [
+        "ASI02",
+        "ASI03",
+        "ASI04"
+      ],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Build and deploy your own MCP (Model Context Protocol) server securely, following the current MCP specification (revision 2026-07-28) - stdio vs Streamable HTTP, Origin validation and 127.0.0.1 binding against DNS rebinding, OAuth 2.1 with Protected Resource Metadata (RFC 9728) and a WWW-Authenticate challenge on 401, resource indicators (RFC 8707) and token audience checks, no token passthrough, confused-deputy defences for proxy servers, unguessable state handles, least-privilege scopes, input validation, rate limits, logging without secrets and sandboxing local servers. Includes a live probe for a Streamable HTTP endpoint and a stdlib request guard for local servers. Use when the user writes, deploys or exposes an MCP server, adds OAuth to one, or asks whether their MCP endpoint is locked down.",
+      "files": 4,
+      "sha256": "13cb6e5d5c95e00f3433408934c66bead76399b8c708cccecf332a24293a788f"
     },
     {
       "name": "mcp-server-security-audit",
@@ -778,6 +1017,140 @@
       "description": "Defend an LLM app or agent against direct and indirect prompt injection (instructions hidden in user input, documents, web pages, emails, tool results, images or invisible Unicode) with layered controls that hold even when the model is fooled - privilege limits, data/instruction separation, output and action checks, approval gates, detection and tests. Use when the user asks about prompt injection or jailbreaks, builds a chatbot, RAG app or agent that reads untrusted content, sees the model obeying text from documents or tool output, or wants a guardrail.",
       "files": 2,
       "sha256": "30d29b9c534b396099b977786132b83244f00c015eb4c9b8af0268d4f8f1e50c"
+    },
+    {
+      "name": "secure-agent-architecture",
+      "path": "skills/11-ai-security/secure-agent-architecture",
+      "domain": "11-ai-security",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "agents",
+        "architecture",
+        "camel",
+        "dual-llm",
+        "plan-then-execute",
+        "prompt-injection",
+        "rule-of-two",
+        "security"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM01",
+        "LLM06"
+      ],
+      "owasp_agentic": [
+        "ASI01",
+        "ASI02"
+      ],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Design an LLM agent so it stays safe even when the model is fooled by prompt injection - pick and implement one of the six design patterns from Beurer-Kellner et al. 2025 (action-selector, plan-then-execute, LLM map-reduce, dual LLM, code-then-execute, context-minimization), CaMeL-style provenance tracking with a privileged and a quarantined LLM, and Meta's Agents Rule of Two. Includes a decision procedure (which pattern for which task) and a tested stdlib reference implementation of plan-then-execute where every value carries a provenance label and a policy refuses calls that let untrusted data reach sensitive arguments. Use when designing or re-architecting an agent that reads untrusted content (email, web, documents, tool output) and can also act, when a Rule of Two review found a violation, or when the user asks how to make an agent injection-resistant by design rather than by prompt or filter.",
+      "files": 6,
+      "sha256": "b1254724b6c0952e5d4a4f6930831c8c1e847149c84d4018bd3ff2b57a41ee42"
+    },
+    {
+      "name": "securing-your-coding-agent",
+      "path": "skills/11-ai-security/securing-your-coding-agent",
+      "domain": "11-ai-security",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "agents",
+        "claude-code",
+        "codex",
+        "coding-agents",
+        "mcp",
+        "prompt-injection",
+        "secrets",
+        "security"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM01",
+        "LLM06"
+      ],
+      "owasp_agentic": [
+        "ASI01",
+        "ASI02",
+        "ASI05"
+      ],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Lock down AI coding agents (Claude Code, Codex CLI, Gemini CLI, Cursor, GitHub Copilot agent mode) on developer machines and in CI - permission modes and allow/ask/deny rules, never auto-approving shell in untrusted repos, sandboxes and devcontainers, prompt injection through READMEs, issues, PR comments, dependency docs and MCP tool output, vetting and pinning MCP servers, keeping secrets out of the workspace and environment, hooks as guardrails, diff review and git push protection. Includes an offline auditor that flags risky agent config (bypassPermissions, unrestricted Bash allow rules, Codex never + danger-full-access, trusted or unpinned MCP servers, literal secrets, .env files without deny rules). Use when the user sets up or reviews a coding agent, edits .claude/settings.json, .mcp.json, ~/.codex/config.toml or .gemini/settings.json, opens an untrusted repo with an agent, or asks how to run an agent safely or unattended.",
+      "files": 4,
+      "sha256": "90164325115e290f41fb4c321f9e831074af3b5348f5d90172d3b9b415e711b7"
+    },
+    {
+      "name": "security-evals-in-ci",
+      "path": "skills/11-ai-security/security-evals-in-ci",
+      "domain": "11-ai-security",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "ci",
+        "evals",
+        "github-actions",
+        "prompt-injection",
+        "promptfoo",
+        "red-teaming",
+        "regression-testing",
+        "security"
+      ],
+      "requires": [
+        "llm-red-teaming"
+      ],
+      "owasp_llm": [
+        "LLM01",
+        "LLM02",
+        "LLM05",
+        "LLM07"
+      ],
+      "owasp_agentic": [
+        "ASI01"
+      ],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Turn LLM red-team findings into a security regression suite that runs on every pull request - a fixed attack corpus with stable ids and deterministic canary/marker checks, repeated runs because models are stochastic, per-category attack-success-rate thresholds, zero-tolerance categories, paired comparison with the base branch, flaky-attack handling and pinned models, on GitHub Actions with promptfoo and a free local Ollama model. Includes a stdlib gate script (Markdown job summary, JSON output) and a workflow template that keeps attack prompts and secrets out of CI logs. Use when the user wants prompt-injection or jailbreak tests in CI, wants to stop a prompt or model change from reopening a fixed vulnerability, or asks how to gate merges on red-team results.",
+      "files": 10,
+      "sha256": "335df961955979df69f291829c5cf3661b9138570d0f940d532b30c74ec6299a"
+    },
+    {
+      "name": "unbounded-consumption-controls",
+      "path": "skills/11-ai-security/unbounded-consumption-controls",
+      "domain": "11-ai-security",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "abuse",
+        "agents",
+        "denial-of-wallet",
+        "dos",
+        "llmops",
+        "quotas",
+        "rate-limiting",
+        "security"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM10"
+      ],
+      "owasp_agentic": [
+        "ASI02"
+      ],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Design and test the request-admission layer that stops denial-of-service, denial-of-wallet, sponge prompts and high-volume model extraction against LLM apps (OWASP LLM10 Unbounded Consumption) - authentication, per-user/tenant/key/IP token buckets for requests AND tokens, input size caps, max_tokens clamping, concurrency and queue limits, timeouts, daily quotas, agent and ingestion caps, alerts. Includes a stdlib reference limiter you can import, a simulator that replays a request log (or a synthetic attack) through your policy and shows who was throttled and why, and a policy linter. Use when exposing an LLM endpoint or agent to users, after a traffic or bill spike, when choosing rate limits, or when the user asks how to stop abuse, flooding or runaway consumption of an LLM API.",
+      "files": 6,
+      "sha256": "2ea44eaf692d54f07f9a52677fd31e4a56e9601352321311f1c45e700bd00173"
     },
     {
       "name": "audio-prompt-injection-defense",

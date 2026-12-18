@@ -116,6 +116,18 @@ Full backlog: **[docs/CATALOG.md](docs/CATALOG.md)**
 | [`llm-gateway-setup`](skills/10-llmops-gateways/llm-gateway-setup/) | 10-llmops | Self-hosted LiteLLM proxy: aliases, fallbacks, virtual keys; config linter + smoke test |
 | [`llm-observability-tracing`](skills/10-llmops-gateways/llm-observability-tracing/) | 10-llmops | OTel GenAI tracing to Langfuse/Phoenix/Jaeger; span linter for schema gaps and leaks |
 | [`cost-and-token-budgeting`](skills/10-llmops-gateways/cost-and-token-budgeting/) | 10-llmops | Cost report from usage or spans with your price table, budgets and month-end projection |
+| [`secure-agent-architecture`](skills/11-ai-security/secure-agent-architecture/) 🛡 | 11-security | Pick a design pattern that holds when the model is fooled (plan-then-execute, dual LLM, CaMeL); provenance-checking plan executor |
+| [`excessive-agency-review`](skills/11-ai-security/excessive-agency-review/) 🛡 | 11-security | Review agent tools for excessive functionality, permissions and autonomy (LLM06); MCP/OpenAI/Anthropic manifests |
+| [`mcp-server-hardening`](skills/11-ai-security/mcp-server-hardening/) 🛡 | 11-security | Harden MCP servers for the 2026-07-28 spec: OAuth resource metadata, audience, Origin checks; live HTTP probe |
+| [`securing-your-coding-agent`](skills/11-ai-security/securing-your-coding-agent/) 🛡 | 11-security | Lock down Claude Code, Codex, Gemini CLI, Cursor and Copilot; config auditor for risky settings and MCP servers |
+| [`llm-red-teaming`](skills/11-ai-security/llm-red-teaming/) 🛡 | 11-security | Authorised red teaming with garak, promptfoo and PyRIT; attack success rates per category with Wilson CIs |
+| [`security-evals-in-ci`](skills/11-ai-security/security-evals-in-ci/) 🛡 | 11-security | Security regression suite on every PR: per-category limits, zero-tolerance categories, baseline comparison |
+| [`unbounded-consumption-controls`](skills/11-ai-security/unbounded-consumption-controls/) 🛡 | 11-security | Admission limits against DoS, denial-of-wallet and extraction (LLM10); limiter + attack-traffic replay |
+| [`vram-estimation`](skills/06-gpu-distributed/vram-estimation/) | 06-gpu | Will it fit? Memory for inference, full fine-tune, LoRA/QLoRA, ZeRO/FSDP, from a config.json |
+| [`gpu-oom-triage`](skills/03-deep-learning/gpu-oom-triage/) | 03-dl | Classify CUDA/host/MPS OOMs (fragmentation, other process, leak, spikes) and fix in order of cost |
+| [`loss-divergence-triage`](skills/03-deep-learning/loss-divergence-triage/) | 03-dl | Find the first bad step: NaN, spikes, divergence after warm-up, plateau, overfitting; reads trainer_state.json |
+| [`training-sanity-checks`](skills/03-deep-learning/training-sanity-checks/) | 03-dl | Initial loss, overfit one batch, gradient flow, label checks before a long run; PyTorch harness |
+| [`sft-dataset-curation`](skills/05-llm-post-training/sft-dataset-curation/) | 05-post-train | Audit SFT data: roles, templates, MinHash near-dups, eval leakage, PII, boilerplate, language mix |
 
 Security skills are tested against **intentionally vulnerable apps** in [fixtures/](fixtures/): every
 `check.py` fails on the vulnerable app and passes on a correct fix (proved in CI with reference solutions).
@@ -198,8 +210,8 @@ See [arena/README.md](arena/README.md) to benchmark your agent with and without 
 |---|---|
 | v0.1 | ✅ Tooling (lint/scan/index/install, CI on 3 OSes) · ✅ 5 skills · ✅ arena scorer + self-test · ⏳ first contestant runs |
 | v0.2 | ✅ 25 skills (16 security, 4 eval) · ✅ 5 vulnerable fixtures · ✅ eval harness · ✅ full OWASP LLM + Agentic coverage · ⏳ first uplift reports |
-| v0.3 | ✅ 11 voice-agent skills · ✅ `vuln-voice` fixture + scripted caller · ✅ 3 LLMOps skills (39 total) · ⏳ security P0 batch 2 |
-| v0.4 | Training diagnostics, GPU, serving, build-your-own-LLM path |
+| v0.3 | ✅ 11 voice-agent skills · ✅ `vuln-voice` fixture + scripted caller · ✅ 3 LLMOps skills · ✅ security P0 batch 2 (7 skills) |
+| v0.4 | ✅ training diagnostics (OOM, divergence, sanity checks) · ✅ VRAM estimation · ✅ SFT data curation · ⏳ serving, quantisation, fine-tuning, build-your-own-LLM path |
 | v0.5 | Breadth, public arena leaderboard, MCP discovery server, docs site |
 | v1.0 | All P0 skills, ≥ 40 Gold, full OWASP LLM + Agentic coverage |
 
