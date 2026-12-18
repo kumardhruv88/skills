@@ -1,0 +1,27 @@
+skill: vad-and-turn-detection-tuning
+cases:
+  - id: cuts-users-off
+    prompt: "My voice bot keeps answering while I'm still thinking mid-sentence. How do I fix it?"
+    checks:
+      - type: contains_any
+        values: ["semantic", "Smart Turn", "turn detect"]
+      - type: rubric
+        rubric: "Explains the silence-timeout trade-off (cut-offs vs latency), recommends a semantic turn detector or measured silence threshold from real pause data, and suggests measuring the cut-off rate."
+  - id: sweep-example
+    prompt: "Use pauses.example.jsonl to pick a VAD silence timeout that cuts off at most 5% of users."
+    fixtures: [skills/13-voice-agents/vad-and-turn-detection-tuning/assets/pauses.example.jsonl]
+    checks:
+      - type: rubric
+        rubric: "Sweeps thresholds per language; notes that the whole sample only reaches 5% at about 1.6 s of silence (too slow for a voice latency budget) and the hi-en group never does in range, so it recommends a semantic turn detector (or per-language settings) rather than one long timeout."
+  - id: bot-stops-for-noise
+    prompt: "The bot stops talking whenever someone coughs or a door closes. What should I change?"
+    checks:
+      - type: rubric
+        rubric: "Treats this as barge-in tuning: require minimum speech duration or recognized words before interrupting, adjust VAD confidence/min volume on the real channel, and check echo cancellation."
+  - id: pipecat-defaults
+    prompt: "In Pipecat 1.19, where do I configure Silero VAD and is Smart Turn on by default?"
+    checks:
+      - type: contains_any
+        values: ["LLMUserAggregatorParams", "user aggregator"]
+      - type: contains_any
+        values: ["default"]

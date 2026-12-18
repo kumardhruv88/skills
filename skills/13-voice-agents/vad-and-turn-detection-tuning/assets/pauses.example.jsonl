@@ -1,0 +1,41 @@
+# synthetic example data (not real recordings); replace with your own measurements
+{"id": "u01", "lang": "en", "pauses_ms": [522, 505, 395]}
+{"id": "u02", "lang": "en", "pauses_ms": [184, 230, 53]}
+{"id": "u03", "lang": "en", "pauses_ms": [168, 247, 54, 154]}
+{"id": "u04", "lang": "en", "pauses_ms": [25]}
+{"id": "u05", "lang": "en", "pauses_ms": []}
+{"id": "u06", "lang": "en", "pauses_ms": [1047, 870, 276, 249]}
+{"id": "u07", "lang": "en", "pauses_ms": [254]}
+{"id": "u08", "lang": "en", "pauses_ms": [17, 9, 550, 238]}
+{"id": "u09", "lang": "en", "pauses_ms": [103, 232, 57]}
+{"id": "u10", "lang": "en", "pauses_ms": [266]}
+{"id": "u11", "lang": "en", "pauses_ms": [1, 23, 277]}
+{"id": "u12", "lang": "en", "pauses_ms": [1575, 1416, 477]}
+{"id": "u13", "lang": "en", "pauses_ms": [98, 68]}
+{"id": "u14", "lang": "en", "pauses_ms": [8, 215]}
+{"id": "u15", "lang": "en", "pauses_ms": []}
+{"id": "u16", "lang": "en", "pauses_ms": [30, 89, 18]}
+{"id": "u17", "lang": "en", "pauses_ms": []}
+{"id": "u18", "lang": "en", "pauses_ms": []}
+{"id": "u19", "lang": "en", "pauses_ms": [61]}
+{"id": "u20", "lang": "en", "pauses_ms": []}
+{"id": "u21", "lang": "en", "pauses_ms": [122, 321, 142]}
+{"id": "u22", "lang": "en", "pauses_ms": [258, 392, 82, 24]}
+{"id": "u23", "lang": "en", "pauses_ms": [4, 137]}
+{"id": "u24", "lang": "en", "pauses_ms": []}
+{"id": "u25", "lang": "en", "pauses_ms": [74]}
+{"id": "u26", "lang": "hi-en", "pauses_ms": []}
+{"id": "u27", "lang": "hi-en", "pauses_ms": []}
+{"id": "u28", "lang": "hi-en", "pauses_ms": []}
+{"id": "u29", "lang": "hi-en", "pauses_ms": [606, 74, 311]}
+{"id": "u30", "lang": "hi-en", "pauses_ms": [270, 1603, 558]}
+{"id": "u31", "lang": "hi-en", "pauses_ms": [392, 47, 207]}
+{"id": "u32", "lang": "hi-en", "pauses_ms": [0]}
+{"id": "u33", "lang": "hi-en", "pauses_ms": [138, 821, 90, 191]}
+{"id": "u34", "lang": "hi-en", "pauses_ms": [390, 40, 1724, 91]}
+{"id": "u35", "lang": "hi-en", "pauses_ms": [4, 358]}
+{"id": "u36", "lang": "hi-en", "pauses_ms": [185, 29]}
+{"id": "u37", "lang": "hi-en", "pauses_ms": [332]}
+{"id": "u38", "lang": "hi-en", "pauses_ms": [6]}
+{"id": "u39", "lang": "hi-en", "pauses_ms": [177, 229]}
+{"id": "u40", "lang": "hi-en", "pauses_ms": [251, 325, 765, 77]}
