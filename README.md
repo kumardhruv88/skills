@@ -155,6 +155,14 @@ Full backlog: **[docs/CATALOG.md](docs/CATALOG.md)**
 | [`3d-performance-budget`](skills/15-frontend-design-3d/3d-performance-budget/) | 15-frontend | Draw calls, triangles and texture memory from .gltf/.glb against mobile/desktop budgets |
 | [`chat-ui-streaming`](skills/15-frontend-design-3d/chat-ui-streaming/) | 15-frontend | Streaming chat UI: SSE parsing, abort, auto-scroll, polite live region; SSE stream checker |
 | [`safe-llm-output-rendering`](skills/15-frontend-design-3d/safe-llm-output-rendering/) 🛡 | 15-frontend | Render model output safely: sanitising, CSP, link rules, markdown-image exfiltration audit |
+| [`skill-evaluation`](skills/00-meta/skill-evaluation/) | 00-meta | Does the skill help? Paired uplift with a bootstrap CI over cases, case diagnosis, trigger precision/recall |
+| [`document-parsing-and-chunking`](skills/08-rag/document-parsing-and-chunking/) | 08-rag | Parsers with licences flagged (PyMuPDF AGPL), chunking strategies; chunk auditor + reference chunker |
+| [`embedding-model-selection`](skills/08-rag/embedding-model-selection/) | 08-rag | Pick an open embedding model on your data, per language; paired bootstrap, Matryoshka/binary, storage |
+| [`hybrid-retrieval`](skills/08-rag/hybrid-retrieval/) | 08-rag | BM25 + dense + RRF/score fusion and reranking; reference BM25, fusion and TREC-run scoring |
+| [`rag-evaluation`](skills/08-rag/rag-evaluation/) | 08-rag | Retrieval vs generation metrics, citations and abstention on unanswerable questions; CI gates |
+| [`rag-failure-triage`](skills/08-rag/rag-failure-triage/) | 08-rag | Put each failing question in one pipeline stage (ingestion → citation); ACL leaks as incidents |
+| [`eval-strategy`](skills/09-evals/eval-strategy/) | 09-evals | What to evaluate and how: code checks, calibrated judges, sample sizes; eval-plan checker |
+| [`error-analysis`](skills/09-evals/error-analysis/) | 09-evals | Open/axial coding of traces into a failure taxonomy; saturation, kappa, stratified sampling |
 
 Security skills are tested against **intentionally vulnerable apps** in [fixtures/](fixtures/): every
 `check.py` fails on the vulnerable app and passes on a correct fix (proved in CI with reference solutions).
@@ -260,7 +268,7 @@ See [arena/README.md](arena/README.md) to benchmark your agent with and without 
 | v0.3 | ✅ 11 voice-agent skills · ✅ `vuln-voice` fixture + scripted caller · ✅ 3 LLMOps skills · ✅ security P0 batch 2 (7 skills) |
 | v0.4 | ✅ training diagnostics (OOM, divergence, sanity checks) · ✅ VRAM estimation · ✅ SFT data curation · ✅ finetune-or-not, LoRA/QLoRA, regression check · ✅ quantisation, local inference, serving stack · ✅ free GPUs · ✅ build-your-own-LLM path |
 | v0.5 | ✅ 16 P0 skills (data analytics, ML leakage, MCP + tool design, frontend/3D/AI-UI) · ✅ MCP discovery server · ✅ Claude Code plugin marketplace · ⏳ public arena leaderboard, docs site |
-| v1.0 | All P0 skills, ≥ 40 Gold, full OWASP LLM + Agentic coverage |
+| v1.0 | ✅ all P0 skills (86 skills at Bronze) · ✅ full OWASP LLM + Agentic coverage · ⏳ ≥ 40 Gold, release process |
 
 ## Contributing
 

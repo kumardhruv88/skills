@@ -63,8 +63,9 @@ The website is the smoke test for the entire repo.
 - [x] Claude Code plugin marketplace manifest: [.claude-plugin/marketplace.json](../.claude-plugin/marketplace.json)
 
 ## v1.0 — Production-grade library
-- [ ] All P0 skills (~84) at Bronze or better; ≥ 40 at Gold
-- [ ] OWASP LLM Top 10 + Agentic Top 10 fully covered
+- [x] All P0 skills at Bronze or better (86 skills in the registry, 2026-12-19)
+- [ ] ≥ 40 skills at Gold (needs measured uplift reports, see `skill-evaluation`)
+- [x] OWASP LLM Top 10 + Agentic Top 10 fully covered ([reports/coverage/owasp.md](../reports/coverage/owasp.md))
 - [ ] Domain maintainers for ≥ 6 domains
 - [ ] Release process: semantic versions, changelog, signed release artefacts
 
