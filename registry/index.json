@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 10,
+  "count": 11,
   "skills": [
     {
       "name": "skill-authoring",
@@ -55,6 +55,36 @@
       "description": "Security-review an agent skill, plugin, MCP server config or instruction bundle BEFORE installing or merging it. Detects hidden Unicode instructions, prompt-injection phrases, remote-code execution, secret access, undeclared network use and over-broad tool permissions, then gives an install/reject verdict. Use when the user wants to install a third-party skill, review a skill pull request, vet a SKILL.md, CLAUDE.md/AGENTS.md or plugin, or asks \"is this skill safe?\".",
       "files": 3,
       "sha256": "6eef6f3c4a2f4ce3576b6928c7ce3a3683a2fd1d24cfaf92326089a27221895d"
+    },
+    {
+      "name": "rag-access-control",
+      "path": "skills/08-rag/rag-access-control",
+      "domain": "08-rag",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "access-control",
+        "authorization",
+        "multi-tenant",
+        "rag",
+        "security",
+        "vector-db"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM02",
+        "LLM08"
+      ],
+      "owasp_agentic": [
+        "ASI03"
+      ],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Enforce document-level permissions and tenant isolation in RAG so users only retrieve what they are allowed to read - identity from the session not the prompt, ACL metadata captured at ingestion, filtering inside the vector query (pre-filter, not post-filter), deny by default, permission sync and leak tests. Covers pgvector RLS, Qdrant, Weaviate, Milvus, Chroma and LanceDB. Use when building multi-user or multi-tenant RAG, enterprise search or a chatbot over internal documents, or when a user sees content they should not.",
+      "files": 2,
+      "sha256": "790808155a42759152af1d47c09010b625161774b9928cb3313302f10f17708e"
     },
     {
       "name": "agent-threat-model",
