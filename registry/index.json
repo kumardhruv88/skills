@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "repo": "kumardhruv88/skills",
+  "count": 2,
+  "skills": [
+    {
+      "name": "skill-authoring",
+      "path": "skills/00-meta/skill-authoring",
+      "domain": "00-meta",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "authoring",
+        "evals",
+        "meta",
+        "skills"
+      ],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Write a new agent skill (SKILL.md folder) that triggers reliably, encodes real judgment and ships with eval cases, following the open Agent Skills spec. Use when the user wants to create, improve or review a skill, turn a workflow or runbook into a skill, fix a skill that never triggers or triggers too often, or contribute a skill to this repo.",
+      "files": 2,
+      "sha256": "814d55ce264b3771bc988b7175c44e411827260f70f4bd8514cb9995a92a5eb3"
+    },
+    {
+      "name": "skill-security-review",
+      "path": "skills/00-meta/skill-security-review",
+      "domain": "00-meta",
+      "type": "review",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "mcp",
+        "plugins",
+        "security",
+        "skills",
+        "supply-chain"
+      ],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Security-review an agent skill, plugin, MCP server config or instruction bundle BEFORE installing or merging it. Detects hidden Unicode instructions, prompt-injection phrases, remote-code execution, secret access, undeclared network use and over-broad tool permissions, then gives an install/reject verdict. Use when the user wants to install a third-party skill, review a skill pull request, vet a SKILL.md, CLAUDE.md/AGENTS.md or plugin, or asks \"is this skill safe?\".",
+      "files": 3,
+      "sha256": "3586579ce5888380c59300940623e80620db3d2c2de6edc62da3b60df88fd8b8"
+    }
+  ]
+}
