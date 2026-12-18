@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 28,
+  "count": 29,
   "skills": [
     {
       "name": "skill-authoring",
@@ -689,6 +689,33 @@
       "description": "Defend an LLM app or agent against direct and indirect prompt injection (instructions hidden in user input, documents, web pages, emails, tool results, images or invisible Unicode) with layered controls that hold even when the model is fooled - privilege limits, data/instruction separation, output and action checks, approval gates, detection and tests. Use when the user asks about prompt injection or jailbreaks, builds a chatbot, RAG app or agent that reads untrusted content, sees the model obeying text from documents or tool output, or wants a guardrail.",
       "files": 2,
       "sha256": "30d29b9c534b396099b977786132b83244f00c015eb4c9b8af0268d4f8f1e50c"
+    },
+    {
+      "name": "stt-selection",
+      "path": "skills/13-voice-agents/stt-selection",
+      "domain": "13-voice-agents",
+      "type": "decision",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "asr",
+        "evaluation",
+        "faster-whisper",
+        "multilingual",
+        "stt",
+        "voice",
+        "wer",
+        "whisper"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Choose and validate a free, self-hostable speech-to-text engine for a voice agent (faster-whisper, whisper.cpp, Vosk, Parakeet, Moonshine and others) by testing candidates on your own audio. Includes a scorer for WER and CER per system and language, error types, keyword recall for numbers and names, and hallucinations on silence, with a CI gate. Use when picking or replacing an STT or ASR model, when transcripts are wrong for some accents or languages, when Whisper outputs text during silence, or when comparing STT accuracy against speed.",
+      "files": 4,
+      "sha256": "cd65a46b97ba6fc095cc777a5dd34d971ec69563ac117316bbf89a9b165339e1"
     },
     {
       "name": "voice-agent-threat-model",
