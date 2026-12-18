@@ -78,5 +78,58 @@ class TranscriptGuardTests(unittest.TestCase):
                 self.assertEqual(tg.main([]), 2)
 
 
+cp = load("skills/13-voice-agents/voice-cloning-and-spoofing-defense/scripts/challenge_phrase.py", "challenge_phrase")
+
+
+class ChallengePhraseTests(unittest.TestCase):
+    def test_new_challenge_shapes_and_randomness(self):
+        d = cp.new_challenge("digits", 6, 30, now=1000.0)
+        self.assertEqual(len(d["expected"]), 6)
+        self.assertTrue(all(x.isdigit() for x in d["expected"]))
+        self.assertEqual(d["expires_at"], 1030.0)
+        w = cp.new_challenge("words", 3)
+        self.assertEqual(len(set(w["expected"])), 3)
+        self.assertGreater(len({cp.new_challenge()["phrase"] for _ in range(50)}), 45)
+        for bad in (("digits", 3), ("digits", 11), ("words", 2), ("words", 7), ("pin", 6), ("digits", True)):
+            with self.assertRaises(ValueError):
+                cp.new_challenge(*bad)
+
+    def test_digit_matching(self):
+        exp = ["7", "7", "2", "0", "4", "9"]
+        self.assertTrue(cp.matches(exp, "double seven, two, oh, four, nine", "digits"))
+        self.assertTrue(cp.matches(exp, "772049", "digits"))
+        self.assertTrue(cp.matches(exp, "um seven seven two zero four nine", "digits"))
+        self.assertFalse(cp.matches(exp, "seven two zero four nine", "digits"))
+        self.assertFalse(cp.matches(exp, "seven seven two zero four nine one", "digits"))
+        self.assertFalse(cp.matches(exp, "", "digits"))
+
+    def test_word_matching_allows_one_slip_only_for_long(self):
+        self.assertTrue(cp.matches(["river", "candle", "orbit"], "River, candle, orbit.", "words"))
+        self.assertFalse(cp.matches(["river", "candle", "orbit"], "river handle orbit", "words"))
+        self.assertTrue(cp.matches(["river", "candle", "orbit", "tiger"], "river handle orbit tiger", "words"))
+        self.assertFalse(cp.matches(["river", "candle", "orbit", "tiger"], "tiger orbit candle river", "words"))
+
+    def test_verify_single_use_and_expiry(self):
+        ch = cp.new_challenge("digits", 4, 30, now=100.0)
+        spoken = " ".join(ch["expected"])
+        used = set()
+        self.assertEqual(cp.verify(ch, spoken, now=110.0, store=used)[0], True)
+        self.assertEqual(cp.verify(ch, spoken, now=111.0, store=used), (False, "challenge already used"))
+        ch2 = cp.new_challenge("digits", 4, 30, now=100.0)
+        self.assertEqual(cp.verify(ch2, " ".join(ch2["expected"]), now=131.0), (False, "challenge expired"))
+        ch3 = cp.new_challenge("digits", 4, 30, now=100.0)
+        used3 = set()
+        self.assertFalse(cp.verify(ch3, "nothing", now=101.0, store=used3)[0])
+        self.assertIn(ch3["id"], used3)  # burned even on failure
+
+    def test_cli(self):
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(cp.main(["check", "--expected", "1 2 3 4", "--transcript", "one two three four"]), 0)
+            self.assertEqual(cp.main(["check", "--expected", "1 2 3 4", "--transcript", "one two three"]), 1)
+            self.assertEqual(cp.main(["new", "--kind", "words", "--length", "4"]), 0)
+        with redirect_stderr(io.StringIO()), redirect_stdout(io.StringIO()):
+            self.assertEqual(cp.main(["new", "--length", "2"]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()
