@@ -1,0 +1,44 @@
+# OpenTelemetry Collector (contrib distribution, Apache-2.0) for LLM traces.
+# - receives OTLP from apps / the gateway on 127.0.0.1 only
+# - deletes prompt/response content before anything leaves the machine (remove the processor only with a
+#   retention policy and redaction in place)
+# - writes a local JSON file for scripts/trace_lint.py and forwards to a self-hosted backend
+# Run: docker run --rm -p 127.0.0.1:4317:4317 -p 127.0.0.1:4318:4318 \
+#        -v ./otel-collector.yaml:/etc/otelcol-contrib/config.yaml -v ./out:/out \
+#        -e LANGFUSE_AUTH otel/opentelemetry-collector-contrib:<pinned-version>
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317   # inside the container; publish on 127.0.0.1 only (see docker run above)
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  attributes/drop-genai-content:
+    actions:
+      - {key: gen_ai.input.messages, action: delete}
+      - {key: gen_ai.output.messages, action: delete}
+      - {key: gen_ai.system_instructions, action: delete}
+      - {key: gen_ai.tool.call.arguments, action: delete}
+      - {key: gen_ai.tool.call.result, action: delete}
+      - {key: gen_ai.prompt, action: delete}
+      - {key: gen_ai.completion, action: delete}
+  batch: {}
+
+exporters:
+  file:
+    path: /out/traces.jsonl
+  # Langfuse (self-hosted) accepts OTLP over HTTP at /api/public/otel.
+  # LANGFUSE_AUTH = base64("<public key>:<secret key>"), passed as an environment variable.
+  otlphttp/langfuse:
+    endpoint: http://langfuse-web:3000/api/public/otel
+    headers:
+      Authorization: "Basic ${env:LANGFUSE_AUTH}"
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [attributes/drop-genai-content, batch]
+      exporters: [file, otlphttp/langfuse]

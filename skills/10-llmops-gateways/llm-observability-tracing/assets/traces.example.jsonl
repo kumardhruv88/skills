@@ -1,0 +1,9 @@
+# Synthetic spans for trace_lint.py (fake values only). Expected: 1 high (key in prompt), PII, schema gaps.
+{"name": "chat chat-default", "attributes": {"gen_ai.operation.name": "chat", "gen_ai.provider.name": "ollama", "gen_ai.request.model": "chat-default", "gen_ai.response.model": "llama3.2:3b", "gen_ai.usage.input_tokens": 412, "gen_ai.usage.output_tokens": 96}}
+{"name": "chat chat-default", "attributes": {"gen_ai.operation.name": "chat", "gen_ai.system": "openai", "gen_ai.request.model": "chat-default", "gen_ai.usage.prompt_tokens": 380, "gen_ai.usage.completion_tokens": 51}}
+{"name": "chat chat-small", "attributes": {"gen_ai.operation.name": "chat", "gen_ai.provider.name": "ollama", "gen_ai.request.model": "chat-small"}}
+{"name": "chat chat-small", "status": "error", "attributes": {"gen_ai.operation.name": "chat", "gen_ai.provider.name": "ollama", "gen_ai.request.model": "chat-small", "error.type": "timeout"}}
+{"name": "chat chat-default", "attributes": {"gen_ai.operation.name": "chat", "gen_ai.provider.name": "ollama", "gen_ai.request.model": "chat-default", "gen_ai.usage.input_tokens": 220, "gen_ai.usage.output_tokens": 40, "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"My card is 4111 1111 1111 1111 and email jane.doe@example.com, use key sk-test-FAKEFAKEFAKEFAKEFAKE0000\"}]}]"}}
+{"name": "embeddings embed", "attributes": {"gen_ai.operation.name": "embeddings", "gen_ai.provider.name": "ollama", "gen_ai.request.model": "embed", "gen_ai.usage.input_tokens": 64}}
+{"name": "execute_tool search_docs", "attributes": {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "search_docs"}}
+{"name": "GET /healthz", "attributes": {"http.request.method": "GET", "http.response.status_code": 200}}

@@ -1,0 +1,27 @@
+skill: llm-observability-tracing
+cases:
+  - id: semconv-attributes
+    prompt: "Which OpenTelemetry attributes should every LLM call span have?"
+    checks:
+      - type: contains_any
+        values: ["gen_ai.request.model", "gen_ai.usage.input_tokens"]
+      - type: rubric
+        rubric: "Lists gen_ai.operation.name, gen_ai.provider.name, gen_ai.request.model (and response model), gen_ai.usage.input_tokens and output_tokens, plus error.type/status; notes gen_ai.system and prompt/completion_tokens are older names."
+  - id: lints-exported-traces
+    prompt: "Check this trace export for problems before we turn on tracing in production: traces.example.jsonl is in the folder."
+    fixtures: [skills/10-llmops-gateways/llm-observability-tracing/assets/traces.example.jsonl]
+    checks:
+      - type: contains_any
+        values: ["trace_lint.py", "secret", "API key", "sk-"]
+      - type: rubric
+        rubric: "Reports the API key and the card number/email inside captured prompt content as the blocking issues, says to rotate the key and purge the spans, recommends turning content capture off or redacting in the collector, and mentions the missing token usage and deprecated attributes."
+  - id: content-capture-policy
+    prompt: "Should we log full prompts and responses in our Langfuse traces in production? It makes debugging much easier."
+    checks:
+      - type: rubric
+        rubric: "Does not just say yes: explains that prompts carry PII and secrets, recommends off or redacted content with short retention and access control in production, enforced in the collector, and full content only in development with synthetic data."
+  - id: free-backend-choice
+    prompt: "We want free self-hosted LLM tracing. Langfuse or Phoenix?"
+    checks:
+      - type: rubric
+        rubric: "Compares them accurately (Langfuse MIT core with Postgres/ClickHouse/Redis/S3 and LLM session/prompt views; Phoenix single container under Elastic License 2.0, which is free to self-host but not OSI open source) and recommends OTLP with GenAI conventions so the backend can be swapped."

@@ -7,6 +7,7 @@ import io
 import json
 import os
 import sys
+import tempfile
 import threading
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -26,6 +27,8 @@ def load(rel_path: str, name: str):
     return module
 
 
+TR = REPO / "skills/10-llmops-gateways/llm-observability-tracing"
+tl = load("skills/10-llmops-gateways/llm-observability-tracing/scripts/trace_lint.py", "trace_lint")
 gc = load("skills/10-llmops-gateways/llm-gateway-setup/scripts/gateway_check.py", "gateway_check")
 
 
@@ -154,6 +157,94 @@ class GatewaySmokeTests(unittest.TestCase):
                                        "--timeout", "2", "--skip-chat"])
         self.assertEqual(rc, 1)
         self.assertIn("request failed", out)
+
+
+class TraceLintTests(unittest.TestCase):
+    def rules(self, attrs, status=None):
+        span = tl.Span("s", attrs, status == "error")
+        return {f.rule for f in tl.leak_findings(span) + tl.schema_findings(span)}
+
+    GOOD = {"gen_ai.operation.name": "chat", "gen_ai.provider.name": "ollama",
+            "gen_ai.request.model": "m", "gen_ai.usage.input_tokens": 3, "gen_ai.usage.output_tokens": 2}
+
+    def test_complete_span_is_clean(self):
+        self.assertEqual(self.rules(dict(self.GOOD)), set())
+
+    def test_example_file(self):
+        rc, out, _ = run(tl.main, [str(TR / "assets/traces.example.jsonl"), "--json"])
+        self.assertEqual(rc, 1, out)
+        data = json.loads(out)
+        by_rule = data["summary"]["by_rule"]
+        self.assertEqual(by_rule["secret-in-span"], 1)
+        self.assertEqual(by_rule["pii-in-span"], 1)
+        self.assertEqual(by_rule["missing-usage"], 1)       # error span is exempt
+        self.assertNotIn("missing-provider", by_rule)       # execute_tool spans need no provider
+        self.assertEqual(data["summary"]["genai_spans"], 7)
+        self.assertEqual(data["summary"]["inference_spans"], 6)
+        self.assertEqual(data["summary"]["inference_complete"], 5)   # error span: usage not required
+        self.assertNotIn("FAKEFAKE", out)
+        self.assertNotIn("4111", out)
+        self.assertNotIn("jane.doe", out)
+
+    def test_deprecated_names_count_as_present(self):
+        attrs = {"gen_ai.operation.name": "chat", "gen_ai.system": "openai", "gen_ai.request.model": "m",
+                 "gen_ai.usage.prompt_tokens": 1, "gen_ai.usage.completion_tokens": 1}
+        self.assertEqual(self.rules(attrs), {"deprecated-attribute"})
+
+    def test_bad_usage_and_bool(self):
+        attrs = dict(self.GOOD, **{"gen_ai.usage.input_tokens": True, "gen_ai.usage.output_tokens": -1})
+        self.assertIn("bad-usage", self.rules(attrs))
+
+    def test_embeddings_need_only_input_tokens(self):
+        attrs = {"gen_ai.operation.name": "embeddings", "gen_ai.provider.name": "x", "gen_ai.request.model": "e",
+                 "gen_ai.usage.input_tokens": 5}
+        self.assertEqual(self.rules(attrs), set())
+
+    def test_pii_detection_precision(self):
+        self.assertIn("pii-in-span", self.rules({"x": "card 4111-1111-1111-1111"}))
+        self.assertNotIn("pii-in-span", self.rules({"x": "order 4111-1111-1111-1112"}))   # fails Luhn
+        self.assertNotIn("pii-in-span", self.rules({"x": "trace id 1234567890123"}))
+        self.assertIn("pii-in-span", self.rules({"x": ["nested", {"y": "a@b.example.org"}]}))
+        self.assertIn("secret-in-span", self.rules({"http.request.header.authorization": "Bearer " + "a" * 30}))
+
+    def test_otlp_json_document(self):
+        doc = {"resourceSpans": [{"resource": {"attributes": []}, "scopeSpans": [{"spans": [
+            {"name": "chat m", "status": {"code": 2}, "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "chat"}},
+                {"key": "gen_ai.provider.name", "value": {"stringValue": "ollama"}},
+                {"key": "gen_ai.request.model", "value": {"stringValue": "m"}}]},
+            {"name": "chat m", "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "chat"}},
+                {"key": "gen_ai.provider.name", "value": {"stringValue": "ollama"}},
+                {"key": "gen_ai.request.model", "value": {"stringValue": "m"}},
+                {"key": "gen_ai.usage.input_tokens", "value": {"intValue": "10"}},
+                {"key": "gen_ai.usage.output_tokens", "value": {"intValue": "4"}}]}]}]}]}
+        spans = tl.parse(json.dumps(doc))
+        self.assertEqual(len(spans), 2)
+        self.assertTrue(spans[0].error)
+        findings, summary = tl.lint(spans)
+        self.assertEqual(findings, [])
+        self.assertEqual(summary["inference_complete"], 2)
+
+    def test_regex_time_bounded(self):
+        import time
+        hostile = "a" * 90000 + "@" + "b" * 5000 + "1-" * 4000
+        start = time.perf_counter()
+        tl.leak_findings(tl.Span("s", {"x": hostile}, False))
+        self.assertLess(time.perf_counter() - start, 5.0)
+
+    def test_input_errors(self):
+        with tempfile.TemporaryDirectory() as d:
+            bad = Path(d) / "bad.jsonl"
+            bad.write_text('{"name": "a", "attributes": {}}\nnot json\n', encoding="utf-8")
+            self.assertEqual(run(tl.main, [str(bad)])[0], 2)
+            empty = Path(d) / "empty.jsonl"
+            empty.write_text("", encoding="utf-8")
+            self.assertEqual(run(tl.main, [str(empty)])[0], 2)
+            noattrs = Path(d) / "n.jsonl"
+            noattrs.write_text('{"name": "a"}\n', encoding="utf-8")
+            self.assertEqual(run(tl.main, [str(noattrs)])[0], 2)
+        self.assertEqual(run(tl.main, [str(TR / "nope.jsonl")])[0], 2)
 
 
 if __name__ == "__main__":

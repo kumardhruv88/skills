@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 37,
+  "count": 38,
   "skills": [
     {
       "name": "skill-authoring",
@@ -219,6 +219,35 @@
       "description": "Stand up a self-hosted LLM gateway with the LiteLLM proxy (free, open source) in front of local or hosted models - one OpenAI-compatible endpoint, per-team virtual keys with budgets and rate limits, retries, timeouts and model fallbacks - and verify it is locked down. Includes a config linter (hard-coded keys, default master key, missing fallbacks, prompt logging) and a smoke test that proves unauthenticated and bad-key requests are rejected. Use when several apps or teams call LLMs directly with shared provider keys, when you need fallbacks or spend limits, or when setting up or auditing a LiteLLM proxy.",
       "files": 6,
       "sha256": "d2cf7c92f84ad579a93d7759378316e0201acb30152655989c918cd8c80a725d"
+    },
+    {
+      "name": "llm-observability-tracing",
+      "path": "skills/10-llmops-gateways/llm-observability-tracing",
+      "domain": "10-llmops-gateways",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "langfuse",
+        "llmops",
+        "observability",
+        "opentelemetry",
+        "phoenix",
+        "privacy",
+        "security",
+        "tracing"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM02"
+      ],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Add tracing to LLM apps and agents with OpenTelemetry and the GenAI semantic conventions, send it to a free self-hosted backend (Langfuse, Arize Phoenix, Jaeger), and keep prompts, PII and secrets out of telemetry. Includes a linter for exported spans that checks required GenAI attributes (operation, provider, model, token usage), flags deprecated names (gen_ai.system, prompt_tokens) and finds leaked keys, emails and card numbers. Use when you cannot tell why an LLM call was slow, wrong or expensive, when setting up LLM observability, choosing a tracing backend, or reviewing what your traces store.",
+      "files": 5,
+      "sha256": "7906632155b48986b516fd84109573c471d07f8163242b3cfa564ce95c14fccc"
     },
     {
       "name": "agent-monitoring-and-kill-switch",
