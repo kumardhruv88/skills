@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 24,
+  "count": 25,
   "skills": [
     {
       "name": "skill-authoring",
@@ -317,6 +317,42 @@
       "description": "Threat-model an LLM, RAG or agent application before building or shipping it. Maps data flows and trust boundaries, enumerates threats against OWASP LLM Top 10 2025, OWASP Agentic Top 10 2026 and MITRE ATLAS, rates them, and produces a THREAT_MODEL.md with owners and tests. Use when the user is designing or reviewing an AI feature, chatbot, copilot, RAG system or agent, asks \"is this secure?\", needs a security review or risk assessment of an AI system, or prepares for a launch, audit or pentest.",
       "files": 3,
       "sha256": "df7783b8edf8bacdba1223ef204c64cf5299f285d7e274776cdb08c8b323c161"
+    },
+    {
+      "name": "guardrails-pipeline",
+      "path": "skills/11-ai-security/guardrails-pipeline",
+      "domain": "11-ai-security",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "evaluation",
+        "guardrails",
+        "jailbreak",
+        "moderation",
+        "multilingual",
+        "prompt-injection",
+        "security"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM01",
+        "LLM02",
+        "LLM05",
+        "LLM09"
+      ],
+      "owasp_agentic": [
+        "ASI01"
+      ],
+      "atlas": [
+        "AML.T0051",
+        "AML.T0054"
+      ],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Design, deploy and measure a guardrail pipeline for LLM apps - input, retrieval, output and action rails ordered from cheap deterministic checks to classifiers (Prompt Guard, Llama Guard, ShieldGemma) to LLM rails (NeMo Guardrails), with fail-open/closed decisions, latency budgets, log-only rollout, and evaluation of detection rate, false positives and latency per category and language. Includes a NeMo Guardrails config for a local Ollama model and a guardrail evaluation script with CI gates. Use when the user wants guardrails, content moderation, safety filters or jailbreak/injection detection, or needs to know whether a guardrail actually works.",
+      "files": 6,
+      "sha256": "4be94261e2c74ddc1d9c9d38fba731366d375fa57f7e3b1f5199f242ed52b64b"
     },
     {
       "name": "hallucinated-dependency-check",
