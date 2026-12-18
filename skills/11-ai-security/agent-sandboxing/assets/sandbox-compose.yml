@@ -1,5 +1,8 @@
 # Hardened sandbox for running agent-generated code. Free: Docker/Podman.
 # Run: docker compose -f sandbox-compose.yml run --rm sandbox python /work/task.py
+# Linux: the container runs as nobody (65534), so the bind-mounted ./workspace must be writable by that uid:
+#   mkdir -p workspace && sudo chown 65534:65534 workspace     (or use a named volume instead of the bind mount)
+# Docker Desktop (macOS/Windows) maps file ownership for you.
 # For stronger isolation, use gVisor (runtime: runsc) or a microVM (Firecracker/Kata) where available.
 services:
   sandbox:
