@@ -1,10 +1,15 @@
 {
   "name": "ai-engineering-skills",
   "private": true,
-  "description": "Tooling for the AI Engineering Skills repo: browser QA and the Design Arena.",
+  "description": "AIFORGE: AI engineering skills for coding agents, plus the installer, browser QA and Design Arena tooling.",
+  "bin": {
+    "aiforge": "bin/aiforge.mjs"
+  },
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "qa": "node skills/15-frontend-design-3d/design-qa-in-browser/scripts/qa.mjs",
     "arena:score": "node arena/score.mjs",
