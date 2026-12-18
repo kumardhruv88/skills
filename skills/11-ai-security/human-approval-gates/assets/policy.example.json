@@ -1,0 +1,17 @@
+{
+  "default": "deny",
+  "tools": {
+    "read_email": {"decision": "allow"},
+    "search_docs": {"decision": "allow"},
+    "draft_reply": {"decision": "allow"},
+    "send_email": {
+      "decision": "ask",
+      "risk": "high",
+      "args": {"to": {"domain_in": ["elmford-tt.example"]}, "body": {"max_len": 5000}},
+      "auto_allow_if": {"to": {"regex": "^coach@elmford-tt\\.example$"}}
+    },
+    "issue_refund": {"decision": "ask", "risk": "high", "args": {"amount": {"min": 0.01, "max": 100}}},
+    "run_shell": {"decision": "deny"},
+    "delete_records": {"decision": "deny"}
+  }
+}
