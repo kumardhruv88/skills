@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 23,
+  "count": 24,
   "skills": [
     {
       "name": "skill-authoring",
@@ -587,6 +587,37 @@
       "description": "Treat LLM output as untrusted input to every downstream sink - escape and sanitise HTML/Markdown, block data-exfiltrating image and link URLs, parameterise SQL, never pass model text to a shell or eval, validate JSON/tool arguments against schemas, and sandbox generated code. Use when model output is rendered in a browser, turned into SQL/queries, run as code or commands, used as tool arguments or file paths, or passed to another system; or when the user asks about XSS, SQL injection or RCE through an LLM.",
       "files": 2,
       "sha256": "1861b6a22c5c043244045add6ae4915b12cb47ce11022ae7c46fb41629edbeaa"
+    },
+    {
+      "name": "pii-and-secret-redaction",
+      "path": "skills/11-ai-security/pii-and-secret-redaction",
+      "domain": "11-ai-security",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "data",
+        "logging",
+        "multilingual",
+        "pii",
+        "privacy",
+        "redaction",
+        "secrets",
+        "security"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM02"
+      ],
+      "owasp_agentic": [],
+      "atlas": [
+        "AML.T0057"
+      ],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Redact personal data and secrets from LLM prompts, completions, logs, traces, eval datasets and indexes - data minimisation first, then checksum-validated pattern detection (emails, payment cards, IBANs, API keys, JWTs, private keys, SSNs, Indian PAN, phones, IPs) with consistent restorable placeholders, then NER (Presidio) for names and addresses, measured per entity and language. Includes a stdlib redaction script. Use when sending user data to a model provider, logging prompts, building datasets from production data, or when the user mentions PII, GDPR/DPDP, data leakage, secrets in prompts or anonymisation.",
+      "files": 3,
+      "sha256": "7930885fe1cd879f5925b73462d655e6b8e34fc4dde237899dae819de80521ff"
     },
     {
       "name": "prompt-injection-defense",
