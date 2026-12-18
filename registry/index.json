@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 61,
+  "count": 62,
   "skills": [
     {
       "name": "skill-authoring",
@@ -218,6 +218,34 @@
       "description": "The guided path to build a small GPT-style language model yourself on free hardware (laptop CPU, Colab or Kaggle T4) - budget the compute first, then tokenizer, transformer, pretraining and base-model evaluation (perplexity, bits per byte), with a \"done when\" check for every stage so mistakes are caught before they cost GPU hours. Includes a standard-library compute budget calculator - exact GPT-2-style parameter count, training FLOPs (6ND and with attention), Chinchilla-optimal tokens (about 20 per parameter) and wall-clock hours from GPU peak TFLOPS and MFU - and links proven curricula (rasbt/LLMs-from-scratch, karpathy/nanoGPT, nanochat) instead of copying them. Use when someone wants to build or pretrain their own LLM from scratch, asks what model size they can train in N hours on a T4, how many tokens to train on, or which order to learn the pieces in.",
       "files": 2,
       "sha256": "1790981152e46fdc19b603b47905836ddeab2abf028b59cece3008771f17fc81"
+    },
+    {
+      "name": "transformer-implementation",
+      "path": "skills/04-llm-from-scratch/transformer-implementation",
+      "domain": "04-llm-from-scratch",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "attention",
+        "gqa",
+        "kv-cache",
+        "llm-from-scratch",
+        "pytorch",
+        "rmsnorm",
+        "rope",
+        "swiglu",
+        "transformer"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Implement a modern decoder-only transformer (Llama-style) in PyTorch and prove it is correct - token embeddings, causal self-attention with scaled_dot_product_attention, multi-head, grouped-query and multi-query attention (repeat_kv), rotary position embeddings (rotate-half vs interleaved layout, frequency base, position offsets with a KV cache), RMSNorm pre-norm, SwiGLU MLP, weight tying, GPT-2 style scaled init and a KV cache for generation. Ships a readable ~300-line model, tests that catch silent bugs (causality, KV-cache equivalence, RoPE relative position, GQA vs MHA, exact parameter count, initial loss ln(vocab)), and standard-library scripts to check RoPE conventions and count parameters. Use when writing a GPT or Llama from scratch, adding GQA, RoPE or a KV cache, porting weights between implementations, or when a from-scratch model trains but generates garbage.",
+      "files": 5,
+      "sha256": "700a4aa7efb7044fd2a5c748b553a76a491183c4fe57c50868e0aa295034c4e8"
     },
     {
       "name": "finetune-or-not",

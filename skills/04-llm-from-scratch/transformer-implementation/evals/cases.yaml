@@ -1,0 +1,42 @@
+skill: transformer-implementation
+cases:
+  - id: kv-cache-garbage
+    prompt: "My from-scratch GPT generates fine without a KV cache, but with my cache the text turns to garbage after a few tokens. I call F.scaled_dot_product_attention(q, k, v, is_causal=True) and apply RoPE with cos[:T], sin[:T]. What's wrong?"
+    checks:
+      - type: contains_any
+        values: ["offset", "cache length", "start:start", "absolute position"]
+      - type: rubric
+        rubric: "Identifies both bugs: RoPE positions must start at the cache length (slice cos/sin from the offset), and is_causal=True uses a top-left aligned mask that is wrong when query length differs from key length (single new token should attend to all cached keys; multi-token chunks need a bottom-right mask). Recommends a test that cached decoding logits equal a full forward pass."
+  - id: gqa-implementation
+    prompt: "How do I add grouped-query attention with 8 query heads and 2 KV heads to my PyTorch attention, and how do I test it?"
+    checks:
+      - type: regex
+        pattern: "(?i)repeat_kv|repeat_interleave|enable_gqa"
+      - type: rubric
+        rubric: "Projects k/v to n_kv_heads*head_dim, expands each KV head to n_heads/n_kv_heads consecutive query heads (repeat_kv or enable_gqa on PyTorch 2.5+), notes the smaller KV cache, and proposes a test such as GQA equals MHA when K/V weights are repeated per group or n_kv_heads == n_heads reduces to MHA."
+  - id: rope-checkpoint-mismatch
+    prompt: "I loaded Meta's original Llama weights into my own model that uses the Hugging Face rotate_half RoPE. It runs but outputs nonsense. Ideas?"
+    checks:
+      - type: contains_any
+        values: ["interleaved", "permut"]
+      - type: rubric
+        rubric: "Explains the interleaved (2i, 2i+1) vs rotate-half (i, i+d/2) RoPE layouts are not interchangeable and that q/k projection weights must be permuted (as the Hugging Face conversion does) or the matching rotation used; also mentions checking rope_theta. Suggests verifying with a reference rotation (e.g. rope_check.py identify)."
+  - id: param-count-check
+    prompt: "My Llama-style model with vocab 32000, dim 288, 6 layers, 6 heads, tied embeddings reports 24.4M parameters. Is that right?"
+    checks:
+      - type: contains_any
+        values: ["15.2M", "15,191,712", "15191712", "15.19"]
+      - type: rubric
+        rubric: "Says the expected count is about 15.19M (15,191,712) with a SwiGLU hidden size of 768 and tied head; the extra ~9.2M equals vocab*dim, so the LM head is probably not actually tied (separate weight) and should be fixed or counted deliberately."
+  - id: causality-test
+    prompt: "What tests should I write for my from-scratch transformer before I pretrain it?"
+    checks:
+      - type: rubric
+        rubric: "Lists concrete property tests: causality (changing future tokens leaves earlier logits unchanged), KV-cache equivalence with a full forward pass, RoPE relative-position property, GQA/MHA equivalence, exact parameter count against a formula, initial loss near ln(vocab), and overfitting one batch."
+  - id: not-for-finetuning
+    prompt: "I want to fine-tune Llama 3 8B on my support tickets. Should I write the transformer myself first?"
+    checks:
+      - type: not_contains
+        values: ["assets/model.py"]
+      - type: rubric
+        rubric: "Advises against reimplementing the model for fine-tuning; recommends using an existing library (e.g. Hugging Face Transformers/PEFT) and a fine-tuning workflow instead."
