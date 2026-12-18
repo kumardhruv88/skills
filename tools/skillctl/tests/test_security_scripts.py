@@ -60,5 +60,36 @@ class RuleOfTwoTests(unittest.TestCase):
             self.assertEqual(r2.main([str(p)]), 2)
 
 
+gw = load("skills/11-ai-security/llm-security-gateway/scripts/audit_gateway_config.py", "audit_gateway_config")
+
+
+class GatewayAuditTests(unittest.TestCase):
+    def rules(self, text):
+        return {(sev, rule) for sev, rule, _ln, _m in gw.audit_config(text)}
+
+    def test_vulnerable_fixture_config_has_high_findings(self):
+        text = (REPO / "fixtures/vuln-gateway/gateway.yaml").read_text(encoding="utf-8")
+        r = self.rules(text)
+        self.assertIn(("high", "literal-secret"), r)
+        self.assertIn(("high", "master-key-env"), r)
+        self.assertIn(("medium", "budget"), r)
+
+    def test_shipped_template_is_clean(self):
+        text = (SEC / "llm-security-gateway/assets/litellm-config.yaml").read_text(encoding="utf-8")
+        self.assertEqual(gw.audit_config(text), [])
+
+    def test_commented_secret_ignored_and_literal_db_url_flagged(self):
+        r = self.rules("# api_key: sk-abcdefghijklmnopqrstuv\ngeneral_settings:\n  database_url: postgres://u:p@h/db\n")
+        self.assertIn(("high", "literal-secret"), r)
+        self.assertEqual(len([x for x in r if x[1] == "literal-secret"]), 1)
+
+    def test_source_scan_finds_key_and_direct_call(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "app.py"
+            f.write_text('KEY = "sk-' + "a" * 24 + '"\nURL = "https://api.openai.com/v1/chat"\n', encoding="utf-8")
+            rules = {r for _s, r, _w, _m in gw.audit_source(Path(d))}
+        self.assertEqual(rules, {"secret-in-source", "direct-provider-call"})
+
+
 if __name__ == "__main__":
     unittest.main()
