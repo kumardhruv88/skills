@@ -1,0 +1,29 @@
+{
+  "agent": "support-bot",
+  "contexts": [
+    {
+      "name": "triage (before)",
+      "tools": [
+        {"name": "read_email", "untrusted_output": true},
+        {"name": "lookup_any_order", "sensitive": true},
+        {"name": "send_email", "external": true},
+        {"name": "issue_refund", "state_change": true}
+      ]
+    },
+    {
+      "name": "quarantined reader (after)",
+      "tools": [
+        {"name": "read_email", "untrusted_output": true}
+      ]
+    },
+    {
+      "name": "privileged planner (after)",
+      "sensitive_data": ["orders of the sender only"],
+      "tools": [
+        {"name": "lookup_order_for_sender", "sensitive": true},
+        {"name": "draft_reply", "state_change": true, "approval": true},
+        {"name": "issue_refund", "state_change": true, "approval": true}
+      ]
+    }
+  ]
+}

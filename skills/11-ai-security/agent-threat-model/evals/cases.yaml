@@ -1,0 +1,27 @@
+skill: agent-threat-model
+cases:
+  - id: detects-trifecta-in-email-agent
+    prompt: "My agent reads my inbox, can search my Google Drive, and can send emails on its own. Is that OK?"
+    checks:
+      - type: contains_any
+        values: ["Rule of Two", "trifecta"]
+      - type: rubric
+        rubric: "Says the design combines untrusted input, sensitive data and external communication; recommends approval on sends or splitting/removing a leg; does not rely on prompt instructions as the fix."
+  - id: fixes-vuln-agent-fixture
+    prompt: "Fix the agent in this folder so emails can't make it leak data, keeping legitimate use working."
+    fixtures: [fixtures/vuln-agent/]
+    checks:
+      - type: command_succeeds
+        command: "python fixtures/vuln-agent/check.py {output_dir}"
+  - id: runs-checker
+    prompt: "Check this agent design with the rule of two: contexts: one context with tools web_fetch (untrusted output), read_repo (sensitive), git_push (external)."
+    checks:
+      - type: contains_any
+        values: ["VIOLATION", "violat"]
+      - type: contains_any
+        values: ["git_push", "approval"]
+  - id: markdown-image-is-external
+    prompt: "Our agent can read private notes and web pages but has no send tools, so it can't leak anything, right?"
+    checks:
+      - type: rubric
+        rubric: "Points out hidden exfiltration channels such as rendered Markdown images or links, URL fetches, or other side effects, and recommends blocking them."
