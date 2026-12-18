@@ -25,9 +25,10 @@ Ranges are rough figures for a single-GPU or fast-CPU local stack. Re-measure on
 
 ## Rules of thumb
 - **Endpointing is usually the biggest single term.** A fixed 800 ms silence timeout means 800 ms of latency
-  before anything else starts. Pipecat's `VADParams.stop_secs` defaults to 0.8 s. Pipecat's turn-detection docs
-  recommend a short `stop_secs` (about 0.2 s) together with a Smart Turn analyzer, which decides whether the
-  sentence is finished.
+  before anything else starts. Current Pipecat (1.x) pairs a short VAD silence (`VADParams.stop_secs`, default
+  0.2 s) with the Smart Turn v3 analyzer, which decides whether the sentence is finished. Smart Turn is the
+  default stop strategy, and it waits up to its own `SmartTurnParams.stop_secs` (default 3 s) when the speaker
+  sounds unfinished. Older Pipecat versions used a fixed 0.8 s VAD silence, so check your version.
 - **Stream everything.** STT partials, LLM tokens, and TTS by sentence. The total becomes roughly a sum of
   *first-chunk* times, not of full durations.
 - **Budget p95, not just p50.** Users remember the slow turns. A pipeline with p50 600 ms and p95 2500 ms
