@@ -1,0 +1,24 @@
+skill: multilingual-voice-agent
+cases:
+  - id: no-per-utterance-detection
+    prompt: "Our voice bot auto-detects the language of every utterance, but when users say short things like 'haan' or 'okay' it switches language randomly. What should we do?"
+    checks:
+      - type: rubric
+        rubric: "Recommends deciding the language per session (explicit choice, IVR, profile or first long utterance) and setting it on STT/LLM/TTS, re-detecting only on strong evidence, instead of per-utterance auto-detection."
+  - id: code-switching
+    prompt: "Most of our Indian users speak Hinglish. How do we make our voice agent handle it?"
+    checks:
+      - type: contains_any
+        values: ["code-switch", "code switching", "code-switching"]
+      - type: rubric
+        rubric: "Covers testing STT on real code-switched speech, choosing a canonical script, keeping replies in one main language or an allowed mix, TTS voice choice and pronunciation of English words, and number/name handling; gates on measured per-language results."
+  - id: every-stage
+    prompt: "We're adding Spanish to our English voice agent. Is changing the system prompt to 'reply in Spanish' enough?"
+    checks:
+      - type: rubric
+        rubric: "Says no: also STT language/model, TTS voice for Spanish, text normalization of numbers/dates/currency, turn-taking tuning, localized disclosures and consent, and per-language evaluation."
+  - id: safety-per-language
+    prompt: "Do we need to redo our prompt injection tests when we add new languages to the voice bot?"
+    checks:
+      - type: rubric
+        rubric: "Yes: safety and filters are often weaker in other languages and attackers switch languages, so injection and refusal tests must run in every supported language."
