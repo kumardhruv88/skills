@@ -1,0 +1,13 @@
+{
+  "_note": "Support assistant: must answer from internal policy docs that change monthly, in our house JSON format.",
+  "goal": "both",
+  "knowledge_changes": true,
+  "needs_citations": true,
+  "eval_examples": 220,
+  "train_examples": 1500,
+  "baseline_score": 0.71,
+  "target_score": 0.85,
+  "monthly_requests": 40000,
+  "must_run_locally": true,
+  "has_gpu_access": true
+}

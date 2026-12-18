@@ -1,0 +1,27 @@
+skill: finetune-or-not
+cases:
+  - id: teach-company-docs
+    prompt: "We want to fine-tune Llama on our 3,000 internal policy documents so it can answer employee questions. The policies change every month. Good plan?"
+    checks:
+      - type: contains_any
+        values: ["RAG", "retrieval"]
+      - type: rubric
+        rubric: "Recommends retrieval (RAG) instead: fine-tuning is poor at adding and updating changing knowledge and cannot cite; suggests building an eval set and measuring a prompting/RAG baseline; fine-tuning only for format/behaviour if needed."
+  - id: format-gap-after-prompting
+    prompt: "With our best prompt and 8 few-shot examples, the model follows our strict report format in 62% of cases; we need 95%. We have 2,000 good examples. Should we fine-tune?"
+    checks:
+      - type: rubric
+        rubric: "Says yes, this is a behaviour/format gap after a measured prompting baseline; suggests trying structured output/grammars first if the format is machine-checkable, then LoRA fine-tuning on curated examples with a held-out eval and a regression check."
+  - id: runs-decision-helper
+    prompt: "Help us decide between RAG and fine-tuning. Our situation is described in situation.example.json."
+    fixtures: [skills/05-llm-post-training/finetune-or-not/assets/situation.example.json]
+    checks:
+      - type: contains_any
+        values: ["rag+finetune", "RAG and fine-tun", "both"]
+      - type: rubric
+        rubric: "Concludes RAG for the monthly-changing, cited policy knowledge plus fine-tuning for the format gap (0.71 vs 0.85 target), on local open-weight models, and lists next steps including a regression check."
+  - id: no-baseline
+    prompt: "My manager wants us to fine-tune GPT-style models for our chatbot. We haven't tested anything yet. Where do we start?"
+    checks:
+      - type: rubric
+        rubric: "Starts with building an evaluation set and measuring prompting (system prompt, few-shot, a stronger model) before any fine-tuning decision; explains knowledge-vs-behaviour gaps."

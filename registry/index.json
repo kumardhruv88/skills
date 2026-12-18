@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 51,
+  "count": 52,
   "skills": [
     {
       "name": "skill-authoring",
@@ -135,6 +135,32 @@
       "description": "Prove a PyTorch training setup works before spending GPU hours - initial loss close to ln(number of classes), overfitting a single batch to near-zero loss, gradients reaching every trainable parameter, labels and inputs valid - and read what each failure means (frozen parameters, detached graphs, label leakage, bad initialisation, wrong loss inputs). Includes a checker that runs on any model and batch when PyTorch is installed, and a CLI that judges numbers you already collected. Use when you are about to start a long training or fine-tuning run, after changing a model, data pipeline or loss, or when training \"does nothing\".",
       "files": 2,
       "sha256": "29c2fb3c3c88fa6f7537e19cf4f551eaa24bd983ad4ed084ea8edd844eb166ba"
+    },
+    {
+      "name": "finetune-or-not",
+      "path": "skills/05-llm-post-training/finetune-or-not",
+      "domain": "05-llm-post-training",
+      "type": "decision",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "decision",
+        "evaluation",
+        "fine-tuning",
+        "llm",
+        "lora",
+        "prompting",
+        "rag"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Decide between better prompting, retrieval (RAG), fine-tuning (LoRA/QLoRA) or a combination before spending time on training - fine-tuning changes behaviour, format and style, RAG supplies knowledge that changes or needs citations, and a measured prompting baseline on a real eval set comes first. Includes a decision helper that turns a short description of the problem (goal, data, baseline and target scores, volume, privacy, GPU access) into a ranked recommendation with reasons and next steps. Use when someone asks \"should we fine-tune\", \"RAG or fine-tuning\", how to teach a model company knowledge or a house style, or when a fine-tune is proposed without a baseline.",
+      "files": 3,
+      "sha256": "7a61ebabde16ed01c89222eec2b63bae179120c664246fb39398d3f8d1ddbbd2"
     },
     {
       "name": "sft-dataset-curation",
