@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 13,
+  "count": 16,
   "skills": [
     {
       "name": "skill-authoring",
@@ -85,6 +85,83 @@
       "description": "Enforce document-level permissions and tenant isolation in RAG so users only retrieve what they are allowed to read - identity from the session not the prompt, ACL metadata captured at ingestion, filtering inside the vector query (pre-filter, not post-filter), deny by default, permission sync and leak tests. Covers pgvector RLS, Qdrant, Weaviate, Milvus, Chroma and LanceDB. Use when building multi-user or multi-tenant RAG, enterprise search or a chatbot over internal documents, or when a user sees content they should not.",
       "files": 2,
       "sha256": "790808155a42759152af1d47c09010b625161774b9928cb3313302f10f17708e"
+    },
+    {
+      "name": "rag-golden-dataset",
+      "path": "skills/08-rag/rag-golden-dataset",
+      "domain": "08-rag",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "evals",
+        "faithfulness",
+        "golden-dataset",
+        "rag",
+        "retrieval",
+        "security"
+      ],
+      "requires": [
+        "golden-dataset-curation"
+      ],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Build a golden dataset for evaluating RAG systems - questions grounded in a versioned corpus with reference answers, reference contexts and relevant document ids, covering single-hop, multi-hop, numeric, temporal, ambiguous, adversarial and unanswerable questions, so both retrieval (recall@k, MRR) and generation (faithfulness, correctness, refusal) can be measured. Use when the user evaluates or tunes a RAG pipeline, chunking, embeddings, re-rankers or prompts, wants Ragas/DeepEval-style metrics they can trust, or asks how to test a chatbot over documents.",
+      "files": 4,
+      "sha256": "5ddb35c4650a1a9edbbd0e94d616207728a6fe5be240013550775180be004f62"
+    },
+    {
+      "name": "golden-dataset-curation",
+      "path": "skills/09-evals/golden-dataset-curation",
+      "domain": "09-evals",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "data",
+        "evals",
+        "golden-dataset",
+        "llm",
+        "quality",
+        "rag",
+        "test-set"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Build and maintain a golden evaluation dataset for an LLM, RAG or agent feature - sourcing real cases, writing reference answers or pass criteria with domain experts, covering slices and adversarial/negative cases, avoiding leakage and duplicates, removing PII, sizing for statistical confidence, versioning, and validating with a script. Use when the user needs an eval set, test set or benchmark for an AI feature, asks how many examples they need, wants to measure prompt/model changes, or has eval scores they don't trust.",
+      "files": 4,
+      "sha256": "858d97706d1158e4dede9740a0ed96eacf4d76ba3e6e394a5544961a286ac8cb"
+    },
+    {
+      "name": "llm-as-judge-calibration",
+      "path": "skills/09-evals/llm-as-judge-calibration",
+      "domain": "09-evals",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "calibration",
+        "evals",
+        "llm-as-judge",
+        "quality",
+        "statistics"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Make LLM-as-judge evaluation trustworthy - write binary, criterion-specific judge prompts, label a calibration set with humans, measure the judge's true-positive and true-negative rates and Cohen's kappa, iterate on disagreements, and report a bias-corrected pass rate with a bootstrap confidence interval (script included). Use when the user grades LLM outputs with another LLM, uses Ragas/DeepEval/promptfoo model-graded metrics, asks whether an LLM judge can be trusted, sees eval scores that don't match human impressions, or picks a judge model.",
+      "files": 5,
+      "sha256": "b6cc31868633d6751efd5104aa9e7965f35051baae26fa62c57d80304981b807"
     },
     {
       "name": "agent-threat-model",
