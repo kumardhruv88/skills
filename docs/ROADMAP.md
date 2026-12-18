@@ -22,15 +22,22 @@ The website is the smoke test for the entire repo.
 - [x] Meta skills: `skill-authoring`, `skill-security-review` (with standalone scanner)
 
 ## Phase 2 — Flagship AI security + evals (v0.2)
-- [ ] Security P0 batch 1 (8 skills): `ai-threat-modeling`, `agent-threat-model`, `prompt-injection-defense`,
+- [x] Security P0 batch 1 (8 skills): `ai-threat-modeling`, `agent-threat-model`, `prompt-injection-defense`,
       `output-handling-hardening`, `llm-security-gateway`, `rag-access-control`, `mcp-server-security-audit`,
       `model-file-scanning`
-- [ ] Vulnerable fixtures: `vuln-rag`, `vuln-agent`, `vuln-mcp`, `vuln-gateway`, `vuln-output`
-- [ ] Evals: `golden-dataset-curation`, `rag-golden-dataset`, `llm-as-judge-calibration`, `regression-evals-in-ci`
-- [ ] `skillctl eval` harness with an Ollama adapter + first uplift reports
-- [ ] OWASP coverage report generated in CI
+- [x] Vulnerable fixtures: `vuln-rag`, `vuln-agent`, `vuln-mcp`, `vuln-gateway`, `vuln-output`, with reference
+      fixes proved in CI
+- [x] Evals: `golden-dataset-curation`, `rag-golden-dataset`, `llm-as-judge-calibration`, `regression-evals-in-ci`
+- [x] `skillctl eval` harness (mock, Ollama and CLI-agent adapters; with/without-skill uplift + Wilson CIs)
+- [x] OWASP coverage report generated and checked in CI ([reports/coverage/owasp.md](../reports/coverage/owasp.md))
+- [x] AIFORGE launcher: `npx github:kumardhruv88/skills`
+- [ ] First published uplift reports (needs local Ollama or CLI-agent runs) → first Silver skills
+- [ ] 8 more skills to reach 25, closing coverage gaps first: `hallucinated-dependency-check` (LLM09),
+      `multi-agent-trust-boundaries` (ASI07), `agent-sandboxing`, `human-approval-gates`,
+      `agent-monitoring-and-kill-switch` (ASI08/ASI10), `pii-and-secret-redaction`, `guardrails-pipeline`,
+      `indirect-injection-defense`
 
-**v0.2 flagship set = 25 skills** (Phase 1 + Phase 2), all Bronze, at least 5 Silver.
+**v0.2 flagship set = 25 skills** (Phase 1 + Phase 2), all Bronze, at least 5 Silver. Shipped: 17.
 
 ## Phase 3 — Voice agents + LLMOps (v0.3)
 - [ ] Voice P0: architecture, latency budget, Pipecat build, STT/TTS selection, turn detection, threat model,
