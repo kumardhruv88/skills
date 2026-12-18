@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 62,
+  "count": 63,
   "skills": [
     {
       "name": "skill-authoring",
@@ -218,6 +218,35 @@
       "description": "The guided path to build a small GPT-style language model yourself on free hardware (laptop CPU, Colab or Kaggle T4) - budget the compute first, then tokenizer, transformer, pretraining and base-model evaluation (perplexity, bits per byte), with a \"done when\" check for every stage so mistakes are caught before they cost GPU hours. Includes a standard-library compute budget calculator - exact GPT-2-style parameter count, training FLOPs (6ND and with attention), Chinchilla-optimal tokens (about 20 per parameter) and wall-clock hours from GPU peak TFLOPS and MFU - and links proven curricula (rasbt/LLMs-from-scratch, karpathy/nanoGPT, nanochat) instead of copying them. Use when someone wants to build or pretrain their own LLM from scratch, asks what model size they can train in N hours on a T4, how many tokens to train on, or which order to learn the pieces in.",
       "files": 2,
       "sha256": "1790981152e46fdc19b603b47905836ddeab2abf028b59cece3008771f17fc81"
+    },
+    {
+      "name": "small-gpt-pretraining",
+      "path": "skills/04-llm-from-scratch/small-gpt-pretraining",
+      "domain": "04-llm-from-scratch",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "checkpointing",
+        "free-gpu",
+        "gpt",
+        "llm-from-scratch",
+        "mixed-precision",
+        "pretraining",
+        "pytorch",
+        "tinystories"
+      ],
+      "requires": [
+        "transformer-implementation"
+      ],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Pretrain a small GPT (about 1M-50M parameters, Llama-style) from scratch on a free GPU such as a Colab or Kaggle T4 - get TinyStories or your own text, tokenise once into memory-mapped uint16/uint32 token files, size the run (tokens per parameter, epochs, time), then train with AdamW and weight-decay groups, warm-up plus cosine schedule, fp16 + GradScaler on a T4 or bf16 on newer GPUs, gradient accumulation and clipping, regular eval loss, checkpoints that resume exactly (model, optimizer, scaler, step, RNG) and text samples with temperature and top-k. Includes a complete train.py, a data preparation script, and a standard-library tool that validates token files and plans the run. Use when someone wants to train their own small language model, reproduce TinyStories, or their from-scratch pretraining run is slow, will not resume, or produces gibberish.",
+      "files": 5,
+      "sha256": "8bf8f6fe89dd9477263b719aab1d7bc4cc773e06c7021a04eb7e57dac06bcbab"
     },
     {
       "name": "transformer-implementation",

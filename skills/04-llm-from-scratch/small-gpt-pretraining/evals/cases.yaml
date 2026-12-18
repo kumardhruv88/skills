@@ -1,0 +1,42 @@
+skill: small-gpt-pretraining
+cases:
+  - id: t4-mixed-precision
+    prompt: "I'm pretraining a 20M-parameter GPT on a free Colab T4. I set dtype=torch.bfloat16 in autocast and the loss goes NaN or training is very slow. What should I use?"
+    checks:
+      - type: contains_any
+        values: ["GradScaler", "grad scaler", "loss scaling"]
+      - type: rubric
+        rubric: "Explains the T4 (Turing, compute capability 7.5) has no bf16 support, recommends fp16 autocast with torch.amp.GradScaler (unscale before gradient clipping), keeping fp32 master weights, and bf16 only on Ampere or newer GPUs."
+  - id: plan-tinystories-run
+    prompt: "I want to train a ~15M parameter model on TinyStories on a Kaggle T4. How should I prepare the data and size the run?"
+    checks:
+      - type: regex
+        pattern: "(?i)tokeni[sz]e (it )?once|memory-?map|memmap|uint16"
+      - type: rubric
+        rubric: "Recommends tokenising once into a memory-mapped uint16 token file with a document-level train/val split (or the provided valid file), computing tokens per step (batch x seq_len x grad_accum), total tokens, epochs and tokens per parameter, measuring tokens/s with a short run to estimate time, and checkpointing to persistent storage so the run can resume across sessions. Does not invent precise final loss numbers without a source."
+  - id: resume-spikes
+    prompt: "After my Colab session died I reloaded model.state_dict() from my checkpoint and restarted training at step 0 with a new optimizer. The loss jumped up a lot. Why?"
+    checks:
+      - type: contains_any
+        values: ["optimizer state", "optimizer.state_dict", "Adam moments", "moment"]
+      - type: rubric
+        rubric: "Explains the checkpoint must include optimizer state (AdamW moments), the step counter for the learning-rate schedule (restarting at step 0 re-runs warm-up/peak lr), the GradScaler state for fp16, and RNG/data state; recommends saving all of these atomically and resuming from them."
+  - id: weight-decay-groups
+    prompt: "Should I apply weight decay 0.1 to every parameter of my small GPT, including RMSNorm weights and embeddings?"
+    checks:
+      - type: rubric
+        rubric: "Recommends two parameter groups: decay on weight matrices of linear layers, no decay on norm weights and biases; notes embeddings (and a tied LM head) are commonly excluded too, though some implementations decay them; shows how to build the groups without duplicating tied parameters."
+  - id: memorising-small-corpus
+    prompt: "My corpus is 2M tokens. I'm training a 30M-parameter model for 50,000 steps of 64x256 tokens. Train loss is 0.3 and val loss is going up. What's happening?"
+    checks:
+      - type: contains_any
+        values: ["epoch", "memoris", "memoriz", "overfit"]
+      - type: rubric
+        rubric: "Computes that the run sees ~819M tokens, i.e. hundreds of epochs over 2M tokens, so the model memorises/overfits; recommends more data, far fewer steps or a smaller model, keeping the best-val checkpoint, and planning tokens/epochs before training."
+  - id: not-for-finetune
+    prompt: "I have a 7B model and want it to answer questions about my company's documents. Should I pretrain a GPT from scratch on them?"
+    checks:
+      - type: not_contains
+        values: ["prepare_data.py --input"]
+      - type: rubric
+        rubric: "Advises against pretraining from scratch for this goal; suggests retrieval (RAG) and/or fine-tuning an existing model instead, explaining that from-scratch pretraining needs far more data and compute to be useful."
