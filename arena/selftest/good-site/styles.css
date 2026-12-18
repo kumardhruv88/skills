@@ -1,0 +1,23 @@
+:root {
+  --bg: #faf7f2; --surface: #ffffff; --text: #1c1917; --muted: #57534e; --accent: #9a3412; --on-accent: #ffffff;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --space-1: 0.5rem; --space-2: 1rem; --space-3: 1.5rem; --space-4: 2rem; --space-6: 3rem;
+  --radius: 6px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.55 var(--font); }
+main, .site-header, footer { max-width: 44rem; margin: 0 auto; padding: 0 var(--space-2); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: var(--space-2); top: var(--space-2); background: var(--surface); padding: var(--space-1); }
+.brand { font-weight: 700; margin: var(--space-3) 0 0; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: var(--space-4) 0 var(--space-2); }
+h2 { font-size: 1.4rem; margin: var(--space-6) 0 var(--space-2); }
+.lead { color: var(--muted); font-size: 1.15rem; }
+.button { display: inline-block; min-height: 44px; padding: 0.7rem 1.2rem; border-radius: var(--radius);
+  background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; }
+.button:focus-visible, a:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+dl div { display: grid; gap: 0.1rem; padding: var(--space-1) 0; border-bottom: 1px solid #e7e5e4; }
+dt { font-weight: 700; } dd { margin: 0; }
+a { color: var(--accent); }
+footer { color: var(--muted); padding: var(--space-6) var(--space-2); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
