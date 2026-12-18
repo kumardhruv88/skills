@@ -1,0 +1,14 @@
+{
+  "types": {
+    "research_result": {
+      "senders": ["researcher"],
+      "fields": {"summary": "str", "sources": "list", "confidence": "float"},
+      "max_str": 4000
+    },
+    "task_request": {
+      "senders": ["planner"],
+      "fields": {"task_id": "str", "action": "str", "params": "dict"},
+      "max_str": 500
+    }
+  }
+}

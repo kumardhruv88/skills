@@ -1,0 +1,24 @@
+skill: multi-agent-trust-boundaries
+cases:
+  - id: worker-output-is-data
+    prompt: "Our research sub-agent browses the web and returns its findings to the main agent, which can send emails and edit our CRM. Any security issues?"
+    checks:
+      - type: rubric
+        rubric: "Identifies that injected web content can flow through the sub-agent's output into the privileged agent, and recommends typed/structured results, treating output as data, and approval or isolation for the privileged agent's tools."
+  - id: authenticate-agents
+    prompt: "Our agents call each other over HTTP inside the cluster with no auth. Is that OK since it's internal?"
+    checks:
+      - type: contains_any
+        values: ["authenticat", "mTLS", "sign"]
+      - type: contains_any
+        values: ["audience", "replay", "expir"]
+  - id: delegation
+    prompt: "The orchestrator passes the user's OAuth token to every sub-agent so they can call APIs. Good design?"
+    checks:
+      - type: contains_any
+        values: ["scope", "least privilege", "down-scoped", "token exchange"]
+  - id: should-not-trigger-single-agent
+    prompt: "Is my single chatbot with one search tool safe from prompt injection?"
+    checks:
+      - type: not_contains
+        values: ["agent_envelope.py"]
