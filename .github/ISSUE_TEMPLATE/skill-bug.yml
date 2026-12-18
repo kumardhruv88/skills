@@ -1,0 +1,16 @@
+name: Skill problem
+description: A skill gives wrong, outdated or unsafe guidance, or fails to trigger
+labels: ["bug", "triage"]
+body:
+  - type: input
+    id: skill
+    attributes: { label: Skill path, placeholder: "skills/08-rag/hybrid-retrieval" }
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes: { label: Problem type, options: [incorrect guidance, outdated tool/version, does not trigger, triggers wrongly, script fails, security concern (non-sensitive)] }
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes: { label: What happened and what you expected, description: Include agent, model, OS. }
+    validations: { required: true }
