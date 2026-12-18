@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 17,
+  "count": 19,
   "skills": [
     {
       "name": "skill-authoring",
@@ -250,6 +250,69 @@
       "description": "Threat-model an LLM, RAG or agent application before building or shipping it. Maps data flows and trust boundaries, enumerates threats against OWASP LLM Top 10 2025, OWASP Agentic Top 10 2026 and MITRE ATLAS, rates them, and produces a THREAT_MODEL.md with owners and tests. Use when the user is designing or reviewing an AI feature, chatbot, copilot, RAG system or agent, asks \"is this secure?\", needs a security review or risk assessment of an AI system, or prepares for a launch, audit or pentest.",
       "files": 3,
       "sha256": "df7783b8edf8bacdba1223ef204c64cf5299f285d7e274776cdb08c8b323c161"
+    },
+    {
+      "name": "human-approval-gates",
+      "path": "skills/11-ai-security/human-approval-gates",
+      "domain": "11-ai-security",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "agents",
+        "approval",
+        "authorization",
+        "human-in-the-loop",
+        "security",
+        "tools"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM06"
+      ],
+      "owasp_agentic": [
+        "ASI02",
+        "ASI09"
+      ],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Add human-in-the-loop approval to agent actions that matter - risk-tiered tool policies (allow / ask / deny), hard argument limits (recipient domains, amount caps), taint tracking so pre-approvals stop applying after untrusted content is read, exact-argument approval prompts, deny-by-default on timeout, and an audit log. Includes a stdlib policy engine and example policy. Use when an agent can send messages, spend money, change data, run commands, push code or call external APIs, or when the user asks how to keep a human in the loop or stop an agent acting on its own.",
+      "files": 4,
+      "sha256": "72e6ccda570eb9441b9a0829dfc98a742e2313ccea20d69ccbecc25d8350862c"
+    },
+    {
+      "name": "indirect-injection-defense",
+      "path": "skills/11-ai-security/indirect-injection-defense",
+      "domain": "11-ai-security",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "agents",
+        "browsing",
+        "email",
+        "mcp",
+        "prompt-injection",
+        "rag",
+        "security"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM01"
+      ],
+      "owasp_agentic": [
+        "ASI01",
+        "ASI06"
+      ],
+      "atlas": [
+        "AML.T0051.001"
+      ],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Stop instructions hidden in content an AI system reads - web pages, emails, PDFs, tickets, PR comments, tool and MCP results, images, memory - from hijacking it. Sanitises untrusted input (hidden HTML, invisible Unicode, Markdown image exfiltration), marks it as data with provenance, quarantines processing so raw content never steers privileged steps, and tests every channel. Includes a stdlib sanitiser script. Use when an agent or RAG app browses the web, reads email or documents, summarises tickets or PRs, or when the model followed instructions found inside content.",
+      "files": 3,
+      "sha256": "25b3a416c95508b09ce165e2df54d7b08a22614dfdf3e0a01d1ad575d36f3b7e"
     },
     {
       "name": "llm-security-gateway",
