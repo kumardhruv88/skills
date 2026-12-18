@@ -1,0 +1,127 @@
+# Curated external skill sources (link index).
+# licence: SPDX id or "none"/"unclear". action: adapt (licence allows, attribution required) | link | exclude
+# checked: date licence/status last verified. Keep entries alphabetical within each section.
+
+general:
+  - repo: anthropics/skills
+    licence: per-skill (Apache-2.0 for frontend-design; check each)
+    action: adapt-selectively
+    notes: Canonical SKILL.md reference; skill-creator.
+    checked: 2026-12-18
+  - repo: obra/superpowers
+    licence: unclear
+    action: link
+    notes: SDLC methodology, out of scope; recommended companion.
+    checked: 2026-12-18
+  - repo: mattpocock/skills
+    licence: unclear
+    action: link
+    notes: Engineering workflow skills, out of scope; recommended companion.
+    checked: 2026-12-18
+
+ai-engineering:
+  - repo: Orchestra-Research/AI-Research-SKILLs
+    licence: unclear
+    action: link
+    notes: Library-centric AI research skills (vLLM, DeepSpeed, FSDP...). Complementary.
+    checked: 2026-12-18
+  - repo: huggingface/skills
+    licence: unclear
+    action: link
+    notes: HF ecosystem; some skills need paid HF Jobs / AWS.
+    checked: 2026-12-18
+  - repo: ai-evals-course/evals-skills
+    licence: unclear
+    action: link
+    notes: High-quality eval skills incl. evaluate-rag, validate-evaluator.
+    checked: 2026-12-18
+  - repo: BBuf/AI-Infra-Auto-Driven-SKILLS
+    licence: unclear
+    action: link
+    notes: LLM serving benchmarks, GPU traces.
+    checked: 2026-12-18
+  - repo: vllm-project/vllm-skills
+    licence: unclear
+    action: link
+    checked: 2026-12-18
+
+ai-security:
+  - repo: WaiperOK/ai-agent-security-skills
+    licence: unclear
+    action: link
+    checked: 2026-12-18
+  - repo: UnitOneAI/SecuritySkills
+    licence: unclear
+    action: link
+    checked: 2026-12-18
+  - repo: RedHatProductSecurity/prodsec-skills
+    licence: unclear
+    action: link
+    checked: 2026-12-18
+  - repo: trailofbits/skills
+    licence: unclear
+    action: link
+    notes: Security research and audit workflows.
+    checked: 2026-12-18
+
+frontend-design-3d:
+  - repo: nextlevelbuilder/ui-ux-pro-max-skill
+    licence: MIT
+    action: adapt
+    checked: 2026-12-18
+  - repo: Leonxlnx/taste-skill
+    licence: MIT
+    action: adapt
+    checked: 2026-12-18
+  - repo: CloudAI-X/threejs-skills
+    licence: MIT
+    action: adapt
+    checked: 2026-12-18
+  - repo: oil-oil/oil-ui
+    licence: MIT
+    action: adapt
+    checked: 2026-12-18
+  - repo: erkamyaman/unslop-anything
+    licence: MIT
+    action: adapt
+    checked: 2026-12-18
+  - repo: dickwu/apple-design-skill
+    licence: MIT
+    action: adapt
+    checked: 2026-12-18
+  - repo: nateherkai/scroll-craft
+    licence: MIT
+    action: adapt
+    checked: 2026-12-18
+  - repo: iart-ai/motion-skills
+    licence: MIT
+    action: adapt
+    checked: 2026-12-18
+  - repo: plugin87/ux-ui-agent-skills
+    licence: MIT
+    action: adapt
+    checked: 2026-12-18
+  - repo: kwakseongjae/oh-my-design
+    licence: MIT
+    action: adapt
+    notes: Design-system reference data.
+    checked: 2026-12-18
+  - repo: vercel-labs/agent-skills
+    licence: none found at repo root
+    action: link
+    notes: Re-check for per-skill licences before adapting.
+    checked: 2026-12-18
+  - repo: wilwaldon/Claude-Code-Frontend-Design-Toolkit
+    licence: none
+    action: link
+    checked: 2026-12-18
+  - repo: superdesigndev/superdesign-skill
+    licence: MIT
+    action: exclude
+    notes: Requires the external superdesign.dev service.
+    checked: 2026-12-18
+  - repo: edisonmbli/refactoring-ui-skill
+    licence: NOASSERTION
+    action: exclude
+    notes: Derived from a copyrighted book.
+    checked: 2026-12-18
