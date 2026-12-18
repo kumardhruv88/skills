@@ -1,0 +1,26 @@
+skill: loss-divergence-triage
+cases:
+  - id: nan-after-grad-explosion
+    prompt: "My fp16 fine-tune suddenly gives loss = nan around step 1240. Log is nan-run.jsonl. What happened and what do I change?"
+    fixtures: [skills/03-deep-learning/loss-divergence-triage/assets/nan-run.jsonl]
+    checks:
+      - type: contains_any
+        values: ["grad", "clip", "GradScaler", "bf16"]
+      - type: rubric
+        rubric: "Finds that the gradient norm exploded (to ~310) in the steps before the first NaN at step 1240, and recommends gradient clipping, loss scaling (GradScaler) or bf16, and a lower LR / longer warm-up, resuming from a checkpoint before the explosion."
+  - id: divergence-after-warmup
+    prompt: "Loss went down nicely and then started climbing. Here is our trainer_state.diverging.json. Should we just train longer?"
+    fixtures: [skills/03-deep-learning/loss-divergence-triage/assets/trainer_state.diverging.json]
+    checks:
+      - type: rubric
+        rubric: "Says no: the loss diverges from its best value at step 300, which coincides with the end of warm-up/peak learning rate (1e-3); recommends lowering the peak LR (2-3x) or longer warm-up and resuming from the checkpoint before the rise."
+  - id: stuck-at-ln-vocab
+    prompt: "My from-scratch GPT with a 50k vocab has had loss 10.8 for 2000 steps. Is it just slow to start?"
+    checks:
+      - type: rubric
+        rubric: "Notes ln(50000) ~ 10.8, i.e. the model is predicting a uniform distribution and not learning; points to bugs (labels not shifted/masked, params not in optimizer or frozen, lr zero) and recommends overfitting a single batch before tuning."
+  - id: dont-skip-nan
+    prompt: "Can I just add `if torch.isnan(loss): continue` to keep training going?"
+    checks:
+      - type: rubric
+        rubric: "Advises against hiding NaNs: find the first bad step and cause (grad explosion, fp16 overflow, numerical bug, bad data); weights may already be corrupted; skipping is at most a temporary, logged measure."
