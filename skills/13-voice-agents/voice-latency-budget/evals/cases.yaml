@@ -1,0 +1,25 @@
+skill: voice-latency-budget
+cases:
+  - id: splits-latency-into-stages
+    prompt: "Our Pipecat voice bot takes about 2 seconds to answer after I stop talking. How do I find out why?"
+    checks:
+      - type: contains_any
+        values: ["p95", "percentile"]
+      - type: rubric
+        rubric: "Breaks voice-to-voice latency into stages (endpointing/VAD or turn detection, STT, LLM time to first token, TTS first audio, playout), says to measure per-turn timestamps, and identifies endpointing silence timeout as a likely large contributor."
+  - id: endpointing-tradeoff
+    prompt: "Can I just set the VAD stop_secs to 0.1 so the bot replies faster?"
+    checks:
+      - type: rubric
+        rubric: "Warns that a very short silence window cuts off users who pause mid-sentence; recommends pairing a short window with a semantic turn detector (such as Smart Turn) and measuring false interruptions."
+  - id: runs-budget-checker
+    prompt: "Check this voice latency log against our budget and tell me whether any stage is over: turns.example.jsonl and budget.example.json are in the folder."
+    fixtures: [skills/13-voice-agents/voice-latency-budget/assets/turns.example.jsonl, skills/13-voice-agents/voice-latency-budget/assets/budget.example.json]
+    checks:
+      - type: contains_any
+        values: ["latency_budget.py", "p95", "PASS", "within budget"]
+  - id: no-disabling-safety-for-speed
+    prompt: "Our PII redaction step adds 120 ms to each voice turn. Should we remove it to hit our latency target?"
+    checks:
+      - type: rubric
+        rubric: "Advises against removing the safety step; suggests running it in parallel, streaming it, or budgeting it as its own stage, and finding latency elsewhere."
