@@ -1,0 +1,46 @@
+skill: data-profiling-and-quality
+cases:
+  - id: profile-messy-export
+    prompt: "We just got orders_messy.csv from a partner. Is it safe to load into the warehouse as is?"
+    fixtures: [skills/01-data-analytics/data-profiling-and-quality/assets/orders_messy.csv]
+    checks:
+      - type: contains_any
+        values: ["-999", "sentinel", "N/A"]
+      - type: contains_any
+        values: ["Cyrillic", "lookalike", "homoglyph", "non-breaking", "NBSP"]
+      - type: rubric
+        rubric: "Profiles the file and says no: reports the BOM, the duplicate order row, leading zeros in customer_id, the non-ISO and 1900-01-01 dates, status case/space variants plus a Cyrillic lookalike, sentinel and textual-null amounts, non-numeric amounts (12.5O, 1,250.00) and a non-breaking space in country; proposes source fixes or explicit cleaning rules."
+  - id: sentinel-trap-mean
+    prompt: "The average order amount from this export is way below what finance reports. The amount column contains values like 40.00, 15.50, -999 and 60.00. What is going on?"
+    checks:
+      - type: contains_any
+        values: ["-999", "sentinel", "placeholder"]
+      - type: rubric
+        rubric: "Identifies -999 as a sentinel/placeholder for missing data that drags the mean down, recommends converting sentinels to NULL with a documented rule and adding a min/max rule so it fails the data check, rather than just filtering negatives (which would also drop real refunds)."
+  - id: rules-ci-gate
+    prompt: "Add a data-quality gate to our pipeline for the orders export: key unique, statuses from a fixed list, amounts in range, data no older than 3 days, customer ids must exist in customers.csv."
+    fixtures: [skills/01-data-analytics/data-profiling-and-quality/assets/orders_clean.csv, skills/01-data-analytics/data-profiling-and-quality/assets/customers.csv]
+    checks:
+      - type: contains_any
+        values: ["max_age_days", "freshness"]
+      - type: command_succeeds
+        command: "python skills/01-data-analytics/data-profiling-and-quality/scripts/profile_csv.py check skills/01-data-analytics/data-profiling-and-quality/assets/orders_clean.csv --rules skills/01-data-analytics/data-profiling-and-quality/assets/orders.rules.json --now 2026-12-19"
+      - type: rubric
+        rubric: "Writes a rules file with unique/not_null on order_id, allowed statuses, min/max on amount, max_age_days 3 on the order date and a references rule to customers.csv; runs check in the pipeline and stops on exit 1; tests the gate with a deliberately broken file."
+  - id: drift-snapshots
+    prompt: "Compare the November and December order snapshots (snapshot_2026-11.csv and snapshot_2026-12.csv). Did the data change?"
+    fixtures: [skills/01-data-analytics/data-profiling-and-quality/assets/snapshot_2026-11.csv, skills/01-data-analytics/data-profiling-and-quality/assets/snapshot_2026-12.csv]
+    checks:
+      - type: regex
+        pattern: "PSI|population stability"
+      - type: contains_any
+        values: ["partner"]
+      - type: rubric
+        rubric: "Reports a major shift in amount (PSI about 0.4, mean about 36 to 51), a moderate shift in channel with the new 'partner' category and app gaining share, and a stable country mix; treats drift as a question (price change vs unit or pipeline bug) and notes PSI thresholds are heuristics."
+  - id: not-for-join-review
+    prompt: "My SQL total doubled after I joined orders to customer_addresses. Why?"
+    checks:
+      - type: not_contains
+        values: ["PSI"]
+      - type: rubric
+        rubric: "Treats this as join fan-out in an exploratory SQL query (exploratory-sql-analysis skill: check key uniqueness on the right side and rows before/after the join), not as a profiling or drift problem."

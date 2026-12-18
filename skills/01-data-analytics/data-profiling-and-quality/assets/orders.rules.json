@@ -1,0 +1,50 @@
+{
+  "description": "Orders export contract. Dates are ISO; amounts in EUR; refunds are negative.",
+  "row_count": {
+    "min": 10
+  },
+  "columns": {
+    "order_id": {
+      "not_null": true,
+      "unique": true,
+      "regex": "ORD-[0-9]{6}"
+    },
+    "customer_id": {
+      "not_null": true,
+      "regex": "[0-9]{5}",
+      "references": {
+        "file": "customers.csv",
+        "column": "customer_id"
+      }
+    },
+    "order_date": {
+      "not_null": true,
+      "type": "date",
+      "min_date": "2020-01-01",
+      "max_age_days": 3
+    },
+    "status": {
+      "not_null": true,
+      "allowed": [
+        "paid",
+        "refunded",
+        "cancelled"
+      ]
+    },
+    "amount": {
+      "not_null": true,
+      "type": "number",
+      "min": -500,
+      "max": 5000
+    },
+    "country": {
+      "allowed": [
+        "DE",
+        "FR",
+        "IN",
+        "US"
+      ],
+      "max_null_pct": 1
+    }
+  }
+}

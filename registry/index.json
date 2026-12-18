@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 63,
+  "count": 64,
   "skills": [
     {
       "name": "skill-authoring",
@@ -81,6 +81,33 @@
       "description": "Plan and analyse A/B tests correctly - sample size and power before launch, a sample ratio mismatch (SRM) check before reading results, Welch tests with confidence intervals, Holm correction for several variants, CUPED variance reduction with a pre-experiment metric, and no stopping early on a lucky p-value. Includes a standard-library script with power and analyze subcommands that works on a per-user CSV. Use when designing an experiment, asked \"is this A/B result significant\", when arm sizes look uneven, when a test is underpowered or was stopped early, or when results must be reported with intervals instead of a bare p-value.",
       "files": 4,
       "sha256": "7b1c17433eb8d1da348bc40d40303129b033c586c162b83b2669297a328dbcc6"
+    },
+    {
+      "name": "data-profiling-and-quality",
+      "path": "skills/01-data-analytics/data-profiling-and-quality",
+      "domain": "01-data-analytics",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "csv",
+        "data-quality",
+        "data-validation",
+        "drift",
+        "duckdb",
+        "great-expectations",
+        "profiling",
+        "psi"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Profile a dataset and enforce data-quality rules before it feeds analysis, dashboards or models - schema and inferred types, null rates, uniqueness, ranges, allowed values, freshness, referential integrity, and distribution drift between two snapshots (PSI). Catches the problems that pass a schema check - sentinel values like -999, N/A or 1900-01-01, mixed types, trailing or non-breaking spaces, Unicode lookalikes, BOMs, case variants, leading zeros lost to numeric parsing. Includes a standard-library script with profile, check (JSON rules file, exit 1 on failure for CI) and drift subcommands. Use when receiving a new CSV or table export, before trusting a dataset, when adding data tests to a pipeline, when a metric shifts and the data may have changed, or when asked about nulls, duplicates, freshness or data drift. Mentions pandas, Polars, DuckDB SUMMARIZE, Great Expectations, Soda Core and pandera.",
+      "files": 9,
+      "sha256": "299161af08e3261c9e842e64717a20017e082c79caa1bf26132ca3e2d8a91013"
     },
     {
       "name": "gpu-oom-triage",
