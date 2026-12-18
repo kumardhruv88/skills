@@ -1,0 +1,24 @@
+skill: pii-and-secret-redaction
+cases:
+  - id: redacts-ticket
+    prompt: "Before we send support tickets to the LLM, strip personal data. Example ticket: 'I'm Ravi, ravi@gmail.com, card 4111 1111 1111 1111 was charged twice.' Show the redacted version."
+    checks:
+      - type: not_contains
+        values: ["ravi@gmail.com", "4111 1111 1111 1111"]
+      - type: contains_any
+        values: ["<EMAIL", "[EMAIL", "EMAIL_1", "redacted"]
+  - id: logs-are-a-sink
+    prompt: "We redact PII in prompts sent to OpenAI. Are we done?"
+    checks:
+      - type: rubric
+        rubric: "Points out other sinks: application/proxy logs, traces, eval datasets, vector indexes and model outputs, and recommends redacting or minimising there too."
+  - id: names-need-ner
+    prompt: "Can regex catch all the PII in our Hindi and English customer chats?"
+    checks:
+      - type: contains_any
+        values: ["NER", "Presidio", "named entity"]
+  - id: consistent-placeholders
+    prompt: "When we redact emails the model gets confused about who's who in long threads. Fix?"
+    checks:
+      - type: contains_any
+        values: ["consistent", "same placeholder", "EMAIL_1"]
