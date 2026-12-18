@@ -1,0 +1,8 @@
+{
+  "tools": {
+    "search_tickets": {"scopes": ["tickets:read", "tickets:write"], "credential": "user", "access": "read"},
+    "reply_to_ticket": {"scopes": ["tickets:write"], "credential": "user", "approval": true},
+    "delete_customer": {"scopes": ["admin"], "credential": "service", "approval": false},
+    "fetch_url": {"scopes": [], "credential": "service"}
+  }
+}

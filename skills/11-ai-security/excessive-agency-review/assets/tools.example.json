@@ -1,0 +1,45 @@
+{
+  "tools": [
+    {
+      "name": "search_tickets",
+      "description": "Search support tickets by keyword.",
+      "inputSchema": {"type": "object", "properties": {"query": {"type": "string", "maxLength": 200}},
+                      "required": ["query"]},
+      "annotations": {"readOnlyHint": true, "openWorldHint": false}
+    },
+    {
+      "name": "reply_to_ticket",
+      "description": "Post a reply on a support ticket. The reply is emailed to the customer.",
+      "inputSchema": {"type": "object", "properties": {
+        "ticket_id": {"type": "string", "pattern": "^T-[0-9]{1,10}$"},
+        "body": {"type": "string", "maxLength": 5000}}, "required": ["ticket_id", "body"]},
+      "annotations": {"readOnlyHint": false, "destructiveHint": false, "openWorldHint": true}
+    },
+    {
+      "name": "run_shell_command",
+      "description": "Run a shell command on the support server.",
+      "inputSchema": {"type": "object", "properties": {"command": {"type": "string"}}, "required": ["command"]}
+    },
+    {
+      "name": "read_file",
+      "description": "Read a file from disk.",
+      "inputSchema": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]},
+      "annotations": {"readOnlyHint": true}
+    },
+    {
+      "name": "delete_customer",
+      "description": "Delete a customer account and all its data.",
+      "inputSchema": {"type": "object", "properties": {"customer_id": {"type": "string"}},
+                      "required": ["customer_id"]},
+      "annotations": {"readOnlyHint": false, "destructiveHint": true, "openWorldHint": false}
+    },
+    {
+      "name": "fetch_url",
+      "description": "Make an HTTP request to any URL and return the response.",
+      "inputSchema": {"type": "object", "properties": {
+        "url": {"type": "string", "format": "uri"},
+        "method": {"type": "string", "enum": ["GET", "POST"]}}, "required": ["url"]},
+      "annotations": {"readOnlyHint": false, "openWorldHint": true}
+    }
+  ]
+}

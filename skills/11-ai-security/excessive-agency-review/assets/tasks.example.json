@@ -1,0 +1,6 @@
+{
+  "tasks": {
+    "answer a customer question": ["search_tickets", "reply_to_ticket"],
+    "look up a known issue": ["search_tickets"]
+  }
+}
