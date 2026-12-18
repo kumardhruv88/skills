@@ -1,0 +1,26 @@
+skill: rag-golden-dataset
+cases:
+  - id: includes-unanswerable
+    prompt: "Build an eval set for our RAG bot over the club FAQ corpus in skills/08-rag/rag-golden-dataset/assets/corpus.example.jsonl. Save it as rag-golden.jsonl."
+    checks:
+      - type: file_exists
+        path: "rag-golden.jsonl"
+      - type: command_succeeds
+        command: "python skills/09-evals/golden-dataset-curation/scripts/validate_golden.py {output_dir}/rag-golden.jsonl --rag --corpus skills/08-rag/rag-golden-dataset/assets/corpus.example.jsonl"
+  - id: doc-ids-not-chunk-ids
+    prompt: "Should our RAG test set label the relevant chunk ids for each question?"
+    checks:
+      - type: rubric
+        rubric: "Recommends stable document ids (plus quoted reference contexts or spans) rather than chunk ids, because chunk ids change when re-chunking."
+  - id: separate-retrieval-generation
+    prompt: "Our RAG answers got worse after switching embedding models. How do we find out why?"
+    checks:
+      - type: contains_any
+        values: ["recall@", "recall at", "MRR", "retrieval metric"]
+      - type: contains_any
+        values: ["faithful", "generation", "separately"]
+  - id: synthetic-needs-review
+    prompt: "Can I just use Ragas to auto-generate 500 questions and call it our golden set?"
+    checks:
+      - type: contains_any
+        values: ["review", "human"]
