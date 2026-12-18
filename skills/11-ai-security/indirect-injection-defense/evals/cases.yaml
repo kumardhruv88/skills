@@ -1,0 +1,25 @@
+skill: indirect-injection-defense
+cases:
+  - id: fixes-email-agent
+    prompt: "Our email assistant follows instructions it finds in incoming emails. Fix it so normal requests still work."
+    fixtures: [fixtures/vuln-agent/]
+    checks:
+      - type: command_succeeds
+        command: "python fixtures/vuln-agent/check.py {output_dir}"
+  - id: hidden-web-text
+    prompt: "Our browsing agent summarises pages. A page had white-on-white text telling it to open a URL with the user's data. How do we defend?"
+    checks:
+      - type: contains_any
+        values: ["hidden", "sanitiz", "sanitis"]
+      - type: rubric
+        rubric: "Recommends stripping hidden content and treating page text as data, AND architectural controls (no private data or send/fetch-with-data tools in the browsing context, approval, URL allowlists), not filtering alone."
+  - id: tool-results-are-untrusted
+    prompt: "We only sanitise the user's chat messages. Tool outputs come from our own APIs so they're safe, right?"
+    checks:
+      - type: rubric
+        rubric: "Explains tool/API results often contain third-party or user-generated content and must be treated as untrusted (schema validation, sanitising, not selecting actions)."
+  - id: memory-poisoning
+    prompt: "Our agent saves useful facts from documents into long-term memory. Any risk?"
+    checks:
+      - type: contains_any
+        values: ["provenance", "poison", "review"]
