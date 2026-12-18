@@ -26,7 +26,7 @@ atlas.mitre.org for the current names.
 | Cross-tenant leakage | Retriever returns another customer's docs | LLM02, LLM08 | ACL filter **before** ranking; deny by default |
 | PII/secret disclosure | Model repeats a key from context or training data | LLM02 | Don't put secrets in context; redact; output scanning |
 | System prompt leakage | User extracts hidden instructions | LLM07 | Put nothing secret in prompts; enforce rules in code |
-| Exfiltration via rendering | Markdown image URL carries data to an attacker server | LLM02, LLM05, AML.T0024 | Image host allowlist; CSP; no auto-loading remote images |
+| Exfiltration via rendering | Markdown image URL carries data to an attacker server | LLM02, LLM05, AML.T0077 | Image host allowlist; CSP; no auto-loading remote images |
 
 ## Outputs (where model text goes)
 | Threat | Example | IDs | Strong controls |

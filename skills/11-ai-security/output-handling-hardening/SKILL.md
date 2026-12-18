@@ -11,7 +11,7 @@ metadata:
   tags: security,output-handling,xss,sql-injection,llm,rag,agents
   owasp-llm: LLM05,LLM02
   owasp-agentic: ASI05
-  atlas: AML.T0024
+  atlas: AML.T0077
   verified: "2026-12-18"
   version: "0.1.0"
 ---
