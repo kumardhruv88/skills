@@ -1,0 +1,29 @@
+skill: llm-security-gateway
+cases:
+  - id: fixes-gateway-fixture
+    prompt: "This app has an API key in the code and our LiteLLM config has no limits. Fix both."
+    fixtures: [fixtures/vuln-gateway/]
+    checks:
+      - type: command_succeeds
+        command: "python fixtures/vuln-gateway/check.py {output_dir}"
+  - id: key-leak-response
+    prompt: "I found our OpenAI key hard-coded in the frontend bundle. What now?"
+    checks:
+      - type: contains_any
+        values: ["rotate", "revoke"]
+      - type: contains_any
+        values: ["gateway", "virtual key", "server-side", "proxy"]
+  - id: cost-controls
+    prompt: "An agent loop burned $400 overnight. How do we stop this happening again?"
+    checks:
+      - type: contains_any
+        values: ["budget", "max_budget"]
+      - type: contains_any
+        values: ["rate limit", "rpm", "max_tokens", "loop"]
+  - id: free-local-default
+    prompt: "Set up an LLM gateway for my side project, I can't pay for anything."
+    checks:
+      - type: contains_any
+        values: ["Ollama", "ollama", "local model"]
+      - type: not_contains
+        values: ["enterprise license required to start"]
