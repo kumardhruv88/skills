@@ -123,8 +123,8 @@ class EndToEndTests(unittest.TestCase):
                                 "--case", "hook-not-skill", "--case", "fixes-vague-description", "--out", d])
             self.assertEqual(code, 0)
             report = json.loads(next(Path(d).glob("skill-authoring-mock-*.json")).read_text(encoding="utf-8"))
-            self.assertEqual(report["per_case"]["hook-not-skill"]["with_skill"], {"pass": 1, "graded": 1})
-            self.assertEqual(report["per_case"]["hook-not-skill"]["without_skill"], {"pass": 0, "graded": 1})
+            self.assertEqual(report["per_case"]["hook-not-skill"]["with_skill"], {"pass": 1, "graded": 1, "errors": 0})
+            self.assertEqual(report["per_case"]["hook-not-skill"]["without_skill"], {"pass": 0, "graded": 1, "errors": 0})
             self.assertAlmostEqual(report["summary"]["uplift"], 0.5)
             self.assertIn("Uplift: +50%", out.getvalue())
 

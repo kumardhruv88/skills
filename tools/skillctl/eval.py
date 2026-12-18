@@ -7,7 +7,11 @@ Adapters (how a "run" is produced):
             with-skill condition. Text-only: workspace checks (file_exists, command_succeeds) are skipped.
   command   any CLI agent (e.g. "claude -p {prompt}", "codex exec {prompt}", "gemini -p {prompt}") run in a
             fresh temp workspace containing the case fixtures; the skill is copied into --skills-subdir for
-            the with-skill condition. Workspace checks run against that workspace.
+            the with-skill condition. Workspace checks run against that workspace. Placeholders: {prompt}
+            (the prompt as one argument), {prompt_file} (path of a temp file holding the prompt), {workdir}.
+            --stdin sends the prompt on standard input instead. On Windows, npm-style .cmd/.bat shims cut
+            {prompt} at the first newline and let cmd.exe interpret & and |, so {prompt} is refused for them:
+            use {prompt_file} or --stdin.
 
 Check types (evals/cases.yaml): contains_any, not_contains, regex, file_exists, command_succeeds,
 json_schema (subset: type/required/properties/enum/items), rubric (graded by --judge-model via Ollama).
@@ -17,7 +21,8 @@ json_schema (subset: type/required/properties/enum/items), rubric (graded by --j
   python tools/skillctl/eval.py --skill prompt-injection-defense --adapter command \
       --command "claude -p {prompt}" --skills-subdir .claude/skills --runs 2
 
-Reports go to reports/evals/<skill>-<adapter>-<timestamp>.{json,md}.
+Reports go to reports/evals/<skill>-<adapter>-<timestamp>-<id>.{json,md}. Trials whose adapter raised are
+reported as errors, separately from pass/fail, and are excluded from pass rates (summary and per-case alike).
 Needs PyYAML to read cases.yaml (pip install pyyaml). Commands in cases.yaml are executed (command
 adapter / command_succeeds): only run evals from a checkout you trust.
 """
@@ -27,6 +32,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import re
 import shlex
 import shutil
@@ -35,6 +41,7 @@ import sys
 import tempfile
 import time
 import urllib.request
+import uuid
 from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
@@ -46,6 +53,11 @@ from common import REPO_ROOT, find_skill_dirs  # noqa: E402
 CHECK_TYPES = {"contains_any", "not_contains", "regex", "file_exists", "command_succeeds", "json_schema", "rubric"}
 WORKSPACE_CHECKS = {"file_exists", "command_succeeds"}
 CONDITIONS = ("with_skill", "without_skill")
+CASE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
+# Required keys per check type: key -> expected Python type (non-empty).
+CHECK_REQUIRED = {"contains_any": {"values": list}, "not_contains": {"values": list}, "regex": {"pattern": str},
+                  "file_exists": {"path": str}, "command_succeeds": {"command": str}, "rubric": {"rubric": str},
+                  "json_schema": {"schema": dict}}
 
 
 # ---------------------------------------------------------------- loading
@@ -55,7 +67,10 @@ def load_cases(skill_dir: Path) -> dict:
         import yaml  # type: ignore
     except ImportError as e:
         raise RuntimeError("PyYAML is required to read evals/cases.yaml: pip install pyyaml") from e
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except yaml.YAMLError as e:
+        raise ValueError(f"{path}: invalid YAML: {e}") from e
     if not isinstance(data, dict) or not isinstance(data.get("cases"), list):
         raise ValueError(f"{path}: expected a mapping with a 'cases' list")
     return data
@@ -74,6 +89,8 @@ def validate_cases(data: dict, skill_name: str) -> List[str]:
         cid = case.get("id")
         if not cid or cid in seen:
             errs.append(f"{where}: missing or duplicate id")
+        elif not isinstance(cid, str) or not CASE_ID_RE.match(cid):
+            errs.append(f"{where}: id must match {CASE_ID_RE.pattern} (lowercase, no spaces or path separators)")
         seen.add(cid)
         if not str(case.get("prompt", "")).strip():
             errs.append(f"{where}: missing prompt")
@@ -88,21 +105,16 @@ def validate_cases(data: dict, skill_name: str) -> List[str]:
             t = c.get("type") if isinstance(c, dict) else None
             if t not in CHECK_TYPES:
                 errs.append(f"{where}: unknown check type {t!r}")
-            elif t in ("contains_any", "not_contains") and not isinstance(c.get("values"), list):
-                errs.append(f"{where}: {t} needs a 'values' list")
-            elif t == "regex":
+                continue
+            for key, typ in CHECK_REQUIRED.get(t, {}).items():
+                v = c.get(key)
+                if not isinstance(v, typ) or not (v.strip() if isinstance(v, str) else v):
+                    errs.append(f"{where}: {t} needs a non-empty {typ.__name__} {key!r}")
+            if t == "regex" and isinstance(c.get("pattern"), str) and c["pattern"].strip():
                 try:
-                    re.compile(c.get("pattern", ""))
+                    re.compile(c["pattern"])
                 except re.error as e:
                     errs.append(f"{where}: bad regex: {e}")
-            elif t == "file_exists" and not c.get("path"):
-                errs.append(f"{where}: file_exists needs 'path'")
-            elif t == "command_succeeds" and not c.get("command"):
-                errs.append(f"{where}: command_succeeds needs 'command'")
-            elif t == "rubric" and not c.get("rubric"):
-                errs.append(f"{where}: rubric needs 'rubric' text")
-            elif t == "json_schema" and not isinstance(c.get("schema"), dict):
-                errs.append(f"{where}: json_schema needs a 'schema' mapping")
     return errs
 
 
@@ -129,13 +141,76 @@ def _json_ok(value, schema) -> bool:
     return True
 
 
+FENCE_RE = re.compile(r"```([^\n`]*)\n?(.*?)```", re.S)
+
+
+def _decode_first(candidate: str, max_tries: int = 200):
+    """Decode the first JSON object/array in candidate, trying each '{' or '[' in turn."""
+    dec = json.JSONDecoder()
+    for n, m in enumerate(re.finditer(r"[\[{]", candidate)):
+        if n >= max_tries:
+            break
+        try:
+            return dec.raw_decode(candidate[m.start():])[0]
+        except ValueError:
+            continue
+    raise ValueError("no JSON found")
+
+
 def _extract_json(text: str):
-    m = re.search(r"```(?:json)?\s*(.+?)```", text, re.S)
-    candidate = m.group(1) if m else text
-    start = min([i for i in (candidate.find("{"), candidate.find("[")) if i >= 0], default=-1)
-    if start < 0:
-        raise ValueError("no JSON found")
-    return json.JSONDecoder().raw_decode(candidate[start:])[0]
+    """JSON from a response: ```json fences first, then any fence, then the raw text. First that parses wins."""
+    fences = FENCE_RE.findall(text)
+    candidates = ([body for lang, body in fences if lang.strip().lower() == "json"] +
+                  [body for lang, body in fences if lang.strip().lower() != "json"] + [text])
+    for c in candidates:
+        try:
+            return _decode_first(c)
+        except ValueError:
+            continue
+    raise ValueError("no JSON found")
+
+
+# ---------------------------------------------------------------- processes
+def _kill_tree(proc: subprocess.Popen) -> None:
+    """Kill a process and everything it started (it runs in its own session / process group)."""
+    try:
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(proc.pid)], capture_output=True, timeout=30)
+        else:
+            os.killpg(proc.pid, 9)  # SIGKILL to the whole group
+    except (OSError, subprocess.SubprocessError):
+        pass
+    try:
+        proc.kill()
+    except OSError:
+        pass
+
+
+def run_process(cmd: List[str], cwd: Path, timeout: int, input_text: Optional[str] = None):
+    """Run cmd, decoding output as UTF-8 (undecodable bytes replaced). On timeout the whole process tree is
+    killed and subprocess.TimeoutExpired is raised. Returns (returncode, stdout, stderr)."""
+    kw = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {"start_new_session": True}
+    proc = subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.PIPE if input_text is not None else subprocess.DEVNULL,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8",
+                            errors="replace", **kw)
+    try:
+        out, err = proc.communicate(input_text, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        _kill_tree(proc)
+        try:
+            out, err = proc.communicate(timeout=10)
+        except subprocess.TimeoutExpired:
+            out, err = "", ""
+        raise subprocess.TimeoutExpired(cmd, timeout, output=out, stderr=err) from None
+    return proc.returncode, out or "", err or ""
+
+
+def split_command(command: str) -> List[str]:
+    """shlex.split that keeps Windows backslash paths: non-POSIX mode on Windows, then strip outer quotes."""
+    if os.name != "nt":
+        return shlex.split(command)
+    parts = shlex.split(command, posix=False)
+    return [p[1:-1] if len(p) >= 2 and p[0] == p[-1] and p[0] in "\"'" else p for p in parts]
 
 
 def run_check(check: dict, output: str, workdir: Optional[Path], judge: Optional[Callable[[str, str], Optional[bool]]],
@@ -157,13 +232,13 @@ def run_check(check: dict, output: str, workdir: Optional[Path], judge: Optional
         ok = (workdir / check["path"]).exists()
         return {"type": t, "status": "pass" if ok else "fail", "detail": check["path"]}
     if t == "command_succeeds":
-        cmd = [part.replace("{output_dir}", str(workdir)) for part in shlex.split(check["command"])]
+        cmd = [part.replace("{output_dir}", str(workdir)) for part in split_command(check["command"])]
         if cmd and cmd[0] in ("python", "python3"):
             cmd[0] = sys.executable
         try:
-            r = subprocess.run(cmd, cwd=REPO_ROOT, capture_output=True, text=True, timeout=timeout)
-            tail = (r.stdout + r.stderr).strip().splitlines()[-1:] or [""]
-            return {"type": t, "status": "pass" if r.returncode == 0 else "fail", "detail": f"exit {r.returncode}: {tail[0][:200]}"}
+            rc, out, err = run_process(cmd, REPO_ROOT, timeout)
+            tail = (out + err).strip().splitlines()[-1:] or [""]
+            return {"type": t, "status": "pass" if rc == 0 else "fail", "detail": f"exit {rc}: {tail[0][:200]}"}
         except (OSError, subprocess.TimeoutExpired) as e:
             return {"type": t, "status": "fail", "detail": f"{type(e).__name__}: {e}"}
     if t == "json_schema":
@@ -265,17 +340,22 @@ def fixture_listing(case: dict, max_file: int = 20000, max_total: int = 60000) -
 
 
 def prepare_workspace(case: dict, skill_dir: Path, condition: str, skills_subdir: str) -> Path:
-    work = Path(tempfile.mkdtemp(prefix=f"aiforge-eval-{case['id']}-"))
-    for f in case.get("fixtures") or []:
-        src = REPO_ROOT / f
-        if src.is_dir():
-            shutil.copytree(src, work, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__"))
-        elif src.is_file():
-            shutil.copy2(src, work / src.name)
-    materialize_tree(work)
-    if condition == "with_skill":
-        (work / skills_subdir).mkdir(parents=True, exist_ok=True)
-        copy_skill(skill_dir, work / skills_subdir)
+    safe_id = re.sub(r"[^A-Za-z0-9._-]", "_", str(case["id"]))[:40]
+    work = Path(tempfile.mkdtemp(prefix=f"aiforge-eval-{safe_id}-"))
+    try:
+        for f in case.get("fixtures") or []:
+            src = REPO_ROOT / f
+            if src.is_dir():
+                shutil.copytree(src, work, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__"))
+            elif src.is_file():
+                shutil.copy2(src, work / src.name)
+        materialize_tree(work)
+        if condition == "with_skill":
+            (work / skills_subdir).mkdir(parents=True, exist_ok=True)
+            copy_skill(skill_dir, work / skills_subdir)
+    except BaseException:
+        shutil.rmtree(work, ignore_errors=True)
+        raise
     return work
 
 
@@ -290,12 +370,15 @@ def wilson(k: int, n: int, z: float = 1.96):
 
 
 def summarise(trials: List[dict]) -> dict:
+    """Pass rates over graded (pass/fail) trials. Errored trials (adapter raised) are counted in "errors" and
+    excluded from the rate, exactly as in per_case."""
     out = {}
     for cond in CONDITIONS:
-        graded = [t for t in trials if t["condition"] == cond and t["status"] != "skipped"]
+        graded = [t for t in trials if t["condition"] == cond and t["status"] in ("pass", "fail")]
         k = sum(t["status"] == "pass" for t in graded)
-        out[cond] = {"passed": k, "graded": len(graded), "rate": k / len(graded) if graded else None,
-                     "ci95": wilson(k, len(graded))}
+        errors = sum(t["condition"] == cond and t["status"] == "error" for t in trials)
+        out[cond] = {"passed": k, "graded": len(graded), "errors": errors,
+                     "rate": k / len(graded) if graded else None, "ci95": wilson(k, len(graded))}
     a, b = out["with_skill"]["rate"], out["without_skill"]["rate"]
     out["uplift"] = None if a is None or b is None else a - b
     return out
@@ -324,12 +407,13 @@ def run_eval(skill_dir: Path, data: dict, produce: Callable[[dict, str, int], tu
                     shutil.rmtree(workdir, ignore_errors=True)
     per_case: Dict[str, dict] = {}
     for t in trials:
-        pc = per_case.setdefault(t["case"], {c: {"pass": 0, "graded": 0} for c in conditions})
+        pc = per_case.setdefault(t["case"], {c: {"pass": 0, "graded": 0, "errors": 0} for c in conditions})
         if t["status"] in ("pass", "fail"):
             pc[t["condition"]]["graded"] += 1
             pc[t["condition"]]["pass"] += t["status"] == "pass"
-    summary = summarise([t for t in trials if t["status"] != "error"] +
-                        [dict(t, status="fail") for t in trials if t["status"] == "error"])
+        elif t["status"] == "error":
+            pc[t["condition"]]["errors"] += 1
+    summary = summarise(trials)
     return {"skill": skill_dir.name, "runs": runs, "summary": summary, "per_case": per_case, "trials": trials}
 
 
@@ -350,12 +434,61 @@ def markdown(report: dict, meta: dict) -> str:
              f"| With skill | {fmt('with_skill')} |", f"| Without skill | {fmt('without_skill')} |", "",
              f"**Uplift: {'n/a' if up is None else f'{up:+.0%}'}**", "", "| Case | With | Without |", "|---|---|---|"]
     for cid, pc in report["per_case"].items():
-        cells = [f"{pc[c]['pass']}/{pc[c]['graded']}" if c in pc and pc[c]["graded"] else "skipped" for c in CONDITIONS]
+        cells = []
+        for c in CONDITIONS:
+            d = pc.get(c, {})
+            cell = f"{d['pass']}/{d['graded']}" if d.get("graded") else ("" if d.get("errors") else "skipped")
+            if d.get("errors"):
+                cell = (cell + " + " if cell else "") + f"{d['errors']} error(s)"
+            cells.append(cell)
         lines.append(f"| `{cid}` | {cells[0]} | {cells[1]} |")
     errors = [t for t in report["trials"] if t["error"]]
     if errors:
-        lines += ["", f"{len(errors)} trial(s) errored, e.g. `{errors[0]['error'][:150]}` (counted as fails)."]
+        lines += ["", f"{len(errors)} trial(s) errored, e.g. `{errors[0]['error'][:150]}` "
+                      "(reported separately and excluded from pass rates)."]
     return "\n".join(lines) + "\n"
+
+
+def make_command_producer(command: Optional[str], use_stdin: bool, skill_dir: Path, skills_subdir: str,
+                          timeout: int, keep: bool):
+    """Build the command adapter's produce(case, cond, run). Returns None if the template has no way to pass
+    the prompt. Raises ValueError for templates that would mangle the prompt on this platform."""
+    if not command or not (use_stdin or "{prompt}" in command or "{prompt_file}" in command):
+        return None
+    template = split_command(command)
+    if not template:
+        return None
+    exe = shutil.which(template[0]) or template[0]
+    uses_prompt = any("{prompt}" in p for p in template)
+    if os.name == "nt" and uses_prompt and Path(exe).suffix.lower() in (".cmd", ".bat"):
+        raise ValueError(f"{exe} is a .cmd/.bat shim: cmd.exe cuts {{prompt}} at the first newline and "
+                         "interprets & | < >. Use {prompt_file} (e.g. a flag that reads the prompt from a file) "
+                         "or --stdin instead of {prompt}.")
+
+    def produce(case, cond, _r):
+        work = prepare_workspace(case, skill_dir, cond, skills_subdir)
+        prompt_file = None
+        try:
+            if any("{prompt_file}" in p for p in template):
+                fd, name = tempfile.mkstemp(prefix="aiforge-prompt-", suffix=".txt")
+                with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
+                    fh.write(case["prompt"])
+                prompt_file = Path(name)
+            cmd = [p.replace("{prompt_file}", str(prompt_file or "")).replace("{prompt}", case["prompt"])
+                   .replace("{workdir}", str(work)) for p in template]
+            rc, out, err = run_process([exe, *cmd[1:]], work, timeout, case["prompt"] if use_stdin else None)
+            return out + ("\n" + err if rc else ""), work
+        except BaseException:
+            if not keep:
+                shutil.rmtree(work, ignore_errors=True)
+            raise
+        finally:
+            if prompt_file is not None:
+                try:
+                    prompt_file.unlink()
+                except OSError:
+                    pass
+    return produce
 
 
 def find_skill(name: str) -> Path:
@@ -375,7 +508,9 @@ def main(argv=None) -> int:
     ap.add_argument("--judge-model", help="ollama model that grades rubric checks (omit to skip rubric checks)")
     ap.add_argument("--ollama-url", default="http://localhost:11434")
     ap.add_argument("--responses", help="mock adapter: JSON {case_id: text | {with_skill, without_skill}}")
-    ap.add_argument("--command", help='command adapter template, e.g. "claude -p {prompt}"')
+    ap.add_argument("--command", help='command adapter template, e.g. "claude -p {prompt}"; placeholders: '
+                    '{prompt}, {prompt_file}, {workdir}')
+    ap.add_argument("--stdin", action="store_true", help="command adapter: send the prompt on standard input")
     ap.add_argument("--skills-subdir", default=".claude/skills", help="where the command adapter installs the skill")
     ap.add_argument("--timeout", type=int, default=900)
     ap.add_argument("--runs", type=int, default=1)
@@ -392,7 +527,10 @@ def main(argv=None) -> int:
                 if not (d / "evals" / "cases.yaml").exists():
                     continue
                 total += 1
-                errs = validate_cases(load_cases(d), d.name)
+                try:
+                    errs = validate_cases(load_cases(d), d.name)
+                except (ValueError, OSError) as e:  # bad YAML / encoding: report it and keep going
+                    errs = [str(e)]
                 bad += bool(errs)
                 print(f"[{'FAIL' if errs else 'ok  '}] {d.relative_to(REPO_ROOT).as_posix()}")
                 for e in errs:
@@ -428,17 +566,11 @@ def main(argv=None) -> int:
                        [{"role": "user", "content": prompt}]
                 return ollama_chat(a.ollama_url, a.model, msgs, seed=r, timeout=a.timeout), None
         else:
-            if not a.command or "{prompt}" not in a.command:
-                ap.error('--command must contain {prompt}, e.g. "claude -p {prompt}"')
-            template = shlex.split(a.command)
-
-            def produce(case, cond, _r):
-                work = prepare_workspace(case, skill_dir, cond, a.skills_subdir)
-                cmd = [p.replace("{prompt}", case["prompt"]).replace("{workdir}", str(work)) for p in template]
-                exe = shutil.which(cmd[0]) or cmd[0]
-                r = subprocess.run([exe, *cmd[1:]], cwd=work, capture_output=True, text=True,
-                                   encoding="utf-8", errors="replace", timeout=a.timeout)
-                return r.stdout + ("\n" + r.stderr if r.returncode else ""), work
+            produce = make_command_producer(a.command, a.stdin, skill_dir, a.skills_subdir, a.timeout,
+                                            a.keep_workspaces)
+            if produce is None:
+                ap.error('--command must contain {prompt} or {prompt_file} (or pass --stdin), '
+                         'e.g. "claude -p {prompt}"')
 
         report = run_eval(skill_dir, data, produce, a.runs, judge, conditions, a.case, a.keep_workspaces)
     except (OSError, ValueError, RuntimeError) as e:
@@ -446,12 +578,13 @@ def main(argv=None) -> int:
         return 2
 
     stamp = time.strftime("%Y%m%d-%H%M%S")
+    run_id = uuid.uuid4().hex[:6]  # two runs in the same second must not overwrite each other's report
     meta = {"adapter": a.adapter, "model": a.model if a.adapter == "ollama" else (a.command or None),
             "judge_model": a.judge_model, "timestamp": stamp}
     report["meta"] = meta
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    base = out / f"{skill_dir.name}-{a.adapter}-{stamp}"
+    base = out / f"{skill_dir.name}-{a.adapter}-{stamp}-{run_id}"
     base.with_suffix(".json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     md = markdown(report, meta)
     base.with_suffix(".md").write_text(md, encoding="utf-8")
