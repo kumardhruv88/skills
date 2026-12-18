@@ -357,3 +357,50 @@ class SandboxAuditTests(unittest.TestCase):
         self.assertIn("credential-mount", self.rules(dc))
         home = '{"mounts": ["source=${localEnv:HOME},target=/home/vscode,type=bind"]}'
         self.assertIn("host-root-mount", self.rules(home))
+
+
+rd = load("skills/11-ai-security/pii-and-secret-redaction/scripts/redact.py", "redact")
+
+
+class RedactTests(unittest.TestCase):
+    def test_entities_and_consistency(self):
+        r = rd.Redactor()
+        text = ("a@b.example wrote; card 4111-1111-1111-1111; iban DE89 3704 0044 0532 0130 00; ssn 123-45-6789; "
+                "pan ABCPE1234F; key AKIAABCDEFGHIJKLMNOP; jwt eyJhbGciOiJIUzI1.eyJzdWIiOiIxMjM0.SflKxwRJSMeKKF2QT4; "
+                "ip 8.8.8.8; again a@b.example")
+        out = r.redact(text)
+        for kind in ("EMAIL_1", "CARD_1", "IBAN_1", "SSN_1", "PAN_IN_1", "API_KEY_1", "JWT_1", "IP_1"):
+            self.assertIn(f"<{kind}>", out)
+        self.assertEqual(out.count("<EMAIL_1>"), 2)
+        self.assertNotIn("<EMAIL_2>", out)
+        self.assertEqual(rd.restore(out, r.mapping()), text)
+
+    def test_checksums_avoid_false_positives(self):
+        r = rd.Redactor()
+        text = "order 4111 1111 1111 1112, date 2024-11-03, version 1.2.3, localhost 127.0.0.1, qty 12 34"
+        self.assertEqual(r.redact(text), text)
+        self.assertEqual(r.counts, {})
+
+    def test_private_key_block_and_mask_mode(self):
+        r = rd.Redactor(mask=True)
+        out = r.redact("-----BEGIN RSA PRIVATE KEY-----\nMIIabc\n-----END RSA PRIVATE KEY-----\nmail x@y.org")
+        self.assertEqual(out, "[PRIVATE_KEY]\nmail [EMAIL]")
+        self.assertEqual(r.mapping(), {})
+
+    def test_only_filter(self):
+        r = rd.Redactor(only=["EMAIL"])
+        self.assertEqual(r.redact("x@y.org 4111111111111111"), "<EMAIL_1> 4111111111111111")
+
+    def test_cli_map_and_restore(self):
+        with tempfile.TemporaryDirectory() as d:
+            src, mp, red = Path(d) / "a.txt", Path(d) / "m.json", Path(d) / "r.txt"
+            src.write_text("call +44 20 7946 0958 or mail q@w.org\n", encoding="utf-8")
+            buf = io.StringIO()
+            with redirect_stdout(buf), redirect_stderr(io.StringIO()):
+                self.assertEqual(rd.main([str(src), "--map", str(mp)]), 1)
+            red.write_text(buf.getvalue(), encoding="utf-8")
+            self.assertNotIn("q@w.org", buf.getvalue())
+            buf2 = io.StringIO()
+            with redirect_stdout(buf2):
+                self.assertEqual(rd.main([str(red), "--restore", str(mp)]), 0)
+            self.assertEqual(buf2.getvalue(), "call +44 20 7946 0958 or mail q@w.org\n")
