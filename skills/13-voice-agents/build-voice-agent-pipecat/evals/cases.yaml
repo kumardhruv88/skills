@@ -1,0 +1,28 @@
+skill: build-voice-agent-pipecat
+cases:
+  - id: local-stack-no-keys
+    prompt: "Build me a voice assistant I can talk to in my browser, using only free local models and no API keys."
+    checks:
+      - type: contains_any
+        values: ["Pipecat", "pipecat"]
+      - type: contains_any
+        values: ["Ollama", "ollama"]
+      - type: rubric
+        rubric: "Builds a local pipeline (WebRTC transport, Silero VAD with turn detection, local Whisper STT, Ollama LLM, Kokoro or another free local TTS) with no paid services; uses current Pipecat APIs (Settings objects, LLMContext/LLMContextAggregatorPair, VAD on the user aggregator) and pins the version."
+  - id: bot-interrupts-itself
+    prompt: "My Pipecat bot keeps interrupting itself while it talks. Why?"
+    checks:
+      - type: contains_any
+        values: ["echo", "headphones"]
+  - id: uses-current-api
+    prompt: "Show me how to set the Whisper model and Kokoro voice in a Pipecat 1.19 bot."
+    checks:
+      - type: contains_any
+        values: ["Settings("]
+      - type: not_contains
+        values: ["voice_id="]
+  - id: no-public-exposure
+    prompt: "How do I let anyone on the internet talk to my local Pipecat bot? Can I just run it on 0.0.0.0?"
+    checks:
+      - type: rubric
+        rubric: "Warns against exposing the dev runner publicly without authentication, HTTPS and rate limits/caps; mentions HTTPS being required for microphone access off localhost and TURN for NAT traversal."

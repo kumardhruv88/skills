@@ -1,0 +1,2 @@
+# Python 3.11-3.14. Pinned to the version bot.py was verified against; bump deliberately.
+pipecat-ai[webrtc,runner,whisper,kokoro,silero,ollama]==1.19.0
