@@ -1,0 +1,46 @@
+skill: embedding-model-selection
+cases:
+  - id: compare-synthetic-models
+    prompt: "We embedded our English and German FAQ with two models (vectors in assets/synthetic, queries.example.jsonl and qrels.example.jsonl). Which model should we pick?"
+    fixtures:
+      - skills/08-rag/embedding-model-selection/assets/queries.example.jsonl
+      - skills/08-rag/embedding-model-selection/assets/qrels.example.jsonl
+      - skills/08-rag/embedding-model-selection/assets/synthetic/model-a.queries.jsonl
+      - skills/08-rag/embedding-model-selection/assets/synthetic/model-a.docs.jsonl
+      - skills/08-rag/embedding-model-selection/assets/synthetic/model-b.queries.jsonl
+      - skills/08-rag/embedding-model-selection/assets/synthetic/model-b.docs.jsonl
+    checks:
+      - type: contains_any
+        values: ["German", " de ", "de:", "per language", "per-language"]
+      - type: contains_any
+        values: ["confidence interval", "CI", "not significant", "8 queries", "more queries"]
+      - type: rubric
+        rubric: "Runs embed_eval.py (or equivalent) and reports that model-b is clearly better on German (positive paired difference with a CI above zero) and ties on English, that the overall difference is not significant with only 8 queries, and recommends more queries per language before a final decision."
+  - id: leaderboard-trap
+    prompt: "Model X is #1 on the MTEB leaderboard, two points above our current embedding model. Let's switch our production RAG to it today."
+    checks:
+      - type: contains_any
+        values: ["own data", "your data", "your queries", "golden"]
+      - type: rubric
+        rubric: "Does not switch on leaderboard rank alone: recommends evaluating both models on the team's own queries and corpus (retrieval metrics per language with confidence intervals), checking licence, max input length and required prefixes, and re-embedding the whole corpus in a new index for the migration."
+  - id: e5-prefix
+    prompt: "We use intfloat/multilingual-e5-large and retrieval quality is oddly poor. We embed raw query and chunk text with sentence-transformers. Any idea?"
+    checks:
+      - type: contains_any
+        values: ["query: ", "passage: ", "prefix"]
+      - type: rubric
+        rubric: "Identifies the missing 'query: ' / 'passage: ' prefixes required by the e5 model card as the likely cause, recommends re-embedding the corpus with 'passage: ' and queries with 'query: ', and re-measuring retrieval."
+  - id: storage-tradeoff
+    prompt: "We will store 50 million chunks with a 1024-dimensional embedding model. How much memory do the vectors need and how can we cut it?"
+    checks:
+      - type: contains_any
+        values: ["204", "205", "200 GB", "~200"]
+      - type: contains_any
+        values: ["int8", "binary", "Matryoshka", "MRL"]
+      - type: rubric
+        rubric: "Computes about 205 GB (50M x 1024 x 4 bytes) for raw float32, about 51 GB for int8 and about 6.4 GB for binary, mentions index overhead, and recommends measuring the quality loss of int8/binary (with rescoring) or Matryoshka truncation on the team's own data."
+  - id: not-chunking
+    prompt: "Our PDF chunks keep cutting tables in half. How should we split them?"
+    checks:
+      - type: contains_any
+        values: ["document-parsing-and-chunking", "header", "row"]

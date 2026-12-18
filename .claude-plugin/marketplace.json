@@ -10,7 +10,7 @@
     {
       "name": "aiforge",
       "source": "./",
-      "description": "All 84 AIFORGE AI engineering skills in one plugin.",
+      "description": "All 86 AIFORGE AI engineering skills in one plugin.",
       "category": "development",
       "skills": [
         "./skills/00-meta/",
@@ -105,7 +105,7 @@
     {
       "name": "aiforge-rag",
       "source": "./skills/08-rag/",
-      "description": "Retrieval, golden datasets, RAG evaluation and access control. (5 skills: hybrid-retrieval, rag-access-control, rag-evaluation, rag-failure-triage, rag-golden-dataset)",
+      "description": "Retrieval, golden datasets, RAG evaluation and access control. (7 skills: document-parsing-and-chunking, embedding-model-selection, hybrid-retrieval, rag-access-control, rag-evaluation, rag-failure-triage, rag-golden-dataset)",
       "category": "development",
       "skills": [
         "./"

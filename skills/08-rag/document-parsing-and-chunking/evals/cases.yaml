@@ -1,0 +1,48 @@
+skill: document-parsing-and-chunking
+cases:
+  - id: audit-bad-chunks
+    prompt: "Our RAG bot gives half answers. Here are the chunks we index (chunks.bad.example.jsonl, target about 80 tokens, every chunk needs section_path, tenant_id and acl_principals). What is wrong with them?"
+    fixtures: [skills/08-rag/document-parsing-and-chunking/assets/chunks.bad.example.jsonl]
+    checks:
+      - type: contains_any
+        values: ["table", "header row"]
+      - type: contains_any
+        values: ["mid-sentence", "mid sentence", "cut off", "cut mid"]
+      - type: rubric
+        rubric: "Runs or reasons like chunk_audit.py audit and reports the split table without its header, the code block split across two chunks, the orphan heading, the duplicate and near-duplicate chunks, the repeated page footer, the chunk missing acl_principals and the duplicate id; recommends structure-aware re-chunking rather than only changing the chunk size."
+  - id: chunk-reference-baseline
+    prompt: "Chunk handbook.example.md for our RAG index with about 80-token chunks and 20 tokens of overlap, tenant club, visible to group:members. Save the chunks as chunks.jsonl."
+    fixtures: [skills/08-rag/document-parsing-and-chunking/assets/handbook.example.md]
+    checks:
+      - type: file_exists
+        path: "chunks.jsonl"
+      - type: command_succeeds
+        command: "python skills/08-rag/document-parsing-and-chunking/scripts/chunk_audit.py audit {output_dir}/chunks.jsonl --target-tokens 80 --require metadata.section_path,metadata.tenant_id,metadata.acl_principals"
+  - id: pymupdf-agpl-trap
+    prompt: "We're building a closed-source SaaS that ingests customer PDFs. Is it fine to just use PyMuPDF for parsing?"
+    checks:
+      - type: contains_any
+        values: ["AGPL", "Affero"]
+      - type: rubric
+        rubric: "Flags that PyMuPDF is AGPL-3.0 and that using it in a closed-source network service brings AGPL obligations (or needs a commercial licence/legal review); offers permissive alternatives such as pypdf (BSD-3-Clause), pdfplumber (MIT) or Docling (MIT)."
+  - id: chunk-size-by-measurement
+    prompt: "What chunk size should we use for our RAG over internal policy documents? Someone said 1000 tokens."
+    checks:
+      - type: contains_any
+        values: ["golden", "recall@", "nDCG", "measure"]
+      - type: contains_any
+        values: ["max input", "max sequence", "input length", "truncat"]
+      - type: not_contains
+        values: ["always use 1000 tokens"]
+  - id: tables-keep-header
+    prompt: "Our PDFs have big pricing tables. How should we chunk them for RAG?"
+    checks:
+      - type: contains_any
+        values: ["header"]
+      - type: rubric
+        rubric: "Keeps small tables whole and splits large tables by rows with the header row repeated in every piece, possibly adding a row-wise text rendering; does not recommend fixed-size splitting through tables."
+  - id: not-embedding-choice
+    prompt: "Which open embedding model should we use for German and English documents?"
+    checks:
+      - type: contains_any
+        values: ["embedding-model-selection", "your own data", "own queries", "MTEB"]

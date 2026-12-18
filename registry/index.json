@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 84,
+  "count": 86,
   "skills": [
     {
       "name": "skill-authoring",
@@ -702,6 +702,64 @@
       "description": "Choose an LLM serving engine - Ollama, llama.cpp server, vLLM, SGLang, TensorRT-LLM, LMDeploy, MLX, or Hugging Face TGI (now in maintenance mode) - by hardware, concurrency, latency and throughput targets, features (continuous batching, paged attention, prefix caching, speculative decoding, structured output, multi-LoRA, multi-GPU), licence and project status, and record the choice in an ADR. Includes a standard-library capacity planner that estimates KV-cache capacity in tokens, maximum concurrent sequences and a memory-bandwidth upper bound on decode tokens/s from a model config, GPU memory, weight and KV dtypes and traffic shape. Use when picking or replacing an inference server, sizing GPUs for a target number of users, comparing vLLM vs SGLang vs Ollama, or migrating off TGI.",
       "files": 4,
       "sha256": "e1b825bd5dfba6bb88b3cd1c7d85b540ca279c44279bf947903afac4ae7ee85c"
+    },
+    {
+      "name": "document-parsing-and-chunking",
+      "path": "skills/08-rag/document-parsing-and-chunking",
+      "domain": "08-rag",
+      "type": "decision",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "chunking",
+        "data",
+        "document-parsing",
+        "ingestion",
+        "metadata",
+        "ocr",
+        "pdf",
+        "rag"
+      ],
+      "requires": [
+        "rag-golden-dataset"
+      ],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Choose a free document parser (Docling, Unstructured, pypdf, pdfplumber, PyMuPDF, Marker, MinerU, Tesseract OCR) and a chunking strategy (fixed tokens with overlap, recursive by structure, heading-aware, semantic, parent-child) for RAG ingestion, with metadata for citations and access control and contextual headers. Includes a stdlib script that audits chunk JSONL for mid-sentence cuts, orphan headings, split tables and code, duplicates, extraction artefacts, size outliers and missing metadata, and a reference structure-aware Markdown chunker. Use when building or debugging a RAG ingestion pipeline, picking a PDF/HTML/Office/OCR parser, choosing chunk size or overlap, when answers miss content that is in the documents, when retrieved chunks are cut mid-sentence or tables are broken, or when checking parser licences (AGPL, model-weight terms).",
+      "files": 5,
+      "sha256": "515a8dbd1a72c5761cf0888545762c607ff13290d7e111440a95cb4102fb3564"
+    },
+    {
+      "name": "embedding-model-selection",
+      "path": "skills/08-rag/embedding-model-selection",
+      "domain": "08-rag",
+      "type": "decision",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "embeddings",
+        "evaluation",
+        "matryoshka",
+        "mteb",
+        "multilingual",
+        "quantization",
+        "rag",
+        "retrieval"
+      ],
+      "requires": [
+        "rag-golden-dataset"
+      ],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Choose an open embedding model for retrieval by measuring candidates on your own queries and documents instead of trusting leaderboard rank - MTEB/MMTEB as a shortlist, then recall@k, MRR and nDCG@10 per model and per language with bootstrap confidence intervals and a paired comparison, plus dimension and storage trade-offs, Matryoshka truncation, int8/binary quantisation, max input length vs chunk size, required query/document prefixes, multilingual coverage and licences. Includes a stdlib evaluator and a sentence-transformers helper. Use when picking or replacing an embedding model for RAG or semantic search, comparing bge-m3, multilingual-e5, Qwen3-Embedding, arctic-embed, nomic or MiniLM, when retrieval is poor in some languages, when vector storage is too expensive, or when a new model \"beats\" the old one on MTEB.",
+      "files": 11,
+      "sha256": "d4ba809b5f90c0b333d3e4ff53c313f39a97328f485f17b253714dff3b99f948"
     },
     {
       "name": "hybrid-retrieval",

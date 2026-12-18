@@ -1,0 +1,16 @@
+{"qid": "q-en-1", "doc_id": "refunds-en", "relevance": 2}
+{"qid": "q-en-1", "doc_id": "refunds-de", "relevance": 1}
+{"qid": "q-en-2", "doc_id": "shipping-en", "relevance": 2}
+{"qid": "q-en-2", "doc_id": "shipping-de", "relevance": 1}
+{"qid": "q-en-3", "doc_id": "club-en", "relevance": 2}
+{"qid": "q-en-3", "doc_id": "club-de", "relevance": 1}
+{"qid": "q-en-4", "doc_id": "fees-en", "relevance": 2}
+{"qid": "q-en-4", "doc_id": "fees-de", "relevance": 1}
+{"qid": "q-de-1", "doc_id": "refunds-de", "relevance": 2}
+{"qid": "q-de-1", "doc_id": "refunds-en", "relevance": 1}
+{"qid": "q-de-2", "doc_id": "shipping-de", "relevance": 2}
+{"qid": "q-de-2", "doc_id": "shipping-en", "relevance": 1}
+{"qid": "q-de-3", "doc_id": "club-de", "relevance": 2}
+{"qid": "q-de-3", "doc_id": "club-en", "relevance": 1}
+{"qid": "q-de-4", "doc_id": "fees-de", "relevance": 2}
+{"qid": "q-de-4", "doc_id": "fees-en", "relevance": 1}

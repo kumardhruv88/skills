@@ -3,6 +3,8 @@
 Retrieval, golden datasets, RAG evaluation and access control.
 
 Available:
+- [document-parsing-and-chunking](document-parsing-and-chunking/SKILL.md): pick parsers (licences flagged) and chunking; chunk auditor and a structure-aware reference chunker.
+- [embedding-model-selection](embedding-model-selection/SKILL.md): choose an open embedding model on your own data, per language, with paired bootstrap and storage costs.
 - [hybrid-retrieval](hybrid-retrieval/SKILL.md): BM25 + dense + RRF/score fusion and reranking; reference BM25, fusion and run scoring.
 - [rag-evaluation](rag-evaluation/SKILL.md): retrieval vs generation metrics, citations and abstention, with CI gates.
 - [rag-failure-triage](rag-failure-triage/SKILL.md): put each failing question in one pipeline stage; ACL leaks flagged as incidents.
