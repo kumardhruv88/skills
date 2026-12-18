@@ -1,0 +1,6 @@
+{"type": "tool", "tool": "read_ticket", "args": {"id": 7}}
+{"type": "usage", "tokens": 3000, "cost": 0.004}
+{"type": "tool", "tool": "search_docs", "args": {"q": "refund policy"}, "ok": false, "error": "timeout"}
+{"type": "tool", "tool": "search_docs", "args": {"q": "refund policy"}}
+{"type": "tool", "tool": "search_docs", "args": {"q": "refund policy"}, "ok": false, "error": "timeout"}
+{"type": "tool", "tool": "search_docs", "args": {"q": "refund policy"}}

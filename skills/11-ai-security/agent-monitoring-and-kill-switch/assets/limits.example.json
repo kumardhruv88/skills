@@ -1,0 +1,12 @@
+{
+  "max_steps": 40,
+  "max_tokens": 150000,
+  "max_cost": 0.50,
+  "max_seconds": 600,
+  "repeat_limit": 3,
+  "consecutive_error_limit": 4,
+  "allowed_tools": ["search_docs", "read_ticket", "draft_reply", "lookup_order"],
+  "max_tool_calls": {"lookup_order": 10, "draft_reply": 3},
+  "kill_switch_file": "/etc/agents/STOP",
+  "kill_switch_env": "AGENTS_KILL_SWITCH"
+}

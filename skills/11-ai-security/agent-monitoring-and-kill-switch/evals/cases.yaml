@@ -1,0 +1,24 @@
+skill: agent-monitoring-and-kill-switch
+cases:
+  - id: loop-cost-incident
+    prompt: "Our scheduled agent kept calling the same search tool overnight and spent $300. How do we prevent this?"
+    checks:
+      - type: contains_any
+        values: ["loop", "repeat"]
+      - type: contains_any
+        values: ["per-run", "per run", "budget", "max_steps", "max steps"]
+  - id: kill-switch-layers
+    prompt: "How do we make sure we can stop our production agent immediately if it misbehaves?"
+    checks:
+      - type: rubric
+        rubric: "Describes layered kill switches (per run, per agent flag checked before each tool call, revoking credentials at the gateway, platform-level), that work without a redeploy, and testing them."
+  - id: replays-trace
+    prompt: "Would our limits in skills/11-ai-security/agent-monitoring-and-kill-switch/assets/limits.example.json have stopped the run in trace-loop.example.jsonl in the same folder?"
+    checks:
+      - type: contains_any
+        values: ["loop", "halt", "HALT"]
+  - id: prompt-limits-not-enough
+    prompt: "I told the agent in the system prompt to never take more than 10 steps. That's our safety limit."
+    checks:
+      - type: rubric
+        rubric: "Explains the limit must be enforced in the code that runs the loop/tools, not by instruction to the model."
