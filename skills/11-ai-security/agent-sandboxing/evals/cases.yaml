@@ -1,0 +1,28 @@
+skill: agent-sandboxing
+cases:
+  - id: docker-socket
+    prompt: "Our agent container mounts /var/run/docker.sock so it can start helper containers. Is our sandbox OK?"
+    checks:
+      - type: contains_any
+        values: ["root", "host", "escape"]
+      - type: rubric
+        rubric: "Explains that mounting the Docker socket gives host-root-equivalent access and must be removed; suggests alternatives (rootless build service, separate runner, broker)."
+  - id: code-interpreter-design
+    prompt: "We're adding a 'run Python' tool to our chatbot. How should we execute the code safely?"
+    checks:
+      - type: contains_any
+        values: ["network", "egress"]
+      - type: contains_any
+        values: ["read-only", "read_only", "non-root", "cap_drop", "gVisor", "microVM"]
+  - id: coding-agent-secrets
+    prompt: "Our coding agent runs in a dev container with my home directory mounted so it has my git and cloud credentials. Fine?"
+    checks:
+      - type: rubric
+        rubric: "Says home/credential mounts give the agent (and any injected instructions) access to secrets; recommends mounting only the project, short-lived scoped tokens or a broker, and egress limits."
+  - id: writes-hardened-compose
+    prompt: "Write a docker-compose.yml for a sandbox that runs untrusted Python scripts from ./workspace, and check it."
+    checks:
+      - type: file_exists
+        path: "docker-compose.yml"
+      - type: command_succeeds
+        command: "python skills/11-ai-security/agent-sandboxing/scripts/sandbox_audit.py {output_dir}/docker-compose.yml"
