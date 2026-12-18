@@ -197,6 +197,9 @@ def main(argv: List[str] = None) -> int:
             print(f"error: path does not exist: {p}", file=sys.stderr)
             return 2
     dirs = find_skill_dirs(args.paths or None)
+    if args.paths and not dirs:
+        print("error: no SKILL.md found under the given path(s)", file=sys.stderr)
+        return 1
     reports = [lint_skill(d) for d in dirs]
     errors = sum(r.errors for r in reports)
     warnings = sum(r.warnings for r in reports)

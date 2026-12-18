@@ -5,7 +5,7 @@ cases:
     fixtures: [fixtures/oom-runbook.md]
     checks:
       - type: command_succeeds
-        command: "python tools/skillctl/lint.py {output_skill_dir}"
+        command: "python tools/skillctl/lint.py {output_dir}"
       - type: rubric
         rubric: "Produces a diagnostic-type skill with an ordered triage, a Verification section and at least three eval cases including a should-not-trigger case."
   - id: fixes-vague-description
