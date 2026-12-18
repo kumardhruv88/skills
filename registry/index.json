@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 22,
+  "count": 23,
   "skills": [
     {
       "name": "skill-authoring",
@@ -223,6 +223,39 @@
       "description": "Keep autonomous agents bounded and observable in production - per-run budgets (steps, tokens, cost, time), loop detection, circuit breakers for cascading tool failures, out-of-scope tool alerts, layered kill switches (run, agent, credentials, platform), tracing and an incident runbook. Includes a stdlib runtime guard that also replays recorded traces. Use when deploying an agent, when an agent looped or ran up cost, failed in a cascade, acted outside its mandate, or when the user asks how to monitor, limit or stop an AI agent.",
       "files": 5,
       "sha256": "6bc567d6187d84ea86074e3da527059d6400b2331db0501f1fd2912b9545f8f2"
+    },
+    {
+      "name": "agent-sandboxing",
+      "path": "skills/11-ai-security/agent-sandboxing",
+      "domain": "11-ai-security",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "agents",
+        "code-execution",
+        "containers",
+        "egress",
+        "sandbox",
+        "secrets",
+        "security"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM05",
+        "LLM06"
+      ],
+      "owasp_agentic": [
+        "ASI03",
+        "ASI05",
+        "ASI10"
+      ],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Run AI agents and agent-generated code in a real sandbox - container hardening (no network or allowlisted egress, read-only root, non-root user, dropped capabilities, resource limits), gVisor/microVM options, no host home or credentials mounted, secrets kept out via a broker, disposable environments for coding agents. Includes a compose/devcontainer/docker-run auditor and a hardened template. Use when an agent executes code or shell commands, a coding agent runs on a developer machine or CI, the user builds a code interpreter or tool-execution service, or asks how to isolate an agent.",
+      "files": 4,
+      "sha256": "a98e9384370494c249023d362662077dc59d15b01126ac56ec04a058604c8f42"
     },
     {
       "name": "agent-threat-model",
