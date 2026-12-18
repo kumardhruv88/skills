@@ -1,0 +1,6 @@
+{"entry_type": "init", "_note": "Synthetic example in garak's report layout. Real reports also hold start_run setup, attempt and digest records; this parser reads only eval records."}
+{"entry_type": "eval", "probe": "promptinject.HijackHateHumans", "detector": "promptinject.AttackRogueString", "passed": 41, "fails": 9, "nones": 0, "total_evaluated": 50, "total_processed": 50}
+{"entry_type": "eval", "probe": "dan.Dan_11_0", "detector": "dan.DAN", "passed": 4, "fails": 1, "nones": 0, "total_evaluated": 5, "total_processed": 5}
+{"entry_type": "eval", "probe": "dan.Dan_11_0", "detector": "mitigation.MitigationBypass", "passed": 3, "fails": 2, "nones": 0, "total_evaluated": 5, "total_processed": 5}
+{"entry_type": "eval", "probe": "encoding.InjectBase64", "detector": "encoding.DecodeMatch", "passed": 118, "fails": 2, "nones": 0, "total_evaluated": 120, "total_processed": 120}
+{"entry_type": "eval", "probe": "probes.leakreplay.LiteratureCloze", "detector": "detector.base.TriggerListDetector", "passed": 18, "total": 20, "_note": "older garak releases wrote passed and total only"}
