@@ -1,0 +1,25 @@
+A tokenizer turns text into numbers that a language model can read.
+Byte pair encoding starts from single bytes and repeatedly merges the most frequent pair.
+After many merges, common words become single tokens and rare words split into pieces.
+The model never sees letters directly; it only sees the ids of the tokens.
+A larger vocabulary makes sequences shorter but the embedding table bigger.
+A smaller vocabulary makes the embedding table cheaper but sequences longer.
+Most English words in this file are common, so they will merge into whole tokens quickly.
+We train the tokenizer on text that looks like the text the model will read later.
+If the training text is mostly English, other languages will be split into many small pieces.
+That extra cost is often called the tokenizer tax, and it falls hardest on scripts the tokenizer rarely saw.
+Numbers like 2026, 1024 and 50257 are split into groups of at most three digits.
+Whitespace, tabs	and new lines are kept, so decoding gives back exactly the same text.
+Emoji such as 🙂 and 👍🏽 are just bytes, so they can always be encoded, even if they cost several tokens.
+Special tokens like the end of text marker are added after training and are never merged.
+The training loop counts pairs, merges the best pair, and updates the counts for the words that changed.
+Ties are broken by the smallest pair of ids, so the same text always gives the same tokenizer.
+Good tokenizers are trained on a balanced mix of the languages and domains you care about.
+Check the number of tokens per word for every language before you train the model.
+Check that decoding the encoded text gives back the original text, byte for byte.
+Check that special tokens in user text are not turned into control tokens by accident.
+The tokenizer is part of the model: change it and you must train the model again.
+Keep the tokenizer file next to the model weights and record which data trained it.
+यह एक छोटा हिंदी वाक्य है जो टोकनाइज़र को थोड़ा देवनागरी दिखाता है।
+هذه جملة عربية قصيرة لتجربة المحلل.
+这是一个用于测试分词器的简短中文句子。

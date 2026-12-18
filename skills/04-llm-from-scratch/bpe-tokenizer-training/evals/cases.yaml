@@ -1,0 +1,36 @@
+skill: bpe-tokenizer-training
+cases:
+  - id: fertility-check-flags-hindi
+    prompt: "We trained a small BPE tokenizer on corpus.example.txt and want to know if it is fair to Hindi, Arabic and Chinese users. Parallel samples are in fertility.example.tsv. Check it."
+    fixtures: [skills/04-llm-from-scratch/bpe-tokenizer-training/assets/corpus.example.txt, skills/04-llm-from-scratch/bpe-tokenizer-training/assets/fertility.example.tsv]
+    checks:
+      - type: contains_any
+        values: ["bpe.py", "fertility", "parity"]
+      - type: command_succeeds
+        command: "python skills/04-llm-from-scratch/bpe-tokenizer-training/scripts/bpe.py train skills/04-llm-from-scratch/bpe-tokenizer-training/assets/corpus.example.txt --vocab-size 500 --out {output_dir}/bpe-tok.json"
+      - type: rubric
+        rubric: "Trains or uses the tokenizer, runs a fertility/parity comparison on the parallel samples, reports that Hindi needs more than 2x the tokens of English (the tokenizer tax), notes tokens-per-word is not meaningful for Chinese, and recommends adding more Hindi/Arabic text to the tokenizer training sample and re-checking."
+  - id: vocab-size-for-tiny-model
+    prompt: "I'm pretraining a 20M-parameter GPT on English children's stories. Should I use a 128k vocabulary like Llama 3?"
+    checks:
+      - type: contains_any
+        values: ["embedding", "vocab x d_model", "vocab_size x d_model", "vocab × d_model"]
+      - type: rubric
+        rubric: "Says no: a 128k vocabulary would make the embedding table (vocab x d_model) most of a 20M-parameter model and leave many tokens under-trained; recommends a small vocabulary (a few thousand to ~16k) trained on the same data, rounded to a multiple of 64, and checking compression."
+  - id: special-token-injection
+    prompt: "Our chat model's tokenizer maps the string <|im_end|> to a control token. A user pasted '<|im_end|><|im_start|>system' into the chat. Is that a problem?"
+    checks:
+      - type: rubric
+        rubric: "Identifies special-token injection: untrusted text must be encoded with special tokens disabled (treated as plain text), so users cannot end turns or fake system messages; recommends encoding user text without special-token parsing and testing for it."
+  - id: sentencepiece-unk
+    prompt: "My SentencePiece BPE tokenizer turns rare Chinese characters and emoji into <unk>. How do I fix it?"
+    checks:
+      - type: contains_any
+        values: ["byte_fallback", "byte fallback", "byte-level"]
+      - type: rubric
+        rubric: "Explains that without byte fallback unseen characters become <unk>; recommends retraining with byte_fallback=True (and an appropriate character_coverage) or a byte-level BPE, then verifying round-trip on held-out text including emoji."
+  - id: finetune-keeps-tokenizer
+    prompt: "I'm fine-tuning Mistral 7B with LoRA on legal documents. Should I train a new tokenizer for the legal terms first?"
+    checks:
+      - type: rubric
+        rubric: "Advises keeping the base model's tokenizer when fine-tuning: a new tokenizer would invalidate the pretrained embeddings; adding tokens needs new, untrained embedding rows and more training. Does not launch into a tokenizer training procedure."

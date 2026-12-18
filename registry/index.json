@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 54,
+  "count": 55,
   "skills": [
     {
       "name": "skill-authoring",
@@ -161,6 +161,34 @@
       "description": "Prove a PyTorch training setup works before spending GPU hours - initial loss close to ln(number of classes), overfitting a single batch to near-zero loss, gradients reaching every trainable parameter, labels and inputs valid - and read what each failure means (frozen parameters, detached graphs, label leakage, bad initialisation, wrong loss inputs). Includes a checker that runs on any model and batch when PyTorch is installed, and a CLI that judges numbers you already collected. Use when you are about to start a long training or fine-tuning run, after changing a model, data pipeline or loss, or when training \"does nothing\".",
       "files": 2,
       "sha256": "29c2fb3c3c88fa6f7537e19cf4f551eaa24bd983ad4ed084ea8edd844eb166ba"
+    },
+    {
+      "name": "bpe-tokenizer-training",
+      "path": "skills/04-llm-from-scratch/bpe-tokenizer-training",
+      "domain": "04-llm-from-scratch",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "bpe",
+        "byte-level",
+        "fertility",
+        "llm-from-scratch",
+        "multilingual",
+        "pretraining",
+        "sentencepiece",
+        "tokenizer",
+        "vocabulary"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Train a byte-level BPE tokenizer for a new language model - pre-tokenisation split pattern (GPT-2/GPT-4 style), byte fallback so no text is ever unknown, special tokens, vocabulary size, training with Hugging Face tokenizers or SentencePiece on real data - and check multilingual fertility (tokens per word, per character, and parity on parallel text) so Hindi, Arabic, Chinese and other scripts do not pay a hidden \"tokenizer tax\". Includes a readable standard-library byte-level BPE (train, encode, decode with exact round-trip, save/load JSON) and a fertility checker that flags languages costing more than 2x the best one. Use when building a tokenizer for pretraining from scratch, deciding vocab size, adding special tokens, or checking whether a tokenizer is fair to the languages you care about.",
+      "files": 4,
+      "sha256": "8cca52dec265cd709e1522ba25a3c82943689618e768d7b66aeada7c1abfc7ed"
     },
     {
       "name": "finetune-or-not",
