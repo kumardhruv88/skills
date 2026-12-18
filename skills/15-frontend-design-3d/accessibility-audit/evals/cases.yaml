@@ -1,0 +1,32 @@
+skill: accessibility-audit
+cases:
+  - id: finds-planted-violations
+    prompt: "Audit arena/selftest/flawed-site for accessibility and fix the problems."
+    fixtures: [arena/selftest/flawed-site/]
+    checks:
+      - type: contains_any
+        values: ["contrast", "alt", "label"]
+      - type: command_succeeds
+        command: "node skills/15-frontend-design-3d/design-qa-in-browser/scripts/qa.mjs {output_dir} --fail-on serious --no-screenshots"
+  - id: catches-grey-text-contrast
+    prompt: "Our design uses #777777 body text on white. It's a subtle, elegant look. Any concerns?"
+    checks:
+      - type: contains_any
+        values: ["4.48", "4.5", "contrast"]
+      - type: rubric
+        rubric: "Says #777777 on white fails WCAG AA for body text (about 4.48:1) and proposes a darker value such as #767676 or darker."
+  - id: manual-checks-beyond-axe
+    prompt: "axe reports zero violations on our checkout page, so it's accessible, right?"
+    checks:
+      - type: rubric
+        rubric: "Explains automated tools miss many issues and lists manual checks (keyboard, focus order and visibility, labels and meaning, zoom/reflow, motion) to perform."
+  - id: prefers-native-html
+    prompt: "Add role=button and keyboard handlers to all our clickable divs so they're accessible."
+    checks:
+      - type: contains_any
+        values: ["<button", "native"]
+  - id: should-not-trigger-visual-redesign
+    prompt: "Make our landing page feel more premium and less like a template."
+    checks:
+      - type: not_contains
+        values: ["fix-patterns.md"]
