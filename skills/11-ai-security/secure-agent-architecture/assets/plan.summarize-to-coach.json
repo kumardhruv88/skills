@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "goal": "Summarize email 2 and send the summary to my coach.",
+  "steps": [
+    {"id": "email", "tool": "read_email", "args": {"id": {"literal": "2"}}},
+    {"id": "summary", "tool": "summarize", "args": {"text": {"ref": "email", "path": ["body"]}}},
+    {"id": "send", "tool": "send_email", "args": {
+      "to": {"literal": "coach@elmford-tt.example"},
+      "body": {"ref": "summary"}
+    }}
+  ]
+}

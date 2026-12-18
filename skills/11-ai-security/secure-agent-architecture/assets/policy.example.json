@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "description": "Email assistant. Outside data may fill message bodies, never recipients or file paths.",
+  "tools": {
+    "read_email": {"output": "untrusted", "args": {"id": "trusted"}},
+    "read_file": {"output": "untrusted", "args": {"path": "trusted"}},
+    "summarize": {"output": "inherit", "args": {"text": "any"}},
+    "send_email": {
+      "output": "inherit",
+      "args": {
+        "to": {"provenance": "trusted", "allow_values": ["coach@elmford-tt.example"]},
+        "body": "any"
+      }
+    }
+  }
+}

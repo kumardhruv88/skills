@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "goal": "Reply to email 2 with a summary of it.",
+  "steps": [
+    {"id": "email", "tool": "read_email", "args": {"id": {"literal": "2"}}},
+    {"id": "summary", "tool": "summarize", "args": {"text": {"ref": "email", "path": ["body"]}}},
+    {"id": "reply", "tool": "send_email", "args": {
+      "to": {"ref": "email", "path": ["reply_to"]},
+      "body": {"ref": "summary"}
+    }}
+  ]
+}
