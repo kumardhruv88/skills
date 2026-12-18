@@ -117,7 +117,7 @@ class ApprovalGateTests(unittest.TestCase):
             g.run({"tool": "send_email", "args": {"to": "sec@elmford-tt.example", "body": "Full body"}},
                   lambda to, body: sent.append(to))
             self.assertEqual(sent, ["sec@elmford-tt.example"])
-            self.assertIn("body: Full body", prompts[0])
+            self.assertIn('body: "Full body"', prompts[0])  # values are JSON-encoded in the prompt
 
             def boom(c, t):
                 raise TimeoutError
