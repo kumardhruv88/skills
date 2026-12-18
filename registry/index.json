@@ -103,7 +103,7 @@
       "verified": "2026-12-18",
       "description": "Verify a web page in a real headless browser before calling UI work done. Checks console and page errors, failed requests, broken images, horizontal overflow and small tap targets at mobile, tablet and desktop widths, runs an axe-core accessibility scan and saves screenshots. Use when the user asks to test, check or QA a website or UI, after building or changing a page, when layout \"breaks on mobile\", or before a release or demo.",
       "files": 2,
-      "sha256": "6cf2d862e88076e9b766c05640f519683c0b9346c388dd099bf7009f84fcc83f"
+      "sha256": "881135dd9f24fceac68c0301646516c833bf27a60b592ee88803dfb3326f0104"
     }
   ]
 }
