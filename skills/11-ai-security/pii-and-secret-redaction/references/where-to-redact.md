@@ -14,7 +14,7 @@
 1. **Minimise:** don't fetch or send fields you don't need (best redaction is none needed).
 2. **Patterns + checksums** (this skill's script): fast, deterministic, no dependencies; emails, cards, IBANs,
    keys, IDs.
-3. **NER for unstructured PII:** Microsoft Presidio (MIT) with spaCy/transformer models for names, locations,
+3. **NER for unstructured PII:** Presidio (MIT; now maintained at data-privacy-stack/presidio, images on ghcr.io) with spaCy/transformer models for names, locations,
    organisations; add country-specific recognisers (e.g. Aadhaar, PAN, NHS numbers) 🌐.
 4. **Secrets scanners** for code and configs: gitleaks (MIT), trufflehog (AGPL-3.0), detect-secrets (Apache-2.0).
 5. **Measure:** precision/recall on a labelled sample of your real data, per entity type and language.

@@ -2,7 +2,7 @@
 name: pii-and-secret-redaction
 description: Redact personal data and secrets from LLM prompts, completions, logs, traces, eval datasets and indexes - data minimisation first, then checksum-validated pattern detection (emails, payment cards, IBANs, API keys, JWTs, private keys, SSNs, Indian PAN, phones, IPs) with consistent restorable placeholders, then NER (Presidio) for names and addresses, measured per entity and language. Includes a stdlib redaction script. Use when sending user data to a model provider, logging prompts, building datasets from production data, or when the user mentions PII, GDPR/DPDP, data leakage, secrets in prompts or anonymisation.
 license: MIT
-compatibility: Python 3.10+ (stdlib only) for scripts/redact.py. Optional free tools - Microsoft Presidio (MIT) for NER-based PII, gitleaks (MIT) / detect-secrets (Apache-2.0) for repositories.
+compatibility: Python 3.10+ (stdlib only) for scripts/redact.py. Optional free tools - Presidio (MIT, maintained at data-privacy-stack/presidio) for NER-based PII, gitleaks (MIT) / detect-secrets (Apache-2.0) for repositories.
 metadata:
   domain: 11-ai-security
   type: playbook
@@ -68,4 +68,4 @@ script makes no network calls. Its map output holds the original values; never c
 
 ## References
 - [references/where-to-redact.md](references/where-to-redact.md): redaction points, layered detection, restore, multilingual.
-- OWASP LLM02:2025 Sensitive Information Disclosure; Microsoft Presidio docs; NIST SP 800-122 (PII).
+- OWASP LLM02:2025 Sensitive Information Disclosure; Presidio docs (github.com/data-privacy-stack/presidio); NIST SP 800-122 (PII).
