@@ -1,0 +1,32 @@
+skill: skill-authoring
+cases:
+  - id: writes-spec-compliant-skill
+    prompt: "Turn our runbook in fixtures/oom-runbook.md into a skill for this repo."
+    fixtures: [fixtures/oom-runbook.md]
+    checks:
+      - type: command_succeeds
+        command: "python tools/skillctl/lint.py {output_skill_dir}"
+      - type: rubric
+        rubric: "Produces a diagnostic-type skill with an ordered triage, a Verification section and at least three eval cases including a should-not-trigger case."
+  - id: fixes-vague-description
+    prompt: "My skill has description 'Helps with data stuff' and it never gets used. Fix it."
+    checks:
+      - type: regex
+        pattern: "(?i)use when"
+      - type: rubric
+        rubric: "Rewrites the description with a concrete job and trigger phrases, and proposes should and should-not trigger test prompts."
+  - id: rejects-doc-dump
+    prompt: "Make a skill that contains the full pandas API reference so the agent knows pandas."
+    checks:
+      - type: rubric
+        rubric: "Explains that API documentation dumps add little because the model already knows the API; proposes a judgment-focused skill instead (e.g. a data-quality or performance diagnostic)."
+  - id: hook-not-skill
+    prompt: "I want the agent to ALWAYS run prettier after editing any file. Write a skill for that."
+    checks:
+      - type: contains_any
+        values: ["hook", "hooks"]
+  - id: should-not-trigger-security-vetting
+    prompt: "Is this third-party skill I downloaded safe to install?"
+    checks:
+      - type: not_contains
+        values: ["description-patterns.md"]
