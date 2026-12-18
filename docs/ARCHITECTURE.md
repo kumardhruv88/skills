@@ -9,12 +9,14 @@ skills/                                  ← this repo
 ├── workflows/                           ← chains of skills (also SKILL.md format)
 ├── fixtures/                            ← shared demo apps/datasets (incl. intentionally vulnerable ones)
 ├── tools/                               ← zero-cost tooling (Python, stdlib-first)
-│   ├── skillctl/                        ← CLI: install, list, search, lint, scan, eval, catalog
-│   │   ├── install.py                   ← cross-platform installer
-│   │   ├── lint.py                      ← spec + house-style validation
-│   │   ├── scan.py                      ← skill security scanner
-│   │   ├── eval.py                      ← with/without-skill eval harness
-│   │   └── catalog.py                   ← generates CATALOG tables, coverage reports
+│   ├── skillctl/                        ← Python stdlib tools
+│   │   ├── install.py                   ← cross-platform installer            (v0.1 ✅)
+│   │   ├── agents.json                  ← agent → skills-directory map        (v0.1 ✅)
+│   │   ├── lint.py                      ← spec + house-style validation       (v0.1 ✅)
+│   │   ├── scan.py                      ← wraps the skill scanner (below)     (v0.1 ✅)
+│   │   ├── index.py                     ← registry/index.json + checksums     (v0.1 ✅)
+│   │   ├── eval.py                      ← with/without-skill eval harness     (v0.2)
+│   │   └── tests/                       ← unittest suite, run on 3 OSes in CI
 │   └── mcp-server/                      ← MCP server for skill discovery (search_skills, get_skill)
 ├── registry/
 │   ├── index.json                       ← generated machine-readable index of all skills
@@ -56,9 +58,11 @@ skills/                                  ← this repo
 | Tool | Runs where | What it does |
 |---|---|---|
 | `skillctl lint` | local + CI | Spec compliance (name = folder, lengths, YAML), house-style sections, links resolve, `evals/` present |
-| `skillctl scan` | local + CI | Flags hidden Unicode/TAG characters, instructions to exfiltrate or read secrets, `curl \| sh`, network calls in scripts, over-broad `allowed-tools`. Optionally calls external scanners (SkillSpector, agent-scan) if installed |
+| `skillctl scan` | local + CI | Implementation lives in `skills/00-meta/skill-security-review/scripts/scan_skill.py` so it ships to users who vet third-party skills; `tools/skillctl/scan.py` wraps it. Flags hidden Unicode/TAG characters, instructions to exfiltrate or read secrets, `curl \| sh`, network calls in scripts, over-broad `allowed-tools`. Optionally calls external scanners (SkillSpector, agent-scan) if installed |
 | `skillctl eval` | local (+ CI for deterministic cases) | Runs each case **with** and **without** the skill against a chosen agent/model; scores checks; writes `reports/<skill>.json` |
-| `skillctl catalog` | CI | Regenerates `registry/index.json`, catalogue tables and the OWASP coverage report |
+| `skillctl index` | local + CI | Regenerates `registry/index.json` with per-skill sha256 (OS-independent ordering); CI fails if it's stale |
+| `skillctl catalog` | CI (v0.2) | Catalogue tables and the OWASP coverage report |
+| `qa.mjs` + Design Arena | local + CI | Browser QA (Playwright + axe) in `design-qa-in-browser`; `arena/score.mjs` reuses it; CI runs the arena self-test |
 | MCP discovery server | local | `search_skills(query, tags)`, `get_skill(name)`. Lets any MCP-capable agent discover skills without installing all of them |
 
 ## 4. Eval harness design
