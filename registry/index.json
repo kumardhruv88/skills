@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 20,
+  "count": 21,
   "skills": [
     {
       "name": "skill-authoring",
@@ -454,6 +454,40 @@
       "description": "Check model and checkpoint files for code-execution risk before loading them - pickle-based PyTorch .pt/.pth/.bin/.ckpt, joblib and .pkl files can run arbitrary code on load. Statically scans pickle opcodes without loading (script included), prefers safetensors/GGUF/ONNX, uses torch.load(weights_only=True), pins Hugging Face revisions, avoids trust_remote_code and Keras Lambda layers, and verifies hashes/signatures. Use when the user downloads a model or dataset from Hugging Face or elsewhere, loads a checkpoint, accepts uploaded models, sets up an ML supply chain, or asks if a model file is safe.",
       "files": 3,
       "sha256": "0e5c5efd260679d8e567d1873da6bb8adaa4be48ff945c4c3d56bcc79a3b502e"
+    },
+    {
+      "name": "multi-agent-trust-boundaries",
+      "path": "skills/11-ai-security/multi-agent-trust-boundaries",
+      "domain": "11-ai-security",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "a2a",
+        "agents",
+        "authentication",
+        "multi-agent",
+        "security",
+        "trust-boundaries"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM01",
+        "LLM06"
+      ],
+      "owasp_agentic": [
+        "ASI03",
+        "ASI07",
+        "ASI08"
+      ],
+      "atlas": [
+        "AML.T0051"
+      ],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Secure communication between AI agents (orchestrator/worker, pipelines, peer group chats, shared memory, A2A/MCP across organisations) - authenticated sender identity, audience-bound expiring messages, replay protection, per-type sender permissions and payload schemas so injected text in one agent can't command another, scoped credential delegation and failure containment. Includes a stdlib signed-envelope script. Use when designing or reviewing a multi-agent system, sub-agents, agent swarms, agent-to-agent protocols, or when one agent's output feeds another's actions.",
+      "files": 4,
+      "sha256": "ea2df8d445d4e26b8c3ab810b064fd1831bf138c0b7e2708cb2d2d360e801668"
     },
     {
       "name": "output-handling-hardening",
