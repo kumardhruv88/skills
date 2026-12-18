@@ -2,7 +2,7 @@
 name: regression-evals-in-ci
 description: Run LLM evals as regression tests on every pull request that touches prompts, models, retrieval or tools - promptfoo suite against a free local Ollama model on GitHub Actions, baseline vs candidate on the same cases, a paired statistical gate (McNemar) that blocks real regressions and any failing critical case while ignoring noise, and a Markdown summary on the PR. Use when the user wants CI for prompts or LLM features, asks how to stop prompt changes from breaking things, sets up promptfoo/DeepEval in CI, or gets flaky eval results.
 license: MIT
-compatibility: Python 3.10+ (stdlib only) for scripts/compare_runs.py. Node 18+ for promptfoo (MIT) via npx; Docker for Ollama (MIT) in CI. GitHub Actions free minutes for public repos. No paid APIs required.
+compatibility: Python 3.10+ (stdlib only) for scripts/compare_runs.py. Node 22.22+ or 24+ for promptfoo (MIT) via npx; Docker for Ollama (MIT) in CI. GitHub Actions free minutes for public repos. No paid APIs required.
 metadata:
   domain: 09-evals
   type: workflow

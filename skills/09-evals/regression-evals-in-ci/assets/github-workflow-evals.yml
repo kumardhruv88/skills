@@ -11,10 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: {fetch-depth: 0}
-      - uses: actions/setup-node@v4
-        with: {node-version: 20}
+      - uses: actions/setup-node@v7
+        with: {node-version: 24}
       - name: Start Ollama and pull a small model
         run: |
           docker run -d --name ollama -p 11434:11434 -v ollama:/root/.ollama ollama/ollama
@@ -29,6 +29,6 @@ jobs:
         run: npx -y promptfoo@0 eval -c promptfooconfig.yaml --output "$GITHUB_WORKSPACE/candidate.json" --no-cache || true
       - name: Regression gate
         run: python evals/compare_runs.py baseline.json candidate.json --max-drop 0.05 --markdown "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: {name: eval-results, path: "*.json"}

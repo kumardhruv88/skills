@@ -2,7 +2,7 @@
 name: design-qa-in-browser
 description: Verify a web page in a real headless browser before calling UI work done. Checks console and page errors, failed requests, broken images, horizontal overflow and small tap targets at mobile, tablet and desktop widths, runs an axe-core accessibility scan and saves screenshots. Use when the user asks to test, check or QA a website or UI, after building or changing a page, when layout "breaks on mobile", or before a release or demo.
 license: MIT
-compatibility: Node 18+ with free packages playwright and @axe-core/playwright (npm i -D playwright @axe-core/playwright; npx playwright install chromium). Windows, macOS, Linux.
+compatibility: Node 22.12+ with free packages playwright and @axe-core/playwright (npm i -D playwright @axe-core/playwright; npx playwright install chromium). Windows, macOS, Linux.
 metadata:
   domain: 15-frontend-design-3d
   type: playbook

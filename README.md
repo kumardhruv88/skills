@@ -115,7 +115,7 @@ Machine-readable catalogue with checksums: [registry/index.json](registry/index.
 Requires Python 3.10+ (standard library only). Works on Windows, macOS and Linux. The installer never runs
 skill scripts, verifies checksums, and never overwrites folders it didn't create.
 
-**Fastest: one command, no clone** (needs Node 18+ and Python 3.10+):
+**Fastest: one command, no clone** (needs Node 22+ and Python 3.10+):
 
 ```bash
 npx github:kumardhruv88/skills --list                       # AIFORGE banner + every skill
