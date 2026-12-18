@@ -7,7 +7,8 @@ Works with Claude Code · Codex CLI · Gemini CLI · Cursor · GitHub Copilot ·
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-![Status](https://img.shields.io/badge/status-v0.0%20planning-orange)
+![Status](https://img.shields.io/badge/status-v0.1%20in%20progress-orange)
+[![CI](https://github.com/kumardhruv88/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/kumardhruv88/skills/actions/workflows/ci.yml)
 
 ---
 
@@ -63,17 +64,46 @@ Full backlog: **[docs/CATALOG.md](docs/CATALOG.md)**
   scored by Playwright + axe-core + Lighthouse + human votes. →
   [docs/domains/frontend-and-3d.md](docs/domains/frontend-and-3d.md)
 
-## Install (lands in v0.1)
+## Available now
+
+| Skill | Domain | What it does |
+|---|---|---|
+| [`skill-security-review`](skills/00-meta/skill-security-review/) 🛡 | 00-meta | Vet a third-party skill/plugin before installing; ships a standalone offline scanner |
+| [`skill-authoring`](skills/00-meta/skill-authoring/) | 00-meta | Write skills that trigger reliably and ship with evals |
+| [`design-direction`](skills/15-frontend-design-3d/design-direction/) | 15-frontend | Commit to a visual direction and tokens so UI doesn't look generic |
+| [`accessibility-audit`](skills/15-frontend-design-3d/accessibility-audit/) | 15-frontend | WCAG 2.2 AA audit: axe + manual checks + offline contrast checker |
+| [`design-qa-in-browser`](skills/15-frontend-design-3d/design-qa-in-browser/) | 15-frontend | Headless-browser QA at 3 widths: errors, overflow, broken images, axe, screenshots |
+
+Machine-readable catalogue with checksums: [registry/index.json](registry/index.json).
+
+## Install
+
+Requires Python 3.10+ (standard library only). Works on Windows, macOS and Linux. The installer never runs
+skill scripts, verifies checksums, and never overwrites folders it didn't create.
 
 ```bash
-# Any of ~40 agents, via the open skills CLI
-npx skills add kumardhruv88/skills
+git clone https://github.com/kumardhruv88/skills.git
+cd skills
 
-# Cross-platform installer (Windows / macOS / Linux, Python stdlib only)
-python tools/skillctl/install.py --agent claude --pack 11-ai-security
-
-# Or copy any folder from skills/ into your agent's skills directory
+python tools/skillctl/install.py --list                                   # see what's available
+python tools/skillctl/install.py --agent claude --pack 15-frontend-design-3d --project-dir ../my-app
+python tools/skillctl/install.py --agent agents --all --scope user        # shared .agents/skills (Codex, Cursor, Gemini CLI, Copilot, ...)
+python tools/skillctl/install.py --agent claude --uninstall --all --project-dir ../my-app
 ```
+
+Agents: `claude`, `agents` (shared `.agents/skills`), `codex`, `gemini`, `copilot`, `cursor`
+(paths in [tools/skillctl/agents.json](tools/skillctl/agents.json)). The repo follows the open Agent Skills
+layout, so `npx skills add kumardhruv88/skills` should also work (being verified for v0.1). Or copy any folder
+from `skills/` into your agent's skills directory.
+
+## Try the Design Arena
+
+```bash
+npm install && npx playwright install chromium
+npm run arena:selftest          # scorer ranks a good vs a deliberately flawed site
+npm run qa -- ./path/to/site    # QA any static site at 375/768/1440 px
+```
+See [arena/README.md](arena/README.md) to benchmark your agent with and without skills.
 
 ## Documentation
 
@@ -89,7 +119,7 @@ python tools/skillctl/install.py --agent claude --pack 11-ai-security
 
 | Version | Milestone |
 |---|---|
-| v0.1 | Tooling (lint/scan/install) + first frontend skills + **first Design Arena run on a simple website** |
+| v0.1 | ✅ Tooling (lint/scan/index/install, CI on 3 OSes) · ✅ 5 skills · ✅ arena scorer + self-test · ⏳ first contestant runs |
 | v0.2 | 🛡 AI-security flagship batch + golden-dataset/eval skills + eval harness → 25 skills |
 | v0.3 | 🎙 Voice agents + LLMOps gateways |
 | v0.4 | Training diagnostics, GPU, serving, build-your-own-LLM path |
