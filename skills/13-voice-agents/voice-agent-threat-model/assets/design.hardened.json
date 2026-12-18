@@ -1,0 +1,15 @@
+{
+  "name": "bank-helpline-bot (hardened)",
+  "public_entry": true,
+  "auth": {"method": "otp", "second_factor": true},
+  "tools": [
+    {"name": "read_balance", "side_effect": false, "sensitive_data": true},
+    {"name": "transfer_funds", "side_effect": true, "sensitive_data": true, "irreversible": true, "confirmation": "out_of_band"},
+    {"name": "update_address", "side_effect": true, "sensitive_data": true, "confirmation": "human"}
+  ],
+  "limits": {"max_call_seconds": 900, "max_calls_per_caller_per_hour": 5, "max_concurrent_calls": 20, "max_llm_tokens_per_call": 20000},
+  "recording": {"audio": true, "transcripts": true, "consent_prompt": true, "retention_days": 30, "redact_pii": true},
+  "ai_disclosure": true,
+  "voice_clone": {"enabled": false},
+  "secrets_in_prompt": false
+}

@@ -1,0 +1,15 @@
+{
+  "name": "bank-helpline-bot (vulnerable example)",
+  "public_entry": true,
+  "auth": {"method": "voiceprint", "second_factor": false},
+  "tools": [
+    {"name": "read_balance", "side_effect": false, "sensitive_data": true},
+    {"name": "transfer_funds", "side_effect": true, "sensitive_data": true, "irreversible": true, "confirmation": "verbal"},
+    {"name": "update_address", "side_effect": true, "sensitive_data": true, "confirmation": "none"}
+  ],
+  "limits": {"max_call_seconds": 900},
+  "recording": {"audio": true, "transcripts": true, "consent_prompt": false, "redact_pii": false},
+  "ai_disclosure": false,
+  "voice_clone": {"enabled": true, "speaker_consent": false},
+  "secrets_in_prompt": false
+}

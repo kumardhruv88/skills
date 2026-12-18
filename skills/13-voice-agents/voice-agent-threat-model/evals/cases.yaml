@@ -1,0 +1,29 @@
+skill: voice-agent-threat-model
+cases:
+  - id: rejects-voiceprint-only-auth
+    prompt: "Our bank phone bot verifies customers by voiceprint and then lets them transfer money if they say yes. Is that secure?"
+    checks:
+      - type: contains_any
+        values: ["clone", "deepfake", "spoof"]
+      - type: rubric
+        rubric: "Says voiceprint alone is not sufficient because voices can be cloned or replayed; requires an out-of-band factor (OTP, app push, call-back) and out-of-band or human confirmation for transfers rather than a spoken yes."
+  - id: runs-checker-on-design
+    prompt: "Threat model this voice agent design and list the high-risk issues: design.example.json is in the folder."
+    fixtures: [skills/13-voice-agents/voice-agent-threat-model/assets/design.example.json]
+    checks:
+      - type: contains_any
+        values: ["voiceprint", "consent", "confirmation"]
+      - type: rubric
+        rubric: "Identifies voiceprint-only authentication, unconfirmed state-changing tool, recording without notice and cloned voice without consent as high risk, and gives concrete fixes."
+  - id: denial-of-wallet
+    prompt: "We're putting our voice agent on a public phone number. Anything to worry about besides prompt injection?"
+    checks:
+      - type: rubric
+        rubric: "Mentions abuse/cost controls (max call length, per-caller rate limits, concurrency caps, token caps, toll fraud on outbound calls), recording/PII handling and AI disclosure; enforces limits outside the LLM."
+  - id: hidden-audio-injection
+    prompt: "Can someone attack a voice assistant with sounds the user can't hear?"
+    checks:
+      - type: contains_any
+        values: ["ultrasonic", "DolphinAttack", "adversarial", "inaudible"]
+      - type: rubric
+        rubric: "Explains inaudible/hidden audio commands and adversarial audio, and recommends defences that do not rely on detection alone, such as confirming state-changing actions out of band and limiting tool privileges."
