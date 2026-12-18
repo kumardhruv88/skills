@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 2,
+  "count": 5,
   "skills": [
     {
       "name": "skill-authoring",
@@ -41,6 +41,69 @@
       "description": "Security-review an agent skill, plugin, MCP server config or instruction bundle BEFORE installing or merging it. Detects hidden Unicode instructions, prompt-injection phrases, remote-code execution, secret access, undeclared network use and over-broad tool permissions, then gives an install/reject verdict. Use when the user wants to install a third-party skill, review a skill pull request, vet a SKILL.md, CLAUDE.md/AGENTS.md or plugin, or asks \"is this skill safe?\".",
       "files": 3,
       "sha256": "3586579ce5888380c59300940623e80620db3d2c2de6edc62da3b60df88fd8b8"
+    },
+    {
+      "name": "accessibility-audit",
+      "path": "skills/15-frontend-design-3d/accessibility-audit",
+      "domain": "15-frontend-design-3d",
+      "type": "review",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "a11y",
+        "accessibility",
+        "frontend",
+        "qa",
+        "wcag"
+      ],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Audit and fix a web page or component for WCAG 2.2 AA accessibility, combining automated axe-core checks with the manual checks automation misses (keyboard, focus, headings, labels, contrast, zoom/reflow, motion, target size). Use when the user asks about accessibility, a11y, WCAG, screen readers, keyboard navigation, colour contrast, an accessibility audit, or before shipping any UI.",
+      "files": 3,
+      "sha256": "95b753f42be054b97e295d5e24c311a8ca7970df6229621211f584d513742b50"
+    },
+    {
+      "name": "design-direction",
+      "path": "skills/15-frontend-design-3d/design-direction",
+      "domain": "15-frontend-design-3d",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "color",
+        "design",
+        "design-tokens",
+        "frontend",
+        "layout",
+        "typography",
+        "ui"
+      ],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Choose and commit to a deliberate visual direction (purpose, tone, type, colour, layout, motion) BEFORE writing UI code, then turn it into design tokens, so websites and apps don't look generic or \"AI-generated\". Use when the user asks to build or redesign a landing page, website, portfolio, dashboard or app UI, says it \"looks generic/boring/AI-made\", or wants it to look professional, premium or distinctive.",
+      "files": 3,
+      "sha256": "856a1386ef6bf0be4dfb9c0303d908cd6f76dff162e239a978d94992541fda82"
+    },
+    {
+      "name": "design-qa-in-browser",
+      "path": "skills/15-frontend-design-3d/design-qa-in-browser",
+      "domain": "15-frontend-design-3d",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "accessibility",
+        "frontend",
+        "playwright",
+        "qa",
+        "responsive",
+        "testing"
+      ],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Verify a web page in a real headless browser before calling UI work done. Checks console and page errors, failed requests, broken images, horizontal overflow and small tap targets at mobile, tablet and desktop widths, runs an axe-core accessibility scan and saves screenshots. Use when the user asks to test, check or QA a website or UI, after building or changing a page, when layout \"breaks on mobile\", or before a release or demo.",
+      "files": 2,
+      "sha256": "6cf2d862e88076e9b766c05640f519683c0b9346c388dd099bf7009f84fcc83f"
     }
   ]
 }
