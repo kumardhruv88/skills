@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 29,
+  "count": 30,
   "skills": [
     {
       "name": "skill-authoring",
@@ -691,6 +691,34 @@
       "sha256": "30d29b9c534b396099b977786132b83244f00c015eb4c9b8af0268d4f8f1e50c"
     },
     {
+      "name": "build-voice-agent-pipecat",
+      "path": "skills/13-voice-agents/build-voice-agent-pipecat",
+      "domain": "13-voice-agents",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "kokoro",
+        "local-first",
+        "ollama",
+        "pipecat",
+        "voice",
+        "webrtc",
+        "whisper"
+      ],
+      "requires": [
+        "voice-latency-budget"
+      ],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Build a fully local, free voice agent with Pipecat in the browser over WebRTC, using Silero VAD and Smart Turn v3 for turn-taking, faster-whisper for speech-to-text, an Ollama LLM and Kokoro text-to-speech, with no API keys. Includes a bot verified against pipecat-ai 1.19, pinned requirements, a preflight checker and a troubleshooting table. Use when someone wants to build, prototype or self-host a voice assistant or voice bot, use Pipecat with local models, replace paid voice APIs, or fix a Pipecat bot that interrupts itself, cuts users off or answers slowly.",
+      "files": 5,
+      "sha256": "aa2fa21390ebd1dc9dd5a1b5931d726c99f20b49ea926cf4458533598cd9d453"
+    },
+    {
       "name": "stt-selection",
       "path": "skills/13-voice-agents/stt-selection",
       "domain": "13-voice-agents",
@@ -809,7 +837,7 @@
       "verified": "2026-12-18",
       "description": "Set, measure and enforce a voice-to-voice latency budget for a voice agent (VAD/turn detection, STT, LLM time to first token, TTS time to first audio, playout), find the stage that blows it, and fix it. Includes a checker that turns per-turn timestamps into p50/p95 per stage and fails CI when a budget is exceeded. Use when a voice bot feels slow, users talk over it, someone asks how fast a voice agent must be, or before shipping a voice pipeline (Pipecat, LiveKit Agents or custom).",
       "files": 5,
-      "sha256": "7ee68ec839870fdb248f334bb7dba5534729041da77627e1b87871fd3eedc3f2"
+      "sha256": "a21e1d4c990d4ef7f237d3eec54b0706b58ae3ddf1899114e170b13adade5a05"
     },
     {
       "name": "accessibility-audit",
