@@ -15,7 +15,9 @@ skills/                                  ← this repo
 │   │   ├── lint.py                      ← spec + house-style validation       (v0.1 ✅)
 │   │   ├── scan.py                      ← wraps the skill scanner (below)     (v0.1 ✅)
 │   │   ├── index.py                     ← registry/index.json + checksums     (v0.1 ✅)
-│   │   ├── eval.py                      ← with/without-skill eval harness     (v0.2)
+│   │   ├── eval.py                      ← with/without-skill eval harness     (v0.2 ✅)
+│   │   ├── coverage.py                  ← OWASP LLM/Agentic coverage report   (v0.2 ✅)
+│   │   ├── banner.py                    ← AIFORGE terminal banner             (v0.2 ✅)
 │   │   └── tests/                       ← unittest suite, run on 3 OSes in CI
 │   └── mcp-server/                      ← MCP server for skill discovery (search_skills, get_skill)
 ├── registry/

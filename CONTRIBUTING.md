@@ -33,9 +33,12 @@ to merged skill.
    python tools/skillctl/lint.py skills/<domain>/<skill>
    python tools/skillctl/scan.py skills/<domain>/<skill>
    python tools/skillctl/index.py                      # refresh registry/index.json and commit it
+   python tools/skillctl/coverage.py                   # if you added owasp-llm / owasp-agentic metadata
    python -m unittest discover -s tools/skillctl/tests # if you changed tools or skill scripts
+   pip install pyyaml && python tools/skillctl/eval.py --validate   # eval cases parse and fixtures exist
    ```
-   The eval harness (`tools/skillctl/eval.py`, with/without-skill comparison on Ollama) lands in v0.2.
+   Measure uplift (optional, free with Ollama): `python tools/skillctl/eval.py --skill <name> --adapter ollama`.
+   Security skills should point their eval cases at a `fixtures/vuln-*` app with a `command_succeeds` check.
    Frontend skills can be exercised now with the Design Arena (`arena/README.md`).
 6. Open a PR using the template. Fill in the provenance section if you adapted external content.
 
