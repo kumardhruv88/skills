@@ -34,7 +34,11 @@ what they are approving, the gate can't be bypassed, and people aren't asked so 
    using [references/approval-ux.md](references/approval-ux.md). Remove "never" tools entirely.
 2. **Write a policy** (start from [assets/policy.example.json](assets/policy.example.json)): default `deny`
    for unknown tools; `ask` for external/irreversible ones; hard `args` limits (recipient domains, amount caps,
-   lengths) that deny even if a human would approve; narrow `auto_allow_if` patterns for routine safe cases.
+   lengths) that deny even if a human would approve; `allowed_args` so an unexpected argument (a `bcc`) is
+   denied; narrow `auto_allow_if` patterns for routine safe cases. `auto_allow_if` only allows when every
+   argument in the call is constrained by `args` or `auto_allow_if`; anything else makes the call `ask`.
+   `domain_in` accepts exactly one email address, an explicit `http(s)://` URL (no userinfo, no backslash)
+   or a bare hostname; comma-separated recipients and scheme-less URLs are violations.
 3. **Enforce in code, outside the model.** Every tool call goes through the gate; the model cannot call tools
    directly or edit the policy:
    ```python
@@ -46,7 +50,8 @@ what they are approving, the gate can't be bypassed, and people aren't asked so 
    (exit 0 allow, 10 ask, 1 deny).
 4. **Track taint:** set `tainted=True` once the run reads untrusted content (web, email, documents, tool output
    from third parties). Then high-risk pre-approvals are disabled and every such call needs a human.
-5. **Design the prompt:** exact arguments, the reason, what's unusual; one action per approval; deny on
+5. **Design the prompt:** exact arguments (the script JSON-escapes every value so newlines and bidi
+   characters cannot fake prompt lines), the reason, what's unusual; one action per approval; deny on
    timeout. Out-of-band confirmation for voice/chat agents.
 6. **Audit and tune:** review the JSONL log weekly: approval rate, denials, time to decide. A very high approval
    rate on a tool means either auto-allow a narrow pattern or the humans are rubber-stamping.

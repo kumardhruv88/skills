@@ -7,10 +7,11 @@
     "send_email": {
       "decision": "ask",
       "risk": "high",
+      "allowed_args": ["to", "subject", "body"],
       "args": {"to": {"domain_in": ["elmford-tt.example"]}, "body": {"max_len": 5000}},
       "auto_allow_if": {"to": {"regex": "^coach@elmford-tt\\.example$"}}
     },
-    "issue_refund": {"decision": "ask", "risk": "high", "args": {"amount": {"min": 0.01, "max": 100}}},
+    "issue_refund": {"decision": "ask", "risk": "high", "allowed_args": ["amount", "order_id", "reason"], "args": {"amount": {"min": 0.01, "max": 100}}},
     "run_shell": {"decision": "deny"},
     "delete_records": {"decision": "deny"}
   }
