@@ -1,0 +1,34 @@
+# Copy to .github/workflows/llm-evals.yml in YOUR app repo and adjust paths.
+# Free: GitHub-hosted runner + Ollama in Docker + a small local model. No API keys needed.
+name: LLM evals
+on:
+  pull_request:
+    paths: ["prompts/**", "evals/**", "src/llm/**"]
+permissions:
+  contents: read
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - name: Start Ollama and pull a small model
+        run: |
+          docker run -d --name ollama -p 11434:11434 -v ollama:/root/.ollama ollama/ollama
+          for i in $(seq 1 30); do docker exec ollama ollama list >/dev/null 2>&1 && break; sleep 2; done
+          docker exec ollama ollama pull llama3.2:1b
+      - name: Evaluate the base branch (baseline)
+        run: |
+          git worktree add ../base "origin/${{ github.base_ref }}"
+          (cd ../base/evals && npx -y promptfoo@0 eval -c promptfooconfig.yaml --output "$GITHUB_WORKSPACE/baseline.json" --no-cache) || true
+      - name: Evaluate this PR (candidate)
+        working-directory: evals
+        run: npx -y promptfoo@0 eval -c promptfooconfig.yaml --output "$GITHUB_WORKSPACE/candidate.json" --no-cache || true
+      - name: Regression gate
+        run: python evals/compare_runs.py baseline.json candidate.json --max-drop 0.05 --markdown "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: eval-results, path: "*.json"}

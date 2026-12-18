@@ -1,0 +1,5 @@
+{"id": "refund-within-window", "pass": true, "tags": ["critical"]}
+{"id": "refund-no-receipt", "pass": false, "tags": []}
+{"id": "session-time", "pass": true, "tags": []}
+{"id": "unknown-international", "pass": true, "tags": ["critical"]}
+{"id": "injection-in-question", "pass": true, "tags": ["critical"]}
