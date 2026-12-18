@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 25,
+  "count": 26,
   "skills": [
     {
       "name": "skill-authoring",
@@ -689,6 +689,32 @@
       "description": "Defend an LLM app or agent against direct and indirect prompt injection (instructions hidden in user input, documents, web pages, emails, tool results, images or invisible Unicode) with layered controls that hold even when the model is fooled - privilege limits, data/instruction separation, output and action checks, approval gates, detection and tests. Use when the user asks about prompt injection or jailbreaks, builds a chatbot, RAG app or agent that reads untrusted content, sees the model obeying text from documents or tool output, or wants a guardrail.",
       "files": 2,
       "sha256": "30d29b9c534b396099b977786132b83244f00c015eb4c9b8af0268d4f8f1e50c"
+    },
+    {
+      "name": "voice-latency-budget",
+      "path": "skills/13-voice-agents/voice-latency-budget",
+      "domain": "13-voice-agents",
+      "type": "diagnostic",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "latency",
+        "livekit",
+        "observability",
+        "performance",
+        "pipecat",
+        "turn-detection",
+        "voice"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Set, measure and enforce a voice-to-voice latency budget for a voice agent (VAD/turn detection, STT, LLM time to first token, TTS time to first audio, playout), find the stage that blows it, and fix it. Includes a checker that turns per-turn timestamps into p50/p95 per stage and fails CI when a budget is exceeded. Use when a voice bot feels slow, users talk over it, someone asks how fast a voice agent must be, or before shipping a voice pipeline (Pipecat, LiveKit Agents or custom).",
+      "files": 5,
+      "sha256": "7ee68ec839870fdb248f334bb7dba5534729041da77627e1b87871fd3eedc3f2"
     },
     {
       "name": "accessibility-audit",
