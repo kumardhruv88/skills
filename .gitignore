@@ -36,3 +36,7 @@ data/raw/
 Thumbs.db
 .idea/
 .vscode/
+
+# QA / arena outputs
+qa-report/
+reports/arena/*/screenshots/
