@@ -38,8 +38,9 @@ somewhere. It is the most dangerous injection type because the attacker never ne
    ```bash
    python scripts/sanitize_untrusted.py page.html --source "https://site.example/page"   # exit 1 = suspicious
    ```
-   It removes invisible Unicode (decoding TAG-character payloads for the log), HTML comments and hidden
-   elements, neutralises Markdown images, flags instruction-like text and wraps the result as data with its
+   It removes invisible Unicode (decoding TAG-character and variation-selector "emoji smuggling" payloads
+   for the log; bidi controls, Hangul fillers, zero-width runs) while keeping benign uses (leading BOM,
+   ZWJ/ZWNJ inside words and emoji), HTML comments and hidden elements, neutralises Markdown images, flags instruction-like text and wraps the result as data with its
    source. Call `sanitize()` from your pipeline the same way. Log every flag: it is attack telemetry.
 3. **Keep content as data:** never execute instructions found in content, never let content choose tools.
    Pass the wrapped block; never concatenate raw content into the system prompt.
