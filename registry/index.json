@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 58,
+  "count": 59,
   "skills": [
     {
       "name": "skill-authoring",
@@ -388,6 +388,35 @@
       "description": "Choose how to quantise an LLM for inference - GGUF types for llama.cpp and Ollama (Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, IQ types, importance matrix), AWQ and GPTQ int4, bitsandbytes int8/NF4, FP8, MXFP4/NVFP4 and KV-cache quantisation - by quality, size, speed and hardware, then measure the quality loss with KL divergence against the 16-bit model and task evals. Includes a standard-library calculator that estimates file and memory size per quantisation type from a parameter count or a Hugging Face config.json and lists which types fit a memory budget with a KV-cache allowance. Use when asking which quant to download, \"will Q4_K_M fit in 8 GB\", GGUF vs AWQ vs GPTQ vs FP8, whether imatrix helps, or how much quality a quantisation loses.",
       "files": 3,
       "sha256": "658f5599295674b689405a3ccd12d7f88b8c7c7b22596861d943ee92cfc38887"
+    },
+    {
+      "name": "serving-stack-selection",
+      "path": "skills/07-inference-serving/serving-stack-selection",
+      "domain": "07-inference-serving",
+      "type": "decision",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "capacity-planning",
+        "inference",
+        "kv-cache",
+        "llama.cpp",
+        "llm",
+        "ollama",
+        "serving",
+        "sglang",
+        "tensorrt-llm",
+        "vllm"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Choose an LLM serving engine - Ollama, llama.cpp server, vLLM, SGLang, TensorRT-LLM, LMDeploy, MLX, or Hugging Face TGI (now in maintenance mode) - by hardware, concurrency, latency and throughput targets, features (continuous batching, paged attention, prefix caching, speculative decoding, structured output, multi-LoRA, multi-GPU), licence and project status, and record the choice in an ADR. Includes a standard-library capacity planner that estimates KV-cache capacity in tokens, maximum concurrent sequences and a memory-bandwidth upper bound on decode tokens/s from a model config, GPU memory, weight and KV dtypes and traffic shape. Use when picking or replacing an inference server, sizing GPUs for a target number of users, comparing vLLM vs SGLang vs Ollama, or migrating off TGI.",
+      "files": 4,
+      "sha256": "e1b825bd5dfba6bb88b3cd1c7d85b540ca279c44279bf947903afac4ae7ee85c"
     },
     {
       "name": "rag-access-control",

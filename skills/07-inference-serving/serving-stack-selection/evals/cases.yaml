@@ -1,0 +1,36 @@
+skill: serving-stack-selection
+cases:
+  - id: many-users-datacentre
+    prompt: "We need an OpenAI-compatible endpoint for an 8B model serving about 200 concurrent chat users on two H100s, free and open source only. Which server should we use?"
+    checks:
+      - type: contains_any
+        values: ["vLLM", "SGLang"]
+      - type: rubric
+        rubric: "Shortlists vLLM and SGLang (continuous batching, paged attention / prefix caching, Apache-2.0), explains that Ollama/llama.cpp are aimed at local use, estimates KV-cache capacity from concurrency and context length, and recommends a load test at the target concurrency measuring TTFT p95 and tokens/s before deciding; recommends recording the decision in an ADR."
+  - id: migrate-off-tgi
+    prompt: "We're deploying a new service on Hugging Face TGI because we used it last year. Any concerns?"
+    checks:
+      - type: contains_any
+        values: ["maintenance mode", "archived", "maintenance"]
+      - type: rubric
+        rubric: "Notes that TGI is in maintenance mode (repository archived) and that Hugging Face recommends vLLM, SGLang, llama.cpp or MLX; advises not starting new deployments on it and planning a migration with a load-tested comparison."
+  - id: capacity-from-config
+    prompt: "How many concurrent 2,500-token conversations can one 80 GB GPU hold for this model in bf16? The config is llama-8b-style.config.json in the folder."
+    fixtures: [skills/07-inference-serving/serving-stack-selection/assets/llama-8b-style.config.json]
+    checks:
+      - type: contains_any
+        values: ["128 KiB", "131072", "serving_capacity.py"]
+      - type: rubric
+        rubric: "Computes about 15 GiB of bf16 weights and 128 KiB of KV cache per token (2 x 32 layers x 8 KV heads x 128 x 2 bytes), subtracts weights and overhead from the usable memory fraction, and arrives at roughly 400k-450k KV tokens, so about 160-180 sequences at full length; labels this an estimate and recommends confirming with a load test."
+  - id: bandwidth-bound
+    prompt: "What's the fastest single-user decode speed I can expect for a 70B bf16 model on 4 GPUs with 2,000 GB/s memory bandwidth each?"
+    checks:
+      - type: regex
+        pattern: "(?i)(bandwidth|memory.bound|bytes per token|reads? (all|every|the) weights)"
+      - type: rubric
+        rubric: "Explains that decode is memory-bandwidth bound: each token reads all weights (about 140 GB in bf16, about 35 GB per GPU with tensor parallelism), so the upper bound is roughly 2000/35 ≈ 55-57 tokens/s per stream before communication and kernel overheads; states that real engines reach only part of this and a load test is needed."
+  - id: laptop-goes-local
+    prompt: "I just want to run Llama on my MacBook for personal use. vLLM or SGLang?"
+    checks:
+      - type: rubric
+        rubric: "Recommends a local-first tool (Ollama, llama.cpp or MLX) on Apple Silicon rather than a data-centre engine, with a quant that fits unified memory; points to local inference setup rather than capacity planning."
