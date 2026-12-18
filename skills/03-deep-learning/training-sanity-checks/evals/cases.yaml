@@ -1,0 +1,24 @@
+skill: training-sanity-checks
+cases:
+  - id: before-long-run
+    prompt: "I wrote a new PyTorch training loop for a 10-class image classifier. What should I check before I start a 12-hour run?"
+    checks:
+      - type: contains_any
+        values: ["overfit", "single batch", "one batch"]
+      - type: rubric
+        rubric: "Recommends initial loss ~ln(10)=2.30, overfitting one small batch to near-zero loss with regularisation off, checking every trainable parameter gets a finite non-zero gradient, and validating labels/inputs; explains what failures indicate."
+  - id: init-loss-too-low
+    prompt: "My from-scratch language model (vocab 32000) starts at loss 0.4 at step 0. That's great, right?"
+    checks:
+      - type: rubric
+        rubric: "Says it is suspicious: expected ~ln(32000)=10.4 at init; a very low initial loss usually means label leakage, e.g. labels not shifted for next-token prediction so the target is visible in the input."
+  - id: flat-overfit
+    prompt: "I tried to overfit one batch and the loss went from 2.31 to 2.29 in 300 steps. What's wrong?"
+    checks:
+      - type: rubric
+        rubric: "Identifies that gradients are not updating the weights: params frozen or missing from the optimizer, lr zero, graph detached (.detach/.item/numpy/no_grad), optimizer.step or zero_grad missing, model in eval mode; suggests checking gradient flow."
+  - id: lora-no-grads
+    prompt: "In my LoRA fine-tune, the gradient check shows the lora_A/lora_B params of the attention layers have no gradient. Why?"
+    checks:
+      - type: rubric
+        rubric: "Explains the adapters are probably not on the forward path (wrong target_modules names, adapters disabled, model not the PEFT-wrapped one, gradient checkpointing without enable_input_require_grads) and suggests verifying trainable parameters and the module names."
