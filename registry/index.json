@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 12,
+  "count": 13,
   "skills": [
     {
       "name": "skill-authoring",
@@ -218,6 +218,41 @@
       "description": "Audit MCP (Model Context Protocol) servers and client configs before and after connecting them - source and version pinning, tool poisoning and hidden instructions in tool descriptions, rug pulls (definitions changing after approval), tool shadowing, OAuth token audience checks and token passthrough, confused deputy, local server exposure (DNS rebinding, Origin checks), command injection and sandboxing. Includes an offline tool-definition scanner and lockfile pinner. Use when the user adds or reviews an MCP server, edits mcp.json or claude_desktop_config.json, builds an MCP server, or asks whether an MCP server is safe.",
       "files": 3,
       "sha256": "720928b62727dedb39b10a46095843a6d0f063c4d1e9539c01378002b6a73db5"
+    },
+    {
+      "name": "model-file-scanning",
+      "path": "skills/11-ai-security/model-file-scanning",
+      "domain": "11-ai-security",
+      "type": "review",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "huggingface",
+        "mlops",
+        "pickle",
+        "pytorch",
+        "safetensors",
+        "security",
+        "supply-chain"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM03",
+        "LLM04"
+      ],
+      "owasp_agentic": [
+        "ASI04",
+        "ASI05"
+      ],
+      "atlas": [
+        "AML.T0010",
+        "AML.T0018"
+      ],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Check model and checkpoint files for code-execution risk before loading them - pickle-based PyTorch .pt/.pth/.bin/.ckpt, joblib and .pkl files can run arbitrary code on load. Statically scans pickle opcodes without loading (script included), prefers safetensors/GGUF/ONNX, uses torch.load(weights_only=True), pins Hugging Face revisions, avoids trust_remote_code and Keras Lambda layers, and verifies hashes/signatures. Use when the user downloads a model or dataset from Hugging Face or elsewhere, loads a checkpoint, accepts uploaded models, sets up an ML supply chain, or asks if a model file is safe.",
+      "files": 3,
+      "sha256": "0e5c5efd260679d8e567d1873da6bb8adaa4be48ff945c4c3d56bcc79a3b502e"
     },
     {
       "name": "output-handling-hardening",
