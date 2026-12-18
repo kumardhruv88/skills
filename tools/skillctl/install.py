@@ -31,6 +31,7 @@ from typing import Dict, List, Optional
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+from banner import show as show_banner  # noqa: E402
 from index import skill_checksum  # noqa: E402
 
 DEFAULT_SOURCE = HERE.parents[1]
@@ -238,7 +239,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--no-verify", action="store_true", help="skip checksum verification")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--source", default=str(DEFAULT_SOURCE), help="repo checkout to install from")
+    ap.add_argument("--no-banner", action="store_true", help="don't print the AIFORGE banner")
     args = ap.parse_args(argv)
+    if not args.no_banner:
+        show_banner()
 
     try:
         source = Path(args.source).expanduser().resolve()
