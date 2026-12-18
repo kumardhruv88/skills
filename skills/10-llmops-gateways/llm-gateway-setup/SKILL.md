@@ -31,6 +31,8 @@ models, then checks it.
 
 ## When not to use
 - A single script calling one local model: call Ollama directly.
+- PII redaction, guardrails and a security audit of the gateway: see `llm-security-gateway`, which builds
+  on the same LiteLLM proxy.
 - Tracing or cost reports on their own: see `llm-observability-tracing` and `cost-and-token-budgeting`.
 
 ## Procedure

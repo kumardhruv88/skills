@@ -102,6 +102,20 @@ Full backlog: **[docs/CATALOG.md](docs/CATALOG.md)**
 | [`golden-dataset-curation`](skills/09-evals/golden-dataset-curation/) | 09-evals | Build trustworthy eval sets; validator for leakage, duplicates, PII and grounding |
 | [`llm-as-judge-calibration`](skills/09-evals/llm-as-judge-calibration/) | 09-evals | Measure judge TPR/TNR and report a bias-corrected pass rate with a bootstrap CI |
 | [`regression-evals-in-ci`](skills/09-evals/regression-evals-in-ci/) | 09-evals | promptfoo + Ollama on every PR with a paired McNemar regression gate |
+| [`voice-architecture-selection`](skills/13-voice-agents/voice-architecture-selection/) | 13-voice | Choose cascaded, speech-to-speech or hybrid, transport and hosting; ADR template |
+| [`voice-latency-budget`](skills/13-voice-agents/voice-latency-budget/) | 13-voice | Per-stage voice-to-voice latency budget with a p50/p95 checker for CI |
+| [`build-voice-agent-pipecat`](skills/13-voice-agents/build-voice-agent-pipecat/) | 13-voice | Free local Pipecat bot (Whisper + Ollama + Kokoro + Silero/Smart Turn) with preflight |
+| [`stt-selection`](skills/13-voice-agents/stt-selection/) | 13-voice | Pick speech-to-text on your own audio: corpus WER/CER, keyword recall, hallucinations |
+| [`tts-selection`](skills/13-voice-agents/tts-selection/) | 13-voice | Blinded listening test with MOS and bootstrap CIs; licence checks for voices |
+| [`vad-and-turn-detection-tuning`](skills/13-voice-agents/vad-and-turn-detection-tuning/) | 13-voice | Tune silence thresholds and turn detection from measured pauses, per language |
+| [`multilingual-voice-agent`](skills/13-voice-agents/multilingual-voice-agent/) | 13-voice | Language ID, routing and per-language STT/TTS/prompt matrix, incl. code-switching |
+| [`voice-agent-threat-model`](skills/13-voice-agents/voice-agent-threat-model/) 🛡 | 13-voice | Voice threats V1-V10 with a design checker (voiceprint-only auth, spoken confirmations) |
+| [`audio-prompt-injection-defense`](skills/13-voice-agents/audio-prompt-injection-defense/) 🛡 | 13-voice | Defences for spoken/played injection; transcript guard with normalisation |
+| [`voice-cloning-and-spoofing-defense`](skills/13-voice-agents/voice-cloning-and-spoofing-defense/) 🛡 | 13-voice | No voice-only auth: single-use challenge phrases, out-of-band verification |
+| [`voice-agent-evaluation`](skills/13-voice-agents/voice-agent-evaluation/) | 13-voice | Scripted caller scenarios with attack cases and Wilson-CI gates; tested on `vuln-voice` |
+| [`llm-gateway-setup`](skills/10-llmops-gateways/llm-gateway-setup/) | 10-llmops | Self-hosted LiteLLM proxy: aliases, fallbacks, virtual keys; config linter + smoke test |
+| [`llm-observability-tracing`](skills/10-llmops-gateways/llm-observability-tracing/) | 10-llmops | OTel GenAI tracing to Langfuse/Phoenix/Jaeger; span linter for schema gaps and leaks |
+| [`cost-and-token-budgeting`](skills/10-llmops-gateways/cost-and-token-budgeting/) | 10-llmops | Cost report from usage or spans with your price table, budgets and month-end projection |
 
 Security skills are tested against **intentionally vulnerable apps** in [fixtures/](fixtures/): every
 `check.py` fails on the vulnerable app and passes on a correct fix (proved in CI with reference solutions).
@@ -184,7 +198,7 @@ See [arena/README.md](arena/README.md) to benchmark your agent with and without 
 |---|---|
 | v0.1 | ✅ Tooling (lint/scan/index/install, CI on 3 OSes) · ✅ 5 skills · ✅ arena scorer + self-test · ⏳ first contestant runs |
 | v0.2 | ✅ 25 skills (16 security, 4 eval) · ✅ 5 vulnerable fixtures · ✅ eval harness · ✅ full OWASP LLM + Agentic coverage · ⏳ first uplift reports |
-| v0.3 | 🎙 Voice agents + LLMOps gateways |
+| v0.3 | ✅ 11 voice-agent skills · ✅ `vuln-voice` fixture + scripted caller · ✅ 3 LLMOps skills (39 total) · ⏳ security P0 batch 2 |
 | v0.4 | Training diagnostics, GPU, serving, build-your-own-LLM path |
 | v0.5 | Breadth, public arena leaderboard, MCP discovery server, docs site |
 | v1.0 | All P0 skills, ≥ 40 Gold, full OWASP LLM + Agentic coverage |

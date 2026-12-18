@@ -247,7 +247,7 @@
       "verified": "2026-12-18",
       "description": "Stand up a self-hosted LLM gateway with the LiteLLM proxy (free, open source) in front of local or hosted models - one OpenAI-compatible endpoint, per-team virtual keys with budgets and rate limits, retries, timeouts and model fallbacks - and verify it is locked down. Includes a config linter (hard-coded keys, default master key, missing fallbacks, prompt logging) and a smoke test that proves unauthenticated and bad-key requests are rejected. Use when several apps or teams call LLMs directly with shared provider keys, when you need fallbacks or spend limits, or when setting up or auditing a LiteLLM proxy.",
       "files": 6,
-      "sha256": "d2cf7c92f84ad579a93d7759378316e0201acb30152655989c918cd8c80a725d"
+      "sha256": "d57250887d4ca7fe0b275c73e69a3d9de9759d6b9171d7102ca8865f830b0cb2"
     },
     {
       "name": "llm-observability-tracing",

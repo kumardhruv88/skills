@@ -40,10 +40,10 @@ The website is the smoke test for the entire repo.
 **v0.2 flagship set = 25 skills** (Phase 1 + Phase 2), all Bronze, at least 5 Silver. Shipped: 25 (all Bronze; Silver needs the uplift reports).
 
 ## Phase 3 — Voice agents + LLMOps (v0.3)
-- [ ] Voice P0: architecture, latency budget, Pipecat build, STT/TTS selection, turn detection, threat model,
-      audio injection, spoofing defence, multilingual voice, evaluation
-- [ ] `vuln-voice` fixture + simulated-caller harness
-- [ ] LLMOps P0: gateway setup, observability, cost budgeting
+- [x] Voice P0: architecture, latency budget, Pipecat build, STT/TTS selection, turn detection, threat model,
+      audio injection, spoofing defence, multilingual voice, evaluation (11 skills)
+- [x] `vuln-voice` fixture + scripted-caller harness (`voice_eval.py`), reference fix proved in CI
+- [x] LLMOps P0: `llm-gateway-setup`, `llm-observability-tracing`, `cost-and-token-budgeting`
 - [ ] Remaining security P0 batch 2
 
 ## Phase 4 — Training, GPU, serving, build-your-own-LLM (v0.4)
