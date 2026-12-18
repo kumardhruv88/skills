@@ -1,4 +1,13 @@
-# AI Engineering Skills
+# AIFORGE: AI Engineering Skills
+
+```text
+ █████╗ ██╗███████╗ ██████╗ ██████╗  ██████╗ ███████╗
+██╔══██╗██║██╔════╝██╔═══██╗██╔══██╗██╔════╝ ██╔════╝
+███████║██║█████╗  ██║   ██║██████╔╝██║  ███╗█████╗
+██╔══██║██║██╔══╝  ██║   ██║██╔══██╗██║   ██║██╔══╝
+██║  ██║██║██║     ╚██████╔╝██║  ██║╚██████╔╝███████╗
+╚═╝  ╚═╝╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚══════╝
+```
 
 **The single, tested, free and open-source library of AI-engineering skills for coding agents.**
 
@@ -81,6 +90,18 @@ Machine-readable catalogue with checksums: [registry/index.json](registry/index.
 Requires Python 3.10+ (standard library only). Works on Windows, macOS and Linux. The installer never runs
 skill scripts, verifies checksums, and never overwrites folders it didn't create.
 
+**Fastest: one command, no clone** (needs Node 18+ and Python 3.10+):
+
+```bash
+npx github:kumardhruv88/skills --list                       # AIFORGE banner + every skill
+npx github:kumardhruv88/skills --agent claude --all         # install into ./.claude/skills
+npx github:kumardhruv88/skills --agent agents --skill accessibility-audit
+```
+
+It installs into the folder you run it from. Turn the banner off with `--no-banner` or `AIFORGE_NO_BANNER=1`.
+
+**Or clone:**
+
 ```bash
 git clone https://github.com/kumardhruv88/skills.git
 cd skills
@@ -93,7 +114,7 @@ python tools/skillctl/install.py --agent claude --uninstall --all --project-dir 
 
 Agents: `claude`, `agents` (shared `.agents/skills`), `codex`, `gemini`, `copilot`, `cursor`
 (paths in [tools/skillctl/agents.json](tools/skillctl/agents.json)). The repo follows the open Agent Skills
-layout, so `npx skills add kumardhruv88/skills` should also work (being verified for v0.1). Or copy any folder
+layout, so Vercel's `npx skills add kumardhruv88/skills` works too (verified: it finds all skills). Or copy any folder
 from `skills/` into your agent's skills directory.
 
 ## Try the Design Arena
