@@ -41,7 +41,9 @@ measure what you miss.
    python scripts/redact.py answer.txt --restore /secure/tmp/map.json  # restore in your app, never in the model
    ```
    In code: `r = Redactor(); safe = r.redact(text); ... restore(answer, r.mapping())`.
-   Cards (Luhn) and IBANs (mod-97) are checksum-validated to avoid redacting random numbers.
+   Cards (Luhn) and IBANs (mod-97) are checksum-validated to avoid redacting random numbers. Context-bound
+   secrets (URL passwords, `Authorization`/`Bearer` tokens, `aws_secret_access_key` values) replace only the
+   secret and keep the surrounding text, e.g. `postgres://admin:<PASSWORD_1>@db:5432/app`.
 3. **Add NER for names/addresses** with Presidio, per language you serve; add country-specific recognisers. 🌐
 4. **Redact logs and traces by default**; keep raw prompts only where a documented need and access control exist.
 5. **Scan repos and configs for secrets** (gitleaks/detect-secrets in CI) and rotate anything found.
