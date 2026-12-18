@@ -164,7 +164,8 @@ def install(source: Path, target: Path, skills: List[dict], *, link: bool = Fals
         installed[s["name"]] = {"version": s.get("version", ""), "sha256": s["sha256"], "mode": mode,
                                 "source": s["path"]}
         scripts = sorted(p.relative_to(src).as_posix() for p in (src / "scripts").rglob("*")
-                         if p.is_file()) if (src / "scripts").is_dir() else []
+                         if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc") \
+            if (src / "scripts").is_dir() else []
         if scripts:
             log(f"           contains scripts (review before your agent runs them): {', '.join(scripts)}")
     if not dry_run:
