@@ -1,0 +1,36 @@
+skill: quantization-selection
+cases:
+  - id: q4km-fits-8gb
+    prompt: "I have an 8 GB GPU. Which GGUF quant of this 8B model should I download if I want 8k context? The model's config is llama-8b-style.config.json in the folder."
+    fixtures: [skills/07-inference-serving/quantization-selection/assets/llama-8b-style.config.json]
+    checks:
+      - type: contains_any
+        values: ["Q4_K_M", "Q5_K_M"]
+      - type: rubric
+        rubric: "Estimates weights per quant (Q4_K_M about 4.6 GiB, Q5_K_M about 5.3 GiB, Q8_0 about 8 GiB for 8.03B params) plus a KV cache of about 1 GiB at 8k context in f16 (128 KiB per token) and overhead; concludes Q4_K_M or Q5_K_M fits in roughly 7-7.5 GiB usable while Q8_0 does not; recommends confirming quality (KL divergence or task evals) and full GPU offload."
+  - id: q4km-is-not-4-5-bits
+    prompt: "Q4_K_M is 4.5 bits per weight, so a 70B model is exactly 39.4 GB, right?"
+    checks:
+      - type: regex
+        pattern: "(?i)(4\\.8|4\\.9|mix|higher.precision|output (layer|tensor)|Q6_K)"
+      - type: rubric
+        rubric: "Corrects the claim: the Q4_K block is 4.5 bpw but the Q4_K_M preset keeps some tensors (output layer, parts of attention/FFN) at higher precision, so files average about 4.8-4.9 bpw (around 40 GiB / 43 GB for 70B weights), and the KV cache and overhead come on top."
+  - id: fp8-vs-awq-on-ampere
+    prompt: "We serve with vLLM on A100s and want to halve weight memory. Should we use FP8 W8A8 or AWQ int4?"
+    checks:
+      - type: contains_any
+        values: ["Ada", "Hopper", "native FP8", "FP8 tensor"]
+      - type: rubric
+        rubric: "Explains that A100 (Ampere) lacks native FP8 tensor cores, so FP8 W8A8 runs weight-only or not at its best there; AWQ/GPTQ int4 with Marlin kernels (or int8 W8A8) is the usual Ampere choice; FP8 is preferred on Ada/Hopper; recommends measuring quality and throughput on the real workload."
+  - id: measure-with-kld
+    prompt: "How do I check how much quality my Q3_K_M GGUF lost compared with the original model?"
+    checks:
+      - type: contains_any
+        values: ["--kl-divergence", "KL divergence", "kl-divergence-base"]
+      - type: rubric
+        rubric: "Describes recording the 16-bit model's logits with llama-perplexity --kl-divergence-base, then running the quantised model with --kl-divergence-base and --kl-divergence to compare mean KLD and top-token agreement, plus running a task eval set on both models with the same settings; suggests an importance matrix if the loss is too high."
+  - id: not-for-training-memory
+    prompt: "How much GPU memory do I need to fully fine-tune a 7B model with AdamW?"
+    checks:
+      - type: rubric
+        rubric: "Treats this as a training memory question rather than inference quantisation: about 16 bytes per parameter for mixed-precision AdamW (roughly 112 GB for 7B before activations); points to VRAM estimation and LoRA/QLoRA rather than choosing a GGUF quant."

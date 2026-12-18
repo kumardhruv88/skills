@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 56,
+  "count": 57,
   "skills": [
     {
       "name": "skill-authoring",
@@ -330,6 +330,36 @@
       "description": "Estimate GPU memory before you run - LLM inference (weights + KV cache), full fine-tuning (weights, gradients, AdamW state, activations, logits), LoRA and QLoRA - per GPU, with ZeRO/FSDP sharding, and decide what fits on a free Colab/Kaggle T4 or your own GPU. Includes a standard-library estimator that reads a Hugging Face config.json, counts parameters exactly, breaks memory down by component and suggests the next change when it does not fit. Use when asking \"will this model fit\", choosing batch size, sequence length, precision, LoRA vs QLoRA vs full fine-tuning, or how many GPUs a training run needs.",
       "files": 4,
       "sha256": "3f725462b0fc1feb5d63af771bff3bea7503540a79b227acfa33cefe57941c00"
+    },
+    {
+      "name": "quantization-selection",
+      "path": "skills/07-inference-serving/quantization-selection",
+      "domain": "07-inference-serving",
+      "type": "decision",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "awq",
+        "fp8",
+        "gguf",
+        "gptq",
+        "inference",
+        "kv-cache",
+        "llama.cpp",
+        "llm",
+        "nvfp4",
+        "ollama",
+        "quantization"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Choose how to quantise an LLM for inference - GGUF types for llama.cpp and Ollama (Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, IQ types, importance matrix), AWQ and GPTQ int4, bitsandbytes int8/NF4, FP8, MXFP4/NVFP4 and KV-cache quantisation - by quality, size, speed and hardware, then measure the quality loss with KL divergence against the 16-bit model and task evals. Includes a standard-library calculator that estimates file and memory size per quantisation type from a parameter count or a Hugging Face config.json and lists which types fit a memory budget with a KV-cache allowance. Use when asking which quant to download, \"will Q4_K_M fit in 8 GB\", GGUF vs AWQ vs GPTQ vs FP8, whether imatrix helps, or how much quality a quantisation loses.",
+      "files": 3,
+      "sha256": "658f5599295674b689405a3ccd12d7f88b8c7c7b22596861d943ee92cfc38887"
     },
     {
       "name": "rag-access-control",
