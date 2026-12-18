@@ -51,9 +51,9 @@ The website is the smoke test for the entire repo.
 ## Phase 4 — Training, GPU, serving, build-your-own-LLM (v0.4)
 - [x] Diagnostics: `loss-divergence-triage`, `gpu-oom-triage`, `training-sanity-checks`
 - [x] `vram-estimation`, `sft-dataset-curation`
-- [ ] Decisions: finetune-or-not, quantisation, serving stack
-- [ ] Build-your-own-LLM path (tokenizer → transformer → pretraining → evaluation) with checkpoint tests
-- [ ] Free-GPU recipes (Colab/Kaggle) for LoRA/QLoRA
+- [x] Decisions: `finetune-or-not`, `quantization-selection`, `serving-stack-selection`; plus `local-inference`, `finetune-regression-check`
+- [x] Build-your-own-LLM path (tokenizer → transformer → pretraining → evaluation) with checkpoint tests
+- [x] Free-GPU recipes (Colab/Kaggle) for LoRA/QLoRA: `free-gpu-platforms`, `lora-qlora-finetuning`
 
 ## Phase 5 — Breadth and polish (v0.5)
 - [ ] Data analytics P0, ML engineering P0, agents & MCP P0, remaining frontend/3D P0

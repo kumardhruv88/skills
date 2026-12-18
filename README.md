@@ -128,6 +128,18 @@ Full backlog: **[docs/CATALOG.md](docs/CATALOG.md)**
 | [`loss-divergence-triage`](skills/03-deep-learning/loss-divergence-triage/) | 03-dl | Find the first bad step: NaN, spikes, divergence after warm-up, plateau, overfitting; reads trainer_state.json |
 | [`training-sanity-checks`](skills/03-deep-learning/training-sanity-checks/) | 03-dl | Initial loss, overfit one batch, gradient flow, label checks before a long run; PyTorch harness |
 | [`sft-dataset-curation`](skills/05-llm-post-training/sft-dataset-curation/) | 05-post-train | Audit SFT data: roles, templates, MinHash near-dups, eval leakage, PII, boilerplate, language mix |
+| [`finetune-or-not`](skills/05-llm-post-training/finetune-or-not/) | 05-post-train | Prompting, RAG, fine-tuning or both? Decision helper from goal, data, baseline and volume |
+| [`finetune-regression-check`](skills/05-llm-post-training/finetune-regression-check/) | 05-post-train | Ship the fine-tune? Paired McNemar gate: target gain, forgetting, safety regressions |
+| [`lora-qlora-finetuning`](skills/05-llm-post-training/lora-qlora-finetuning/) | 05-post-train | LoRA/QLoRA on a free T4: adapter planner, resumable TRL training script, merge and GGUF export |
+| [`free-gpu-platforms`](skills/06-gpu-distributed/free-gpu-platforms/) | 06-gpu | Colab/Kaggle/ZeroGPU limits and session survival; atomic checkpoint ledger and session planner |
+| [`quantization-selection`](skills/07-inference-serving/quantization-selection/) | 07-serving | GGUF, AWQ, GPTQ, FP8, NF4: exact/approx sizes, what fits, and measuring quality with KL divergence |
+| [`local-inference`](skills/07-inference-serving/local-inference/) | 07-serving | Ollama and llama.cpp on your machine, bound to localhost; TTFT and tokens/s benchmark |
+| [`serving-stack-selection`](skills/07-inference-serving/serving-stack-selection/) | 07-serving | vLLM vs SGLang vs llama.cpp vs Ollama; KV-cache capacity and decode-bound planner, ADR template |
+| [`llm-from-scratch-path`](skills/04-llm-from-scratch/llm-from-scratch-path/) | 04-from-scratch | The tokenizer → transformer → pretraining → eval path; compute budget in FLOPs, tokens and GPU hours |
+| [`bpe-tokenizer-training`](skills/04-llm-from-scratch/bpe-tokenizer-training/) | 04-from-scratch | Byte-level BPE from scratch with special-token safety and multilingual fertility checks |
+| [`transformer-implementation`](skills/04-llm-from-scratch/transformer-implementation/) | 04-from-scratch | Llama-style decoder (RoPE, RMSNorm, GQA, SwiGLU, KV cache) with tests that catch subtle bugs |
+| [`small-gpt-pretraining`](skills/04-llm-from-scratch/small-gpt-pretraining/) | 04-from-scratch | Pretrain a small GPT on TinyStories-scale data on a free GPU; resumable, bit-exact on CPU |
+| [`ab-test-analysis`](skills/01-data-analytics/ab-test-analysis/) | 01-analytics | Power, SRM check, Welch + Holm, CUPED, peeking warnings on a per-user CSV |
 
 Security skills are tested against **intentionally vulnerable apps** in [fixtures/](fixtures/): every
 `check.py` fails on the vulnerable app and passes on a correct fix (proved in CI with reference solutions).
@@ -211,7 +223,7 @@ See [arena/README.md](arena/README.md) to benchmark your agent with and without 
 | v0.1 | ✅ Tooling (lint/scan/index/install, CI on 3 OSes) · ✅ 5 skills · ✅ arena scorer + self-test · ⏳ first contestant runs |
 | v0.2 | ✅ 25 skills (16 security, 4 eval) · ✅ 5 vulnerable fixtures · ✅ eval harness · ✅ full OWASP LLM + Agentic coverage · ⏳ first uplift reports |
 | v0.3 | ✅ 11 voice-agent skills · ✅ `vuln-voice` fixture + scripted caller · ✅ 3 LLMOps skills · ✅ security P0 batch 2 (7 skills) |
-| v0.4 | ✅ training diagnostics (OOM, divergence, sanity checks) · ✅ VRAM estimation · ✅ SFT data curation · ⏳ serving, quantisation, fine-tuning, build-your-own-LLM path |
+| v0.4 | ✅ training diagnostics (OOM, divergence, sanity checks) · ✅ VRAM estimation · ✅ SFT data curation · ✅ finetune-or-not, LoRA/QLoRA, regression check · ✅ quantisation, local inference, serving stack · ✅ free GPUs · ✅ build-your-own-LLM path |
 | v0.5 | Breadth, public arena leaderboard, MCP discovery server, docs site |
 | v1.0 | All P0 skills, ≥ 40 Gold, full OWASP LLM + Agentic coverage |
 
