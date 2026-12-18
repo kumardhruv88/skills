@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 26,
+  "count": 27,
   "skills": [
     {
       "name": "skill-authoring",
@@ -689,6 +689,33 @@
       "description": "Defend an LLM app or agent against direct and indirect prompt injection (instructions hidden in user input, documents, web pages, emails, tool results, images or invisible Unicode) with layered controls that hold even when the model is fooled - privilege limits, data/instruction separation, output and action checks, approval gates, detection and tests. Use when the user asks about prompt injection or jailbreaks, builds a chatbot, RAG app or agent that reads untrusted content, sees the model obeying text from documents or tool output, or wants a guardrail.",
       "files": 2,
       "sha256": "30d29b9c534b396099b977786132b83244f00c015eb4c9b8af0268d4f8f1e50c"
+    },
+    {
+      "name": "voice-architecture-selection",
+      "path": "skills/13-voice-agents/voice-architecture-selection",
+      "domain": "13-voice-agents",
+      "type": "decision",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "architecture",
+        "livekit",
+        "pipecat",
+        "speech-to-speech",
+        "stt",
+        "tts",
+        "voice",
+        "webrtc"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Choose the architecture for a voice AI agent: cascaded pipeline (VAD, STT, LLM, TTS) vs speech-to-speech model, framework (Pipecat, LiveKit Agents, custom), transport (WebRTC, WebSocket, local audio, telephony) and where each model runs, using only free and self-hostable options. Produces a one-page decision record. Use when starting a voice agent, voice assistant, phone bot or talking avatar, comparing Pipecat and LiveKit, or deciding between cascade and realtime speech-to-speech.",
+      "files": 3,
+      "sha256": "83ea6ca3a9369439c30428961689a913f14e356e7a13728846f6e37876c3ea31"
     },
     {
       "name": "voice-latency-budget",
