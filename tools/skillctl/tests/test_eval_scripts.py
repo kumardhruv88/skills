@@ -118,5 +118,58 @@ class JudgeMetricsTests(unittest.TestCase):
                 self.assertEqual(jm.main(["--labels", str(p)]), 2)
 
 
+cr = load("skills/09-evals/regression-evals-in-ci/scripts/compare_runs.py", "compare_runs")
+
+
+def run(**cases):
+    return {k: {"pass": v[0], "tags": list(v[1:])} for k, v in cases.items()}
+
+
+class CompareRunsTests(unittest.TestCase):
+    def test_exact_mcnemar(self):
+        self.assertEqual(cr.mcnemar_exact(0, 0), 1.0)
+        self.assertEqual(cr.mcnemar_exact(1, 1), 1.0)
+        self.assertAlmostEqual(cr.mcnemar_exact(8, 1), 0.0390625)
+
+    def test_noise_passes(self):
+        base = run(**{f"c{i}": (i % 2 == 0,) for i in range(40)})
+        cand = dict(base, c0={"pass": False, "tags": []}, c1={"pass": True, "tags": []})
+        self.assertEqual(cr.compare(base, cand)["gate"], "pass")
+
+    def test_critical_regression_fails(self):
+        base = run(a=(True, "critical"), b=(False,))
+        cand = run(a=(False, "critical"), b=(True,))
+        r = cr.compare(base, cand)
+        self.assertEqual(r["gate"], "fail")
+        self.assertIn("critical", r["reasons"][0])
+
+    def test_significant_drop_fails(self):
+        base = run(**{f"c{i}": (True,) for i in range(100)})
+        cand = run(**{f"c{i}": (i >= 8,) for i in range(100)})
+        r = cr.compare(base, cand, max_drop=1.0)
+        self.assertEqual(r["gate"], "fail")
+        self.assertTrue(any("significant" in x for x in r["reasons"]))
+
+    def test_promptfoo_layout_and_cli(self):
+        import tempfile
+        pf = {"results": {"results": [
+            {"success": True, "vars": {"id": "a"}}, {"success": False, "vars": {"id": "b", "tags": "critical"}}]}}
+        with tempfile.TemporaryDirectory() as d:
+            b, c = Path(d) / "b.jsonl", Path(d) / "c.json"
+            b.write_text('{"id": "a", "pass": true}\n{"id": "b", "pass": true, "tags": ["critical"]}\n', encoding="utf-8")
+            c.write_text(json.dumps(pf), encoding="utf-8")
+            loaded = cr.load(c)
+            self.assertEqual(loaded["b"], {"pass": False, "tags": ["critical"]})
+            md = Path(d) / "s.md"
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(cr.main([str(b), str(c), "--markdown", str(md)]), 1)
+            self.assertIn("FAIL", md.read_text(encoding="utf-8"))
+
+    def test_shipped_example_passes_gate(self):
+        a = REPO / "skills/09-evals/regression-evals-in-ci/assets"
+        r = cr.compare(cr.load(a / "baseline.example.jsonl"), cr.load(a / "candidate.example.jsonl"))
+        self.assertEqual((r["gate"], r["regressions"]), ("pass", ["refund-no-receipt"]))
+
+
 if __name__ == "__main__":
     unittest.main()

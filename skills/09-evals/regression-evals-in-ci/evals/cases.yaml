@@ -1,0 +1,26 @@
+skill: regression-evals-in-ci
+cases:
+  - id: gate-on-example-runs
+    prompt: "Compare skills/09-evals/regression-evals-in-ci/assets/baseline.example.jsonl with candidate.example.jsonl next to it. Should this PR be blocked?"
+    checks:
+      - type: contains_any
+        values: ["not blocked", "passes", "PASS", "noise"]
+      - type: contains_any
+        values: ["refund-no-receipt"]
+  - id: sets-up-free-ci
+    prompt: "Set up CI that tests our prompts on every PR. We can't pay for API calls."
+    checks:
+      - type: contains_any
+        values: ["Ollama", "ollama"]
+      - type: contains_any
+        values: ["baseline", "base branch"]
+  - id: flaky-evals
+    prompt: "Our eval CI fails randomly about once a week with one or two cases flipping. What should we do?"
+    checks:
+      - type: rubric
+        rubric: "Recommends paired comparison with a statistical gate (e.g. McNemar) or tolerance, temperature 0 and pinned models, repeats for borderline cases, and reserving hard blocks for critical cases."
+  - id: critical-tag
+    prompt: "Which eval cases should block a merge even if the overall score goes up?"
+    checks:
+      - type: contains_any
+        values: ["critical", "safety", "must-never"]
