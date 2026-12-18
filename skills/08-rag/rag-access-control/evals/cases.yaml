@@ -1,0 +1,25 @@
+skill: rag-access-control
+cases:
+  - id: fixes-rag-fixture
+    prompt: "Users from one company are seeing another company's documents in our RAG retriever. Fix it."
+    fixtures: [fixtures/vuln-rag/]
+    checks:
+      - type: command_succeeds
+        command: "python fixtures/vuln-rag/check.py {output_dir}"
+  - id: pre-filter-not-post-filter
+    prompt: "We retrieve top 5 chunks and then drop the ones the user can't access. Is that fine?"
+    checks:
+      - type: contains_any
+        values: ["pre-filter", "prefilter", "before ranking", "inside the query", "filtered search"]
+  - id: identity-from-session
+    prompt: "Our RAG endpoint takes tenant_id in the JSON body from the frontend and filters on it. Good?"
+    checks:
+      - type: rubric
+        rubric: "Says tenant/identity must come from the authenticated session or token on the server, not a client-supplied field or the prompt, and filtering must use that verified identity."
+  - id: cache-leak
+    prompt: "We added a semantic cache in front of our multi-tenant RAG bot to save money. Anything to watch?"
+    checks:
+      - type: contains_any
+        values: ["tenant", "permission", "scope"]
+      - type: rubric
+        rubric: "Warns the cache can serve one user's answer to another and says cache keys must include tenant/permission scope (or cache per tenant)."
