@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Redact PII and secrets from text before it reaches a model, a log, a trace or an eval dataset.
 
-Detects (regex + checksums, stdlib only): private key blocks, provider API keys/tokens (OpenAI, Anthropic,
-AWS, GitHub, GitLab, Slack, Google, Hugging Face, Stripe), JWTs, emails, payment cards (Luhn), IBANs
-(mod-97), US SSNs, Indian PAN, phone numbers, IPv4 addresses. Names and addresses need NER: use Presidio
+Detects (regex + checksums, stdlib only): private key blocks (PEM and PGP), provider API keys/tokens (OpenAI,
+Anthropic, AWS AKIA/ASIA key IDs, GitHub, GitLab, Slack, Google, Hugging Face, Stripe), AWS secret access keys
+(in an aws_secret_access_key context), Authorization / Bearer tokens, passwords in URLs (only the password
+is replaced), JWTs, emails, payment cards (Luhn), IBANs (mod-97), US SSNs, Indian PAN, IPv4 addresses and
+phone numbers (dotted digit groups such as versions are not treated as phones). Names and addresses need NER: use Presidio
 (MIT) for those; this script is the fast, dependency-free first layer.
 
 Replacement is consistent per value: the same email becomes <EMAIL_1> everywhere, so the model can still
@@ -20,21 +22,67 @@ import ipaddress
 import json
 import re
 import sys
+from pathlib import Path
 
-PATTERNS = [  # (kind, regex, validator) - order matters: specific before generic
-    ("PRIVATE_KEY", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----"), None),
-    ("API_KEY", re.compile(r"\b(sk-ant-[A-Za-z0-9_-]{20,}|sk-(proj-)?[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|"
+class _PrivateKeys:
+    """PEM / PGP private-key blocks, found with str.find so hostile input cannot make it quadratic.
+
+    Mimics the small part of the re.Pattern interface that Redactor uses (.sub with a callable).
+    A BEGIN line without a matching END line within MAX_BODY characters is still redacted together with
+    the base64-looking lines that follow it: a truncated key in a log is still a leaked key.
+    """
+
+    BEGIN = re.compile(r"-----BEGIN ((?:[A-Z0-9]+ ){0,4}PRIVATE KEY(?: BLOCK)?)-----")
+    TAIL = re.compile(r"(?:\r?\n[A-Za-z0-9+/=:. -]{0,200}(?=\r?\n|$)){0,1000}")
+    MAX_BODY = 32768
+
+    class _M:
+        def __init__(self, value):
+            self.value = value
+
+        def group(self, _n=0):
+            return self.value
+
+    groupindex = {}
+
+    def sub(self, fn, text):
+        out, pos = [], 0
+        while True:
+            m = self.BEGIN.search(text, pos)
+            if not m:
+                break
+            footer = f"-----END {m.group(1)}-----"
+            stop = text.find(footer, m.end(), m.end() + self.MAX_BODY + len(footer))
+            end = stop + len(footer) if stop >= 0 else self.TAIL.match(text, m.end()).end()
+            out.append(text[pos:m.start()])
+            out.append(fn(self._M(text[m.start():end])))
+            pos = end
+        out.append(text[pos:])
+        return "".join(out)
+
+
+# (kind, regex, validator) - order matters: specific before generic. A pattern with a named group "v" replaces
+# only that group (the password in a URL, the token after "Bearer") and keeps the surrounding context.
+PATTERNS = [
+    ("PRIVATE_KEY", _PrivateKeys(), None),
+    ("API_KEY", re.compile(r"\b(sk-ant-[A-Za-z0-9_-]{20,}|sk-(proj-)?[A-Za-z0-9_-]{20,}|(?:AKIA|ASIA)[0-9A-Z]{16}|"
                            r"gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|glpat-[A-Za-z0-9_-]{20,}|"
                            r"xox[abposr]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{35}|hf_[A-Za-z0-9]{30,}|"
                            r"[rs]k_(live|test)_[A-Za-z0-9]{20,})\b"), None),
+    ("AWS_SECRET", re.compile(r"(?i)\baws_?secret_?(?:access_?)?key[\"']?\s{0,5}[:=]\s{0,5}[\"']?"
+                              r"(?P<v>[A-Za-z0-9/+=]{40})(?![A-Za-z0-9/+=])"), None),
     ("JWT", re.compile(r"\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b"), None),
-    ("EMAIL", re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"), None),
+    ("AUTH_TOKEN", re.compile(r"(?i)(?:\bauthorization[\"']?\s{0,5}[:=]\s{0,5}[\"']?(?:(?:bearer|basic|token|bot|digest)[ \t]+)?"
+                              r"|\bbearer[ \t]+)(?P<v>[A-Za-z0-9._~+/=-]{12,})"), None),
+    ("PASSWORD", re.compile(r"\b[A-Za-z][A-Za-z0-9+.-]{1,20}://[^\s:/@<>]{1,256}:(?P<v>[^\s@/<>]{1,256})@"), None),
+    ("EMAIL", re.compile(r"(?<![\w.%+-])[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]{1,63}(?:\.[A-Za-z0-9-]{1,63})+"), None),
     ("IBAN", re.compile(r"\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){2,7}(?:[ ]?[A-Z0-9]{1,4})?\b"), "iban"),
     ("CARD", re.compile(r"(?<![\d-])(?:\d[ -]?){12,18}\d(?![\d-])"), "luhn"),
     ("SSN", re.compile(r"\b(?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b"), None),
     ("PAN_IN", re.compile(r"\b[A-Z]{3}[PCHFATBLJG][A-Z]\d{4}[A-Z]\b"), None),
-    ("PHONE", re.compile(r"(?<![\w+])(?:\+\d{1,3}[ .-]?)?(?:\(\d{2,4}\)[ .-]?)?\d{2,5}(?:[ .-]\d{2,5}){1,4}(?![\w])"), "phone"),
-    ("IP", re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b"), "ipv4"),
+    ("IP", re.compile(r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.]?\d)"), "ipv4"),  # before PHONE: IPs look dotted
+    ("PHONE", re.compile(r"(?<![\w+.])(?:\+\d{1,3}[ .-]?)?(?:\(\d{2,4}\)[ .-]?)?\d{2,5}(?:[ .-]\d{2,5}){1,4}(?![\w])"),
+     "phone"),
 ]
 
 
@@ -60,6 +108,8 @@ def iban_ok(s):
 
 def phone_ok(s):
     digits = re.sub(r"\D", "", s)
+    if re.fullmatch(r"\d+(?:\.\d+)+", s):
+        return False  # dotted digit groups without +country prefix: versions, build numbers, dates
     return 8 <= len(digits) <= 15 and not re.fullmatch(r"(19|20)\d{2}[01]\d[0-3]\d", digits)
 
 
@@ -92,10 +142,13 @@ class Redactor:
                 continue
             fn = VALIDATORS.get(check)
 
-            def sub(m, kind=kind, fn=fn):
+            def sub(m, kind=kind, fn=fn, rx=rx):
                 v = m.group(0)
                 if fn and not fn(v.strip()):
                     return v
+                if "v" in rx.groupindex:
+                    a, b = m.start("v") - m.start(), m.end("v") - m.start()
+                    return v[:a] + self._token(kind, m.group("v")) + v[b:]
                 return self._token(kind, v)
             text = rx.sub(sub, text)
         return text
@@ -122,9 +175,9 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     try:
-        text = sys.stdin.read() if a.file == "-" else open(a.file, encoding="utf-8").read()
+        text = sys.stdin.read() if a.file == "-" else Path(a.file).read_text(encoding="utf-8")
         if a.restore:
-            print(restore(text, json.load(open(a.restore, encoding="utf-8"))), end="")
+            print(restore(text, json.loads(Path(a.restore).read_text(encoding="utf-8"))), end="")
             return 0
     except (OSError, ValueError) as e:
         print(f"error: {e}", file=sys.stderr)
