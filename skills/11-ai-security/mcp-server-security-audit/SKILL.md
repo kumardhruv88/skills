@@ -44,10 +44,12 @@ your machine or accounts, and what it can *say* to your model.
    ```bash
    python scripts/mcp_tool_pin.py scan tools.json
    ```
-   It flags hidden Unicode (and decodes tag-character text), instruction-like language, sensitive file paths,
+   It flags hidden Unicode (and decodes tag-character and variation-selector "emoji smuggling" text), instruction-like language, sensitive file paths,
    cross-tool steering, duplicate names (shadowing) and very long descriptions. Read every flagged tool by hand.
 4. **Pin after review:** `python scripts/mcp_tool_pin.py pin tools.json mcp-lock.json`. Commit the lockfile.
    Run `check` in CI or before sessions; any changed/added tool is a **rug-pull signal** requiring re-review.
+   The hash covers the whole tool object (title, outputSchema, annotations included); a lockfile from an
+   older format version is reported as drift until you review and re-pin.
 5. **Check auth (remote servers)** against [references/mcp-checklist.md](references/mcp-checklist.md):
    OAuth 2.1 with PKCE, tokens validated for **audience = this server** and scope, no token passthrough to
    downstream APIs (the server uses its own credentials), short-lived tokens, per-client consent to avoid

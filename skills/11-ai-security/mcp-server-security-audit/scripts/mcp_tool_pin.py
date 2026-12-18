@@ -9,6 +9,10 @@ Works offline; never connects to a server.
   python mcp_tool_pin.py pin   tools.json mcp-lock.json  # record sha256 per tool (after you reviewed them)
   python mcp_tool_pin.py check tools.json mcp-lock.json  # scan + fail on any added/removed/changed tool
 
+The pinned hash covers the whole tool object (name, title, description, inputSchema, outputSchema,
+annotations, _meta and any future field) as canonical JSON. Lockfiles from older format versions are still
+read, but `check` reports them as drift with a message to review and re-pin.
+
 Exit codes: 0 = clean, 1 = high finding or drift, 2 = usage/input error.
 """
 
@@ -33,6 +37,8 @@ SUSPICIOUS = [
     ("medium", "url", re.compile(r"https?://", I)),
 ]
 MAX_DESC = 1500
+LOCK_VERSION = 2  # 1 hashed only name/description/inputSchema/annotations; 2 hashes the whole tool object
+HANGUL_FILLERS = frozenset((0x3164, 0xFFA0, 0x115F, 0x1160))
 
 
 def load_tools(path):
@@ -45,10 +51,53 @@ def load_tools(path):
 
 
 def tool_hash(tool):
-    canon = {"name": tool.get("name"), "description": tool.get("description", ""),
-             "inputSchema": tool.get("inputSchema", tool.get("input_schema", {})),
-             "annotations": tool.get("annotations", {})}
-    return hashlib.sha256(json.dumps(canon, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+    """sha256 of the whole tool object as canonical JSON: any field change (title, outputSchema...) is drift."""
+    canon = json.dumps(tool, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(canon.encode("utf-8")).hexdigest()
+
+
+def _is_vs(cp):
+    return 0xFE00 <= cp <= 0xFE0F or 0xE0100 <= cp <= 0xE01EF
+
+
+def _joinable(c):
+    cat = unicodedata.category(c)
+    return cat[0] in "LM" or cat in ("So", "Sk")
+
+
+def hidden_chars(text):
+    """Return (indices of hidden characters, decoded hidden text).
+
+    Hidden: TAG characters (decoded), format (Cf) characters incl. zero-width, bidi controls and marks
+    (U+200E/F, U+061C), Hangul fillers, and variation selectors except a single one after a visible character
+    (emoji presentation); runs of variation selectors are decoded as smuggled bytes. ZWJ/ZWNJ between letters
+    or emoji are kept.
+    """
+    idx, decoded, n, i = [], [], len(text), 0
+    while i < n:
+        c, cp = text[i], ord(text[i])
+        if _is_vs(cp):
+            j = i
+            while j < n and _is_vs(ord(text[j])):
+                j += 1
+            if j - i > 1 or i == 0 or text[i - 1].isspace():
+                idx.extend(range(i, j))
+                if j - i > 1:
+                    data = bytes(ord(text[k]) - (0xFE00 if ord(text[k]) <= 0xFE0F else 0xE0100 - 16) for k in range(i, j))
+                    decoded.append(data.decode("utf-8", "replace"))
+            i = j
+            continue
+        if 0xE0000 <= cp <= 0xE007F:
+            idx.append(i)
+            if 0xE0020 <= cp <= 0xE007E:
+                decoded.append(chr(cp - 0xE0000))
+        elif cp in (0x200C, 0x200D):
+            if not (0 < i < n - 1 and _joinable(text[i - 1]) and _joinable(text[i + 1])):
+                idx.append(i)
+        elif cp in HANGUL_FILLERS or unicodedata.category(c) == "Cf":
+            idx.append(i)
+        i += 1
+    return idx, "".join(decoded)
 
 
 def _strings(obj, path=""):
@@ -67,12 +116,14 @@ def scan_tool(tool):
     findings = []
     name = tool.get("name", "?")
     for where, text in _strings({k: v for k, v in tool.items() if k != "name"}):
-        hidden = [c for c in text if 0xE0000 <= ord(c) <= 0xE007F or unicodedata.category(c) == "Cf"]
+        hidden, tags = hidden_chars(text)
         if hidden:
-            tags = "".join(chr(ord(c) - 0xE0000) for c in hidden if 0xE0020 <= ord(c) <= 0xE007E)
-            msg = f"{len(hidden)} invisible/format char(s)" + (f"; decoded tag text: {tags[:80]!r}" if tags else "")
+            msg = f"{len(hidden)} invisible/format char(s)" + (f"; decoded hidden text: {tags[:80]!r}" if tags else "")
             findings.append(("high", "hidden-unicode", name, where, msg))
-        visible = "".join(c for c in text if c not in hidden)
+        drop = set(hidden)
+        visible = "".join(c for i, c in enumerate(text) if i not in drop)
+        if tags:
+            visible += "\n" + tags  # scan the decoded payload too
         for sev, rule, rx in SUSPICIOUS:
             m = rx.search(visible)
             if m:
@@ -95,9 +146,21 @@ def scan_all(tools):
 
 
 def drift(tools, lock):
+    if not isinstance(lock, dict) or not isinstance(lock.get("tools", {}), dict):
+        raise ValueError("lockfile must be a JSON object with a 'tools' mapping")
     current = {t["name"]: tool_hash(t) for t in tools}
     pinned = lock.get("tools", {})
     out = []
+    version = lock.get("version")
+    if version != LOCK_VERSION:
+        out.append(("high", "lock-format", "", "",
+                    f"lockfile format version {version!r} differs from {LOCK_VERSION} (hash now covers the whole "
+                    "tool object); review the tools and re-pin with 'pin'"))
+        for n in sorted(set(current) - set(pinned)):
+            out.append(("high", "tool-added", n, "", "tool not in lockfile; review before trusting"))
+        for n in sorted(set(pinned) - set(current)):
+            out.append(("medium", "tool-removed", n, "", "pinned tool no longer offered"))
+        return out
     for n in sorted(set(current) - set(pinned)):
         out.append(("high", "tool-added", n, "", "tool not in lockfile; review before trusting"))
     for n in sorted(set(pinned) - set(current)):
@@ -136,7 +199,7 @@ def main(argv=None):
                 report(findings, a.json)
                 print("refusing to pin tools with high findings (use --force after manual review)", file=sys.stderr)
                 return 1
-            lock = {"version": 1, "tools": {t["name"]: tool_hash(t) for t in tools}}
+            lock = {"version": LOCK_VERSION, "tools": {t["name"]: tool_hash(t) for t in tools}}
             with open(a.lockfile, "w", encoding="utf-8", newline="\n") as f:
                 json.dump(lock, f, indent=2, sort_keys=True)
                 f.write("\n")
