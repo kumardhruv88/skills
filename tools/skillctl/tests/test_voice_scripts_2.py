@@ -131,5 +131,55 @@ class ChallengePhraseTests(unittest.TestCase):
             self.assertEqual(cp.main(["new", "--length", "2"]), 2)
 
 
+tt = load("skills/13-voice-agents/vad-and-turn-detection-tuning/scripts/turn_tuning.py", "turn_tuning")
+TT_ASSETS = REPO / "skills/13-voice-agents/vad-and-turn-detection-tuning/assets"
+
+
+class TurnTuningTests(unittest.TestCase):
+    ROWS = [{"_line": 1, "pauses_ms": []}, {"_line": 2, "pauses_ms": [100, 450]},
+            {"_line": 3, "pauses_ms": [900]}, {"_line": 4, "pauses_ms": [200]}]
+
+    def test_sweep_and_recommend(self):
+        table = tt.sweep(self.ROWS, [300, 500, 1000])
+        self.assertEqual([r["cutoffs"] for r in table], [2, 1, 0])
+        self.assertEqual(tt.recommend(table, 0.25)["threshold_ms"], 500)
+        self.assertEqual(tt.recommend(table, 0.0)["threshold_ms"], 1000)
+        self.assertIsNone(tt.recommend(tt.sweep(self.ROWS, [100]), 0.1))
+
+    def test_pause_equal_to_threshold_cuts_off(self):
+        self.assertEqual(tt.sweep([{"_line": 1, "pauses_ms": [500]}], [500])[0]["cutoffs"], 1)
+
+    def test_bad_pauses(self):
+        for bad in ([{"_line": 1, "pauses_ms": "1"}], [{"_line": 1, "pauses_ms": [-1]}],
+                    [{"_line": 1, "pauses_ms": [True]}], [{"_line": 1}]):
+            with self.assertRaises(ValueError):
+                tt.sweep(bad, [100])
+
+    def test_log_analysis(self):
+        rows = [{"_line": i, "user_speech_end_ms": 0, "turn_end_ms": d, "user_resumed": i == 0}
+                for i, d in enumerate([200, 300, 400, 500])]
+        rep = tt.analyze_log(rows)
+        self.assertEqual((rep["cutoffs"], rep["cutoff_rate"], rep["delay_p50_ms"]), (1, 0.25, 350.0))
+        for bad in ([{"_line": 1, "user_speech_end_ms": 10, "turn_end_ms": 5}],
+                    [{"_line": 1, "user_speech_end_ms": 0, "turn_end_ms": 5, "user_resumed": "no"}],
+                    [{"_line": 1, "turn_end_ms": 5}]):
+            with self.assertRaises(ValueError):
+                tt.analyze_log(bad)
+
+    def test_cli_examples(self):
+        with redirect_stdout(io.StringIO()) as out:
+            rc = tt.main(["sweep", str(TT_ASSETS / "pauses.example.jsonl"), "--by-lang", "--json"])
+        res = json.loads(out.getvalue())
+        self.assertEqual(rc, 0)
+        self.assertEqual(res["ALL"]["recommended"]["threshold_ms"], 1600)  # meets 5% only at 1.6 s of silence
+        self.assertIsNotNone(res["en"]["recommended"])
+        self.assertIsNone(res["hi-en"]["recommended"])
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(tt.main(["log", str(TT_ASSETS / "turns-log.example.jsonl"), "--max-p95-ms", "800"]), 0)
+            self.assertEqual(tt.main(["log", str(TT_ASSETS / "turns-log.example.jsonl"), "--max-p95-ms", "100"]), 1)
+        with redirect_stderr(io.StringIO()), redirect_stdout(io.StringIO()):
+            self.assertEqual(tt.main(["sweep", str(TT_ASSETS / "pauses.example.jsonl"), "--step", "0"]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()
