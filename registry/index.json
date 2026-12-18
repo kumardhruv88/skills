@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 11,
+  "count": 12,
   "skills": [
     {
       "name": "skill-authoring",
@@ -182,6 +182,42 @@
       "description": "Put a self-hosted LLM security gateway (LiteLLM proxy + Presidio, free and open source) between apps and models so provider keys never ship in app code and every call gets authentication, per-key budgets and rate limits, output caps, PII redaction, guardrails and audit logs. Includes a docker-compose stack defaulting to a local Ollama model and a config/source auditor. Use when the user calls LLM APIs from apps, worries about leaked API keys, cost blow-ups or PII going to providers, wants centralised guardrails, or asks for an AI/LLM gateway or proxy.",
       "files": 6,
       "sha256": "4273b456cfae2a4220ca8e70c8fda5f12cb4b5edb82216ff98b5d100534a8186"
+    },
+    {
+      "name": "mcp-server-security-audit",
+      "path": "skills/11-ai-security/mcp-server-security-audit",
+      "domain": "11-ai-security",
+      "type": "review",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "agents",
+        "mcp",
+        "oauth",
+        "security",
+        "supply-chain",
+        "tool-poisoning"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM01",
+        "LLM03",
+        "LLM06"
+      ],
+      "owasp_agentic": [
+        "ASI02",
+        "ASI03",
+        "ASI04"
+      ],
+      "atlas": [
+        "AML.T0010",
+        "AML.T0051"
+      ],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Audit MCP (Model Context Protocol) servers and client configs before and after connecting them - source and version pinning, tool poisoning and hidden instructions in tool descriptions, rug pulls (definitions changing after approval), tool shadowing, OAuth token audience checks and token passthrough, confused deputy, local server exposure (DNS rebinding, Origin checks), command injection and sandboxing. Includes an offline tool-definition scanner and lockfile pinner. Use when the user adds or reviews an MCP server, edits mcp.json or claude_desktop_config.json, builds an MCP server, or asks whether an MCP server is safe.",
+      "files": 3,
+      "sha256": "720928b62727dedb39b10a46095843a6d0f063c4d1e9539c01378002b6a73db5"
     },
     {
       "name": "output-handling-hardening",
