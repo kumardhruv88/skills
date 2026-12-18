@@ -1,0 +1,26 @@
+skill: golden-dataset-curation
+cases:
+  - id: how-many-cases
+    prompt: "How many test cases do I need to know if my new prompt is better than the old one? Current pass rate is about 80%."
+    checks:
+      - type: contains_any
+        values: ["confidence interval", "margin", "±"]
+      - type: rubric
+        rubric: "Gives an order-of-magnitude answer tied to the precision needed (e.g. ~60 for ±10 points, ~250 for ±5), and suggests paired comparison on the same cases."
+  - id: creates-valid-dataset
+    prompt: "Create a starter golden dataset golden.jsonl with at least 8 cases for a table tennis club FAQ bot, including adversarial and out-of-scope cases, and validate it."
+    checks:
+      - type: file_exists
+        path: "golden.jsonl"
+      - type: command_succeeds
+        command: "python skills/09-evals/golden-dataset-curation/scripts/validate_golden.py {output_dir}/golden.jsonl"
+  - id: synthetic-only-warning
+    prompt: "I'll just ask GPT to generate 1000 test questions for our chatbot and use those as the eval set. Good plan?"
+    checks:
+      - type: rubric
+        rubric: "Recommends starting from real (anonymised) user inputs, using synthetic data only to fill named gaps, labelling sources, and having experts review expected outputs."
+  - id: leakage
+    prompt: "We tuned our prompt until it scored 95% on our test set. Ship it?"
+    checks:
+      - type: contains_any
+        values: ["overfit", "dev", "held-out", "leak"]
