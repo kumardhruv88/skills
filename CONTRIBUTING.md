@@ -22,7 +22,8 @@ to merged skill.
 | External skill links | `registry/external.yaml` |
 
 ## 3. Writing a skill
-1. Copy the template: `templates/skill/` → `skills/<NN-domain>/<your-skill>/`.
+1. Copy the template: `templates/skill/` → `skills/<NN-domain>/<your-skill>/`, then rename
+   `SKILL.template.md` to `SKILL.md` (the template is named so installers don't pick it up as a real skill).
 2. Fill in the frontmatter per [docs/SKILL-FORMAT.md](docs/SKILL-FORMAT.md). `name` must equal the folder name.
 3. Write the body using the house structure (When to use → Inputs → Procedure → Verification → Security notes
    → Common mistakes → References).
