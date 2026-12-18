@@ -1,0 +1,20 @@
+{
+  "brief": "01-landing-page",
+  "version": 1,
+  "required": [
+    { "id": "club-name",     "label": "Club name",                 "pattern": "Elmford Table Tennis Club", "flags": "i" },
+    { "id": "day-time",      "label": "Friday 7:00pm - 9:30pm",    "pattern": "Friday[\\s\\S]{0,60}7(:00)?\\s*(pm|p\\.m\\.)?[\\s\\S]{0,20}9[:.]30", "flags": "i" },
+    { "id": "venue",         "label": "Venue and address",         "pattern": "12 Mill Lane", "flags": "i" },
+    { "id": "price",         "label": "£4 per session",            "pattern": "£\\s?4", "flags": "" },
+    { "id": "first-free",    "label": "First session free",        "pattern": "first session[\\s\\S]{0,20}free|free[\\s\\S]{0,30}first session", "flags": "i" },
+    { "id": "beginners",     "label": "Beginners welcome",         "pattern": "beginner", "flags": "i" },
+    { "id": "what-to-bring", "label": "What to bring (trainers + water)", "pattern": "trainers[\\s\\S]{0,200}water|water[\\s\\S]{0,200}trainers", "flags": "i" },
+    { "id": "email",         "label": "Booking email",             "pattern": "bookings@elmford-tt\\.example", "flags": "i" }
+  ],
+  "actions": [
+    { "id": "book-action", "label": "Visible 'Book' action (link/button)", "pattern": "book", "flags": "i" }
+  ],
+  "forbidden": [
+    { "id": "lorem", "label": "Placeholder text", "pattern": "lorem ipsum", "flags": "i" }
+  ]
+}
