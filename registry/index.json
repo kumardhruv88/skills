@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 16,
+  "count": 17,
   "skills": [
     {
       "name": "skill-authoring",
@@ -162,6 +162,33 @@
       "description": "Make LLM-as-judge evaluation trustworthy - write binary, criterion-specific judge prompts, label a calibration set with humans, measure the judge's true-positive and true-negative rates and Cohen's kappa, iterate on disagreements, and report a bias-corrected pass rate with a bootstrap confidence interval (script included). Use when the user grades LLM outputs with another LLM, uses Ragas/DeepEval/promptfoo model-graded metrics, asks whether an LLM judge can be trusted, sees eval scores that don't match human impressions, or picks a judge model.",
       "files": 5,
       "sha256": "b6cc31868633d6751efd5104aa9e7965f35051baae26fa62c57d80304981b807"
+    },
+    {
+      "name": "regression-evals-in-ci",
+      "path": "skills/09-evals/regression-evals-in-ci",
+      "domain": "09-evals",
+      "type": "workflow",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "ci",
+        "evals",
+        "github-actions",
+        "llmops",
+        "promptfoo",
+        "regression-testing"
+      ],
+      "requires": [
+        "golden-dataset-curation"
+      ],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Run LLM evals as regression tests on every pull request that touches prompts, models, retrieval or tools - promptfoo suite against a free local Ollama model on GitHub Actions, baseline vs candidate on the same cases, a paired statistical gate (McNemar) that blocks real regressions and any failing critical case while ignoring noise, and a Markdown summary on the PR. Use when the user wants CI for prompts or LLM features, asks how to stop prompt changes from breaking things, sets up promptfoo/DeepEval in CI, or gets flaky eval results.",
+      "files": 8,
+      "sha256": "459e6665cf7b1430c71fbdc67a65d4bb621797c2870f36c557c4c0d0249eba7f"
     },
     {
       "name": "agent-threat-model",
