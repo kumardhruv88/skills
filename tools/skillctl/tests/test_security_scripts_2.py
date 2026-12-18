@@ -321,3 +321,39 @@ class DependencyCheckTests(unittest.TestCase):
             self.assertEqual(cd.main(["--names", "pypi:reqeusts"]), 1)
         with redirect_stderr(io.StringIO()):
             self.assertEqual(cd.main(["--names", "cargo:serde"]), 2)
+
+
+sb = load("skills/11-ai-security/agent-sandboxing/scripts/sandbox_audit.py", "sandbox_audit")
+
+
+class SandboxAuditTests(unittest.TestCase):
+    def rules(self, text, sev=None):
+        return {r for s, r, _l, _m in sb.audit(text) if sev is None or s == sev}
+
+    def test_template_is_clean(self):
+        text = (REPO / "skills/11-ai-security/agent-sandboxing/assets/sandbox-compose.yml").read_text(encoding="utf-8")
+        self.assertEqual(sb.audit(text), [])
+
+    def test_dangerous_compose(self):
+        bad = ("services:\n  agent:\n    image: x\n    privileged: true\n    network_mode: host\n"
+               "    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock\n      - ~/.ssh:/root/.ssh:ro\n"
+               "      - /:/host\n    cap_add: [SYS_ADMIN]\n    environment:\n      OPENAI_API_KEY: sk-x\n")
+        high = self.rules(bad, "high")
+        self.assertTrue({"privileged", "host-network", "docker-socket", "credential-mount", "host-root-mount",
+                         "dangerous-cap"} <= high, high)
+        self.assertIn("secret-in-env", self.rules(bad))
+        self.assertIn("runs-as-root", self.rules(bad))
+
+    def test_docker_run_line(self):
+        r = self.rules("docker run --rm -v $HOME:/home/agent --network=host img")
+        self.assertIn("host-root-mount", r)
+        self.assertIn("host-network", r)
+        ok = ("docker run --rm --network none --read-only --user 1000:1000 --cap-drop ALL "
+              "--security-opt no-new-privileges --pids-limit 64 --memory 512m --cpus 1 -v ./ws:/work img")
+        self.assertEqual(sb.audit(ok), [])
+
+    def test_devcontainer_home_mount(self):
+        dc = '{"mounts": ["source=${localEnv:HOME}/.aws,target=/home/vscode/.aws,type=bind"], "remoteUser": "vscode"}'
+        self.assertIn("credential-mount", self.rules(dc))
+        home = '{"mounts": ["source=${localEnv:HOME},target=/home/vscode,type=bind"]}'
+        self.assertIn("host-root-mount", self.rules(home))
