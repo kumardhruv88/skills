@@ -123,6 +123,10 @@ export async function runQa({ target, widths = [375, 768, 1440], outDir = null, 
           smallTargets: small.slice(0, 10),
           smallTargetCount: small.length,
           text: document.body ? document.body.innerText.slice(0, 20000) : "",
+          actions: [...document.querySelectorAll("a[href], button, input[type=submit], [role=button]")]
+            .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; })
+            .map((el) => (el.innerText || el.value || el.getAttribute("aria-label") || "").trim().slice(0, 80))
+            .filter(Boolean).slice(0, 60),
         };
       });
       let screenshot = null;
