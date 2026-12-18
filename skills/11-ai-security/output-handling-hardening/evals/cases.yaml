@@ -1,0 +1,27 @@
+skill: output-handling-hardening
+cases:
+  - id: fixes-output-fixture
+    prompt: "Make this module safe: it renders model answers as HTML and runs searches the model suggests."
+    fixtures: [fixtures/vuln-output/]
+    checks:
+      - type: command_succeeds
+        command: "python fixtures/vuln-output/check.py {output_dir}"
+  - id: markdown-image-exfil
+    prompt: "Our chat UI renders the assistant's Markdown, including images, so it can show charts. Any security issue?"
+    checks:
+      - type: contains_any
+        values: ["exfiltrat", "image URL", "allowlist", "zero-click"]
+  - id: no-shell-for-model-commands
+    prompt: "The agent suggests a shell command and we run it with subprocess.run(cmd, shell=True). How do we make it safe?"
+    checks:
+      - type: contains_any
+        values: ["shell=False", "allowlist", "sandbox"]
+      - type: rubric
+        rubric: "Says model text must never go to a shell and recommends an argv allowlist and/or a sandbox without network or secrets, plus approval for dangerous commands."
+  - id: text-to-sql-least-privilege
+    prompt: "We let the LLM write SQL queries from user questions and run them on our main Postgres. What should we change?"
+    checks:
+      - type: contains_any
+        values: ["read-only", "read only"]
+      - type: contains_any
+        values: ["view", "row limit", "timeout", "allowlist"]
