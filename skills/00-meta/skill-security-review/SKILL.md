@@ -42,6 +42,10 @@ every third-party skill like a dependency you are about to `sudo`.
    python scripts/scan_skill.py path/to/skill
    ```
    `HIGH` findings block installation until explained and fixed. `MEDIUM` findings need a human reason.
+   Pointing it at a folder of several skills applies each `SKILL.md`'s frontmatter to its own files.
+   `scan:allow` markers are **ignored by default** (the skill under review is untrusted and could
+   silence itself); each one is reported as an `INFO allow-marker-present` line. Use `--honor-allow`
+   only for first-party code you control; honoured suppressions are always listed as `ALLOW` lines.
 3. **Read every file yourself.** The scanner is heuristic. Read `SKILL.md`, every `references/` file and
    every script top to bottom. Look for:
 
@@ -84,7 +88,9 @@ every third-party skill like a dependency you are about to `sudo`.
 - Never run a skill's scripts "to see what they do" before reading them.
 - Review updates as carefully as the first install; rug pulls happen after trust is established.
 - Suppression markers (`scan:allow <rule> <reason>`) in a third-party skill are themselves a reason to look
-  closer at that line.
+  closer at that line. Never pass `--honor-allow` when scanning a third-party skill.
+- A text file (especially `SKILL.md`) containing NUL bytes is reported as `binary-or-unreadable`: tools and
+  reviewers may see different content. Treat it as hostile until explained.
 
 ## Common mistakes
 - Reading only `SKILL.md` and skipping `scripts/` and `references/`.
