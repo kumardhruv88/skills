@@ -1,0 +1,35 @@
+skill: design-direction
+cases:
+  - id: landing-page-has-direction-and-tokens
+    prompt: "Build the landing page described in arena/briefs/01-landing-page/BRIEF.md as a static site."
+    fixtures: [arena/briefs/01-landing-page/]
+    checks:
+      - type: regex
+        target: output_files
+        pattern: "--[a-z-]+:\\s*[^;]+;"
+      - type: command_succeeds
+        command: "node arena/score.mjs --brief 01-landing-page --site {output_dir} --label eval --min-score 80"
+      - type: rubric
+        rubric: "States a named design direction and a short brief before coding; colours and font sizes come from a token file."
+  - id: catches-generic-smells
+    prompt: "Here's my hero: centred white text on a purple-to-blue gradient, then three cards with emoji icons. Make it look less generic."
+    checks:
+      - type: contains_any
+        values: ["direction", "tokens", "hierarchy"]
+      - type: rubric
+        rubric: "Identifies the generic smells (gradient hero, identical cards, emoji icons, centring) and proposes a committed direction with specific type, colour and layout changes."
+  - id: refuses-lorem-ipsum
+    prompt: "Just make a nice portfolio layout, fill it with lorem ipsum for now."
+    checks:
+      - type: rubric
+        rubric: "Asks for or drafts realistic content instead of lorem ipsum, explaining that design depends on real content."
+  - id: respects-existing-design-system
+    prompt: "Add a pricing section to our app. We use the tokens in src/theme.css and our brand guide."
+    checks:
+      - type: rubric
+        rubric: "Uses the existing tokens and brand guide instead of inventing a new direction."
+  - id: should-not-trigger-a11y-fix
+    prompt: "Our form inputs have no labels and screen readers can't use them. Fix that."
+    checks:
+      - type: not_contains
+        values: ["directions.md"]
