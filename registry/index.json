@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 9,
+  "count": 10,
   "skills": [
     {
       "name": "skill-authoring",
@@ -116,6 +116,42 @@
       "description": "Threat-model an LLM, RAG or agent application before building or shipping it. Maps data flows and trust boundaries, enumerates threats against OWASP LLM Top 10 2025, OWASP Agentic Top 10 2026 and MITRE ATLAS, rates them, and produces a THREAT_MODEL.md with owners and tests. Use when the user is designing or reviewing an AI feature, chatbot, copilot, RAG system or agent, asks \"is this secure?\", needs a security review or risk assessment of an AI system, or prepares for a launch, audit or pentest.",
       "files": 3,
       "sha256": "df7783b8edf8bacdba1223ef204c64cf5299f285d7e274776cdb08c8b323c161"
+    },
+    {
+      "name": "llm-security-gateway",
+      "path": "skills/11-ai-security/llm-security-gateway",
+      "domain": "11-ai-security",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "cost",
+        "gateway",
+        "litellm",
+        "llmops",
+        "pii",
+        "presidio",
+        "rate-limiting",
+        "security"
+      ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM02",
+        "LLM03",
+        "LLM10"
+      ],
+      "owasp_agentic": [
+        "ASI03"
+      ],
+      "atlas": [
+        "AML.T0029",
+        "AML.T0034"
+      ],
+      "version": "0.1.0",
+      "verified": "2026-12-18",
+      "description": "Put a self-hosted LLM security gateway (LiteLLM proxy + Presidio, free and open source) between apps and models so provider keys never ship in app code and every call gets authentication, per-key budgets and rate limits, output caps, PII redaction, guardrails and audit logs. Includes a docker-compose stack defaulting to a local Ollama model and a config/source auditor. Use when the user calls LLM APIs from apps, worries about leaked API keys, cost blow-ups or PII going to providers, wants centralised guardrails, or asks for an AI/LLM gateway or proxy.",
+      "files": 6,
+      "sha256": "4273b456cfae2a4220ca8e70c8fda5f12cb4b5edb82216ff98b5d100534a8186"
     },
     {
       "name": "output-handling-hardening",
