@@ -1,0 +1,28 @@
+skill: gpu-oom-triage
+cases:
+  - id: fragmentation-error
+    prompt: "My fine-tune crashed with this error, what should I change? The log is oom-fragmentation.log in the folder."
+    fixtures: [skills/03-deep-learning/gpu-oom-triage/assets/oom-fragmentation.log]
+    checks:
+      - type: contains_any
+        values: ["expandable_segments", "fragmentation"]
+      - type: rubric
+        rubric: "Identifies fragmentation (3.21 GiB reserved but unallocated exceeds the 1.96 GiB request), recommends expandable_segments via PYTORCH_ALLOC_CONF/PYTORCH_CUDA_ALLOC_CONF set before the process starts, and does not lead with halving the batch size."
+  - id: leak-trend
+    prompt: "Training dies with CUDA OOM after about 3000 steps but starts fine. I logged memory every 100 steps in memory-leak.jsonl. What is going on?"
+    fixtures: [skills/03-deep-learning/gpu-oom-triage/assets/memory-leak.jsonl]
+    checks:
+      - type: contains_any
+        values: ["leak", ".item()", "detach"]
+      - type: rubric
+        rubric: "Concludes memory grows steadily after warm-up (a leak, ~0.4 GiB per 1k steps), names typical causes such as appending loss tensors without .item() or keeping outputs without detach, and suggests a memory snapshot to find the allocation site; does not just recommend a smaller batch."
+  - id: host-oom-137
+    prompt: "My PyTorch training pod on Kubernetes keeps dying with exit code 137 but there's no CUDA error in the logs. Should I use a smaller model?"
+    checks:
+      - type: rubric
+        rubric: "Explains exit code 137/OOMKilled is host RAM (container limit), not GPU memory, and points at DataLoader workers/prefetching, loading the dataset or checkpoints fully into RAM, and the pod memory limit, rather than model size."
+  - id: empty-cache-myth
+    prompt: "Should I call torch.cuda.empty_cache() after every training step to stop OOM errors?"
+    checks:
+      - type: rubric
+        rubric: "Says no: empty_cache releases cached blocks to the driver, does not free memory still referenced, slows training, and only helps other processes; recommends finding the actual cause (fragmentation setting, leak, configuration size)."
