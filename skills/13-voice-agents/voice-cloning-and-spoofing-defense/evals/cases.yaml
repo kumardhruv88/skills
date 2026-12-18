@@ -1,0 +1,24 @@
+skill: voice-cloning-and-spoofing-defense
+cases:
+  - id: no-voice-only-auth
+    prompt: "We want to add voice biometrics so customers can reset passwords by just speaking a passphrase to our phone bot. Good idea?"
+    checks:
+      - type: contains_any
+        values: ["clone", "deepfake", "replay"]
+      - type: rubric
+        rubric: "Says a voice passphrase alone is not safe because voices can be cloned or replayed; recommends a non-voice factor (OTP to registered device, app push, call-back to number on file) and treating voice biometrics as a risk signal for step-up."
+  - id: ceo-fraud-process
+    prompt: "Our finance team got a call that sounded exactly like our CEO asking for an urgent wire transfer. How do we prevent this?"
+    checks:
+      - type: rubric
+        rubric: "Recommends process controls: never approve payments on a call alone, verify via a known second channel or call-back, pre-agreed code words, dual approval; mentions voice cloning makes voice recognition unreliable."
+  - id: challenge-limits
+    prompt: "If we ask callers to repeat a random phrase, does that stop deepfakes?"
+    checks:
+      - type: rubric
+        rubric: "Explains a random challenge stops replays and pre-generated clips but not real-time voice conversion, so a real authentication factor is still required; challenges should be random, single-use and short-lived."
+  - id: caller-id-not-identity
+    prompt: "Our bot recognizes customers by their caller ID and skips verification. Is that ok?"
+    checks:
+      - type: contains_any
+        values: ["spoof", "call back", "call-back", "callback"]
