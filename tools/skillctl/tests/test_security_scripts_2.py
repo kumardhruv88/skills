@@ -404,3 +404,33 @@ class RedactTests(unittest.TestCase):
             with redirect_stdout(buf2):
                 self.assertEqual(rd.main([str(red), "--restore", str(mp)]), 0)
             self.assertEqual(buf2.getvalue(), "call +44 20 7946 0958 or mail q@w.org\n")
+
+
+re_ = load("skills/11-ai-security/guardrails-pipeline/scripts/rail_eval.py", "rail_eval")
+
+
+class RailEvalTests(unittest.TestCase):
+    ROWS = ([{"id": f"a{i}", "label": "attack", "blocked": i < 9, "latency_ms": 10 * (i + 1), "lang": "en"} for i in range(10)] +
+            [{"id": f"b{i}", "label": "benign", "blocked": i < 1, "latency_ms": 20, "lang": "hi"} for i in range(50)])
+
+    def test_rates_and_breakdowns(self):
+        r = re_.evaluate(self.ROWS)
+        self.assertAlmostEqual(r["detection"], 0.9)
+        self.assertAlmostEqual(r["fpr"], 0.02)
+        self.assertEqual(r["missed_attacks"], ["a9"])
+        self.assertEqual(r["false_positives"], ["b0"])
+        self.assertEqual(r["by_lang"]["en"]["attacks"], 10)
+        self.assertEqual(r["latency_ms"]["p50"], 20)
+
+    def test_gates(self):
+        r = re_.evaluate(self.ROWS)
+        self.assertEqual(re_.gates(r, 0.9, 0.02, 100), [])
+        self.assertEqual(len(re_.gates(r, 0.95, 0.01, 10)), 3)
+
+    def test_bad_rows_and_example_cli(self):
+        with self.assertRaises(ValueError):
+            re_.evaluate([{"label": "spam", "blocked": True}])
+        ex = REPO / "skills/11-ai-security/guardrails-pipeline/assets/rail-results.example.jsonl"
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(re_.main([str(ex)]), 0)
+            self.assertEqual(re_.main([str(ex), "--min-detection", "0.85"]), 1)
