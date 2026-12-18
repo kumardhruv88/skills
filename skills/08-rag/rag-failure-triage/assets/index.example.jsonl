@@ -1,0 +1,14 @@
+{"id": "vpn-setup", "text": "To connect to the office VPN, install the WireGuard client and import your profile from the IT portal."}
+{"id": "vpn-error-809", "text": "VPN error 809 means a firewall between you and the office is blocking the tunnel. Ask the network team to open UDP port 51820."}
+{"id": "password-reset", "text": "Reset your password at the self-service portal. Passwords expire every 90 days and cannot reuse the last five."}
+{"id": "mfa-enrol", "text": "Enrol multi-factor authentication with an authenticator app before your first sign-in from outside the office."}
+{"id": "laptop-performance", "text": "If a machine feels slow, restart it, close unused browser tabs and free disk space. Machines older than four years can be replaced."}
+{"id": "printer-floor3", "text": "Printers on floor 3 use the queue PRN-3A. Install the printer driver from the software centre."}
+{"id": "mailbox-quota", "text": "Each mailbox has a 50 GB quota. Archive old mail to stay under the limit."}
+{"id": "lost-device", "text": "Report lost or stolen equipment to security immediately so the device can be locked and wiped remotely."}
+{"id": "software-request", "text": "Request new software through the software centre. Licensed tools need approval from your manager."}
+{"id": "update-0x80070005", "text": "Update error 0x8007 0005 is an access denied error. Run the updater as an administrator."}
+{"id": "remote-working", "text": "When working from home, use the VPN for internal sites and keep your laptop updated."}
+{"id": "monitor-request", "text": "Staff can request one extra monitor per desk through the software centre hardware catalogue."}
+{"id": "phishing-report", "text": "Forward suspicious emails to the security team using the Report Phishing button. Do not click links in them."}
+{"id": "security-incident-0412", "text": "Incident 0412: VPN credentials of three staff were phished. Restricted to the security team."}

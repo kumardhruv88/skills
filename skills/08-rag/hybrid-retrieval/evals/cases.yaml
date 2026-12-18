@@ -1,0 +1,35 @@
+skill: hybrid-retrieval
+cases:
+  - id: fusion-demo
+    prompt: "Our dense retriever misses error codes. Using skills/08-rag/hybrid-retrieval/assets, build a BM25 run, fuse it with dense.run and show whether hybrid beats both."
+    checks:
+      - type: command_succeeds
+        command: "python skills/08-rag/hybrid-retrieval/scripts/hybrid.py bm25 skills/08-rag/hybrid-retrieval/assets/corpus.jsonl skills/08-rag/hybrid-retrieval/assets/queries.jsonl --out {output_dir}/bm25.run"
+      - type: contains_any
+        values: ["RRF", "reciprocal rank fusion", "Reciprocal Rank Fusion"]
+      - type: rubric
+        rubric: "Runs BM25 and fusion, compares recall@k / MRR / nDCG of BM25, dense and fused runs on the same qrels, and reports that fusion beats both single retrievers on the example (MRR@10 about 0.81 vs 0.63 and 0.68)."
+  - id: raw-score-sum-trap
+    prompt: "I combine BM25 and cosine similarity by adding the two scores. Results are mostly keyword matches. Why?"
+    checks:
+      - type: contains_any
+        values: ["normalis", "normaliz", "scale", "unbounded"]
+      - type: rubric
+        rubric: "Explains BM25 scores are unbounded while cosine is bounded so BM25 dominates; recommends RRF (rank-based) or per-query normalisation (min-max/z-score) with weights tuned on held-out labelled queries."
+  - id: filter-before-fusion
+    prompt: "We run BM25 and vector search, fuse the top 20 with RRF, then drop documents the user can't access. OK?"
+    checks:
+      - type: contains_any
+        values: ["pre-filter", "before ranking", "inside the query", "both retrievers", "each retriever"]
+      - type: not_contains
+        values: ["that's fine", "that is fine"]
+  - id: reranker-cannot-fix-recall
+    prompt: "Our recall@100 is 0.55. Should we add a cross-encoder re-ranker to fix it?"
+    checks:
+      - type: rubric
+        rubric: "Says a re-ranker only reorders the candidates it receives, so it cannot raise recall@100; fix first-stage recall (hybrid BM25 + dense, chunking, embeddings) and then measure the re-ranker on nDCG@10 and latency."
+  - id: not-for-embedding-choice
+    prompt: "Which embedding model should we use for Japanese legal documents?"
+    checks:
+      - type: rubric
+        rubric: "Treats this as an embedding model selection question (benchmarks on own data, licence, language support), not a hybrid fusion tutorial; may mention hybrid only as a complement."

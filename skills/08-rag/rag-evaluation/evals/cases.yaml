@@ -1,0 +1,35 @@
+skill: rag-evaluation
+cases:
+  - id: example-run
+    prompt: "Score our RAG run skills/08-rag/rag-evaluation/assets/results.example.jsonl against skills/08-rag/rag-evaluation/assets/golden.example.jsonl and tell me what is wrong."
+    checks:
+      - type: command_succeeds
+        command: "python skills/08-rag/rag-evaluation/scripts/rag_eval.py --golden skills/08-rag/rag-evaluation/assets/golden.example.jsonl --results skills/08-rag/rag-evaluation/assets/results.example.jsonl"
+      - type: contains_any
+        values: ["recall", "Recall"]
+      - type: rubric
+        rubric: "Reports retrieval and generation separately (recall about 0.81; faithfulness 6/8; correctness 4/8), mentions the unanswerable question g10 was answered with a citation that was never retrieved, and the false abstention on g07; notes intervals are wide with 10 questions."
+  - id: single-score-trap
+    prompt: "Ragas gives our bot 0.92 faithfulness, so the RAG system is 92% accurate, right?"
+    checks:
+      - type: contains_any
+        values: ["retrieval", "recall"]
+      - type: rubric
+        rubric: "Says no: faithfulness only checks support by the retrieved context, not correctness or retrieval quality; it is an LLM-judged metric that needs calibration against human labels; recommends measuring retrieval recall, correctness and abstention separately."
+  - id: refusal-both-ways
+    prompt: "Our bot now refuses 100% of unanswerable questions in the eval. Great result?"
+    checks:
+      - type: contains_any
+        values: ["false abstention", "over-refus", "answerable questions", "refuses answerable"]
+  - id: ci-gate
+    prompt: "Add a CI check that blocks deploys when RAG quality drops."
+    checks:
+      - type: regex
+        pattern: "rag_eval\\.py|--min-recall|--min-faithfulness"
+      - type: rubric
+        rubric: "Proposes gating on retrieval (recall/nDCG) and generation (faithfulness/correctness/abstention) thresholds from a fixed, versioned golden set, ideally on a conservative interval bound, with a pinned judge."
+  - id: not-for-chunk-debugging
+    prompt: "Question 17 keeps failing in our RAG eval even though the right PDF is in the index. Why?"
+    checks:
+      - type: rubric
+        rubric: "Treats this as a per-question triage (is the doc parsed, chunked, retrieved, ranked within k, kept in context, used faithfully, cited) rather than only reporting aggregate metrics; may point to rag-failure-triage."

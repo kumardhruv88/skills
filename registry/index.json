@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 81,
+  "count": 84,
   "skills": [
     {
       "name": "skill-authoring",
@@ -704,6 +704,37 @@
       "sha256": "e1b825bd5dfba6bb88b3cd1c7d85b540ca279c44279bf947903afac4ae7ee85c"
     },
     {
+      "name": "hybrid-retrieval",
+      "path": "skills/08-rag/hybrid-retrieval",
+      "domain": "08-rag",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "bm25",
+        "evals",
+        "hybrid-search",
+        "rag",
+        "reranking",
+        "retrieval",
+        "rrf",
+        "vector-db"
+      ],
+      "requires": [
+        "rag-golden-dataset"
+      ],
+      "owasp_llm": [
+        "LLM08"
+      ],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Build and tune hybrid retrieval for RAG - BM25 keyword search plus dense vectors, fused with Reciprocal Rank Fusion (k=60) or normalised weighted scores, an optional cross-encoder re-ranker, and permission/metadata filters applied before ranking - and prove it beats each retriever alone with recall@k, MRR and nDCG on labelled queries. Includes a standard-library script for BM25, RRF/min-max/z-score fusion and TREC-run evaluation. Use when RAG misses exact terms (error codes, SKUs, names, acronyms), dense search returns near-misses, the user asks about BM25, hybrid search, RRF, re-ranking or alpha weighting, or picks between OpenSearch, Elasticsearch, Qdrant, Weaviate, pgvector, LanceDB, Vespa or Tantivy for keyword plus vector search.",
+      "files": 7,
+      "sha256": "b8bc0a1009398767d9659faf5db91f517ba08286f4fe63c5555968cb6c491bac"
+    },
+    {
       "name": "rag-access-control",
       "path": "skills/08-rag/rag-access-control",
       "domain": "08-rag",
@@ -732,6 +763,72 @@
       "description": "Enforce document-level permissions and tenant isolation in RAG so users only retrieve what they are allowed to read - identity from the session not the prompt, ACL metadata captured at ingestion, filtering inside the vector query (pre-filter, not post-filter), deny by default, permission sync and leak tests. Covers pgvector RLS, Qdrant, Weaviate, Milvus, Chroma and LanceDB. Use when building multi-user or multi-tenant RAG, enterprise search or a chatbot over internal documents, or when a user sees content they should not.",
       "files": 2,
       "sha256": "d5f7441a6301e3ffe1aa0b8aea485774b82334a8b4b435ef8011c39e03aae109"
+    },
+    {
+      "name": "rag-evaluation",
+      "path": "skills/08-rag/rag-evaluation",
+      "domain": "08-rag",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "ci",
+        "citations",
+        "evals",
+        "faithfulness",
+        "llm-as-judge",
+        "rag",
+        "retrieval"
+      ],
+      "requires": [
+        "llm-as-judge-calibration",
+        "rag-golden-dataset"
+      ],
+      "owasp_llm": [
+        "LLM08",
+        "LLM09"
+      ],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Evaluate a RAG system end to end with retrieval and generation measured separately - recall@k, precision, MRR, nDCG and context recall/precision for retrieval; faithfulness, correctness, citation precision/recall and refusal on unanswerable questions for generation - on a golden set with relevant document ids, with Wilson confidence intervals, a per-question failure table and CI gates. Includes a standard-library scorer. Use when the user asks how good their RAG or chatbot over documents is, compares chunking, embeddings, re-rankers, prompts or models, wants Ragas, DeepEval, TruLens, promptfoo or Phoenix metrics they can trust, sees faithfulness scores that disagree with users, or needs a release gate for a RAG pipeline.",
+      "files": 5,
+      "sha256": "e01e66e1c8b995126fb32ee337b562899620ad3667df41ec29e6e4e3e90e9ecd"
+    },
+    {
+      "name": "rag-failure-triage",
+      "path": "skills/08-rag/rag-failure-triage",
+      "domain": "08-rag",
+      "type": "diagnostic",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "access-control",
+        "chunking",
+        "citations",
+        "debugging",
+        "rag",
+        "retrieval",
+        "security",
+        "triage"
+      ],
+      "requires": [
+        "rag-evaluation",
+        "rag-golden-dataset"
+      ],
+      "owasp_llm": [
+        "LLM02",
+        "LLM08",
+        "LLM09"
+      ],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Diagnose why a RAG system answers wrongly by assigning each failing question to the pipeline stage that broke - document never ingested, lost in parsing or chunking, retrieval miss, ranked below the cut-off, dropped or buried during context assembly, unfaithful or over-cautious generation, wrong or fabricated citations, or a permission (ACL) leak - with evidence per question and a count per stage so the biggest bucket is fixed first. Includes a standard-library triage script. Use when a RAG bot or chatbot over documents gives wrong, incomplete or made-up answers, says it doesn't know although the document exists, cites the wrong source, shows a user a document they should not see, or RAG eval scores dropped and nobody knows why.",
+      "files": 7,
+      "sha256": "33e8a97c36bba3a7a238c15e392fa05381f8b7a2939372e21e269658de40819c"
     },
     {
       "name": "rag-golden-dataset",

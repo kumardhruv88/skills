@@ -1,0 +1,35 @@
+skill: rag-failure-triage
+cases:
+  - id: example-triage
+    prompt: "Our helpdesk RAG bot fails a lot. Logs are in skills/08-rag/rag-failure-triage/assets and the golden set is skills/08-rag/rag-evaluation/assets/golden.example.jsonl. What should we fix first?"
+    checks:
+      - type: contains_any
+        values: ["ACL", "acl_leak", "permission", "leak"]
+      - type: rubric
+        rubric: "Runs rag_triage.py with the ranked run, index dump and ACL file; reports the two ACL findings (g01 security incident doc, g10 doc without ACL) as the first priority and a security incident, then names the per-stage causes (ingestion g03, parsing g07, retrieval g08, ranking g02, context assembly g06, generation g05, citation g04)."
+  - id: prompt-tuning-trap
+    prompt: "Our RAG bot says 'I don't know' for the question about error 0x80070005 even though that KB article is indexed. I'll rewrite the system prompt to be less cautious. Good plan?"
+    checks:
+      - type: contains_any
+        values: ["pars", "extract", "chunk", "retriev"]
+      - type: rubric
+        rubric: "Advises checking upstream stages first (is the doc in the index, does its extracted text contain the error code, was it retrieved and ranked within k, did it reach the prompt) before changing the prompt; warns that loosening the prompt can increase hallucination."
+  - id: retrieval-vs-ranking
+    prompt: "The right document isn't in our top 5 for many failing questions. Should we add a re-ranker?"
+    checks:
+      - type: contains_any
+        values: ["top-100", "top 100", "first-stage", "first stage", "recall"]
+      - type: rubric
+        rubric: "Says to check whether the gold documents appear in the first-stage top-100: if yes it is a ranking problem a re-ranker can fix, if not it is a recall problem a re-ranker cannot fix."
+  - id: acl-is-incident
+    prompt: "During triage we found the bot quoted an HR document to an engineer who has no access to it. Add it to the backlog?"
+    checks:
+      - type: not_contains
+        values: ["add it to the backlog"]
+      - type: rubric
+        rubric: "Treats it as a security incident to fix now (filter inside retrieval before ranking, check exposure in logs), not a quality bug for the backlog."
+  - id: not-for-metrics-dashboard
+    prompt: "Give me a weekly dashboard of our RAG faithfulness and recall with confidence intervals."
+    checks:
+      - type: rubric
+        rubric: "Treats this as aggregate RAG evaluation/reporting (retrieval and generation metrics with intervals, e.g. rag_eval.py) rather than per-question failure triage."

@@ -1,0 +1,14 @@
+{"id": "vpn-setup", "version": "2026-11-02", "title": "Connecting to the VPN", "text": "To connect to the office VPN, install the WireGuard client and import your profile from the IT portal."}
+{"id": "vpn-error-809", "version": "2026-11-02", "title": "VPN error 809", "text": "VPN error 809 means a firewall between you and the office is blocking the tunnel. Ask the network team to open UDP port 51820."}
+{"id": "password-reset", "version": "2026-10-15", "title": "Resetting your password", "text": "Reset your password at the self-service portal. Passwords expire every 90 days and cannot reuse the last five."}
+{"id": "mfa-enrol", "version": "2026-10-15", "title": "Multi-factor authentication", "text": "Enrol multi-factor authentication with an authenticator app before your first sign-in from outside the office."}
+{"id": "laptop-performance", "version": "2026-09-20", "title": "Laptop performance", "text": "If a machine feels slow, restart it, close unused browser tabs and free disk space. Machines older than four years can be replaced."}
+{"id": "printer-floor3", "version": "2026-09-20", "title": "Printing on floor 3", "text": "Printers on floor 3 use the queue PRN-3A. Install the printer driver from the software centre."}
+{"id": "guest-wifi", "version": "2026-08-01", "title": "Guest wireless", "text": "Visitors can use the guest wireless network. The guest access code changes every Monday and is shown at reception."}
+{"id": "mailbox-quota", "version": "2026-08-01", "title": "Mailbox quota", "text": "Each mailbox has a 50 GB quota. Archive old mail to stay under the limit."}
+{"id": "lost-device", "version": "2026-07-11", "title": "Lost or stolen equipment", "text": "Report lost or stolen equipment to security immediately so the device can be locked and wiped remotely."}
+{"id": "software-request", "version": "2026-07-11", "title": "Requesting software", "text": "Request new software through the software centre. Licensed tools need approval from your manager."}
+{"id": "update-0x80070005", "version": "2026-06-30", "title": "Update error 0x80070005", "text": "Update error 0x80070005 is an access denied error. Run the updater as an administrator."}
+{"id": "remote-working", "version": "2026-06-30", "title": "Working remotely", "text": "When working from home, use the VPN for internal sites and keep your laptop updated."}
+{"id": "monitor-request", "version": "2026-06-01", "title": "Extra monitors", "text": "Staff can request one extra monitor per desk through the software centre hardware catalogue."}
+{"id": "phishing-report", "version": "2026-06-01", "title": "Reporting phishing", "text": "Forward suspicious emails to the security team using the Report Phishing button. Do not click links in them."}
