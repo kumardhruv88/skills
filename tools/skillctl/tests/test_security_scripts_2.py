@@ -265,3 +265,59 @@ class EnvelopeTests(unittest.TestCase):
         finally:
             if old is not None:
                 os.environ["AGENT_MSG_KEY"] = old
+
+
+cd = load("skills/11-ai-security/hallucinated-dependency-check/scripts/check_deps.py", "check_deps")
+
+
+class DependencyCheckTests(unittest.TestCase):
+    def rules(self, eco, name):
+        return {f[1] for f in cd.offline_findings(eco, name)}
+
+    def test_edit_distance(self):
+        self.assertEqual(cd.edit_distance("reqeusts", "requests"), 1)   # transposition
+        self.assertEqual(cd.edit_distance("loadash", "lodash"), 1)
+        self.assertEqual(cd.edit_distance("numpy", "numpy"), 0)
+
+    def test_offline_rules(self):
+        self.assertEqual(self.rules("pypi", "requests"), set())
+        self.assertEqual(self.rules("pypi", "Scikit_Learn"), set())      # normalised popular name
+        self.assertIn("typosquat", self.rules("pypi", "reqeusts"))
+        self.assertIn("typosquat", self.rules("npm", "expresss"))
+        self.assertIn("affix", self.rules("pypi", "python-requests"))
+        self.assertEqual(self.rules("pypi", "my-internal-tool"), set())
+        self.assertEqual(self.rules("npm", "pg"), set())                 # short names don't fuzzy-match
+
+    def test_parse_manifests(self):
+        with tempfile.TemporaryDirectory() as d:
+            req = Path(d) / "requirements.txt"
+            req.write_text("requests>=2  # http\n-r other.txt\nnumpy==2.1\ngit+https://x/y.git\n\npandas[parquet]\n", encoding="utf-8")
+            self.assertEqual([n for _e, n in cd.parse_file(req)], ["requests", "numpy", "pandas"])
+            pj = Path(d) / "package.json"
+            pj.write_text(json.dumps({"dependencies": {"react": "^19"}, "devDependencies": {"vitest": "^2"}}), encoding="utf-8")
+            self.assertEqual(cd.parse_file(pj), [("npm", "react"), ("npm", "vitest")])
+            pp = Path(d) / "pyproject.toml"
+            pp.write_text('[project]\nname = "x"\ndependencies = [\n  "httpx>=0.27",\n  "pydantic",\n]\n'
+                          '[tool.poetry.dependencies]\npython = "^3.10"\nrich = "^13"\n', encoding="utf-8")
+            self.assertEqual(sorted(n for _e, n in cd.parse_file(pp)), ["httpx", "pydantic", "rich"])
+
+    def test_online_with_fake_registry(self):
+        import datetime as dt
+        today = dt.datetime(2026, 12, 18, tzinfo=dt.timezone.utc)
+        old = {"releases": {"1.0": [{"upload_time_iso_8601": "2020-01-01T00:00:00Z"}], "2.0": [{"upload_time_iso_8601": "2024-01-01T00:00:00Z"}]}}
+        new = {"releases": {"0.1": [{"upload_time_iso_8601": "2026-12-10T00:00:00Z"}]}}
+        reg = {"https://pypi.org/pypi/oldpkg/json": old, "https://pypi.org/pypi/newpkg/json": new,
+               "https://registry.npmjs.org/@scope%2Fpkg": {"time": {"created": "2019-05-01T00:00:00.000Z"}, "versions": {"1": {}, "2": {}}}}
+        fetch = reg.get
+        self.assertEqual(cd.online_findings("pypi", "oldpkg", 90, fetch, today), [])
+        rules = {f[1] for f in cd.online_findings("pypi", "newpkg", 90, fetch, today)}
+        self.assertEqual(rules, {"new-package", "few-releases"})
+        self.assertEqual(cd.online_findings("pypi", "ghostpkg", 90, fetch, today)[0][1], "not-found")
+        self.assertEqual(cd.online_findings("npm", "@scope/pkg", 90, fetch, today), [])
+
+    def test_cli(self):
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(cd.main(["--names", "pypi:requests", "npm:react"]), 0)
+            self.assertEqual(cd.main(["--names", "pypi:reqeusts"]), 1)
+        with redirect_stderr(io.StringIO()):
+            self.assertEqual(cd.main(["--names", "cargo:serde"]), 2)
