@@ -1,0 +1,66 @@
+# Roadmap
+
+Small, shippable steps. Each milestone ends with something installable and measurable.
+
+## Phase 0 — Foundations (v0.0.x) ✅ in progress
+- [x] Research: landscape, gaps, AI security, frontier-lab security, voice agents, frontend/3D
+- [x] Vision, scope, catalogue, domain designs, skill format, architecture, quality bar
+- [ ] ADRs, contribution guide, code of conduct, security policy, templates
+- [ ] Repo scaffolding: `skills/`, `tools/`, `fixtures/`, `arena/`, `registry/`
+
+## Phase 1 — Prove the pipeline end to end with a website (v0.1)
+**Goal:** install a skill, use it in an agent, build a simple website, and measure the result automatically.
+The website is the smoke test for the entire repo.
+
+- [ ] `tools/skillctl/lint.py` + `scan.py` (stdlib Python) + CI workflow
+- [ ] `tools/skillctl/install.py`: Windows/macOS/Linux, Claude Code + Codex + Gemini CLI + `.agents/skills`
+- [ ] Verify `npx skills add kumardhruv88/skills` works
+- [ ] First 3 frontend skills: `design-direction`, `accessibility-audit`, `design-qa-in-browser`
+- [ ] `arena/`: brief #1 (landing page) + Playwright/axe/Lighthouse scoring script
+- [ ] First arena run: **no-skill vs our skills** → `reports/arena/v0.1/`
+- [ ] Meta skills: `skill-authoring`, `skill-security-review`
+
+## Phase 2 — Flagship AI security + evals (v0.2)
+- [ ] Security P0 batch 1 (8 skills): `ai-threat-modeling`, `agent-threat-model`, `prompt-injection-defense`,
+      `output-handling-hardening`, `llm-security-gateway`, `rag-access-control`, `mcp-server-security-audit`,
+      `model-file-scanning`
+- [ ] Vulnerable fixtures: `vuln-rag`, `vuln-agent`, `vuln-mcp`, `vuln-gateway`, `vuln-output`
+- [ ] Evals: `golden-dataset-curation`, `rag-golden-dataset`, `llm-as-judge-calibration`, `regression-evals-in-ci`
+- [ ] `skillctl eval` harness with an Ollama adapter + first uplift reports
+- [ ] OWASP coverage report generated in CI
+
+**v0.2 flagship set = 25 skills** (Phase 1 + Phase 2), all Bronze, at least 5 Silver.
+
+## Phase 3 — Voice agents + LLMOps (v0.3)
+- [ ] Voice P0: architecture, latency budget, Pipecat build, STT/TTS selection, turn detection, threat model,
+      audio injection, spoofing defence, multilingual voice, evaluation
+- [ ] `vuln-voice` fixture + simulated-caller harness
+- [ ] LLMOps P0: gateway setup, observability, cost budgeting
+- [ ] Remaining security P0 batch 2
+
+## Phase 4 — Training, GPU, serving, build-your-own-LLM (v0.4)
+- [ ] Diagnostics: loss divergence, GPU OOM, training sanity checks
+- [ ] Decisions: VRAM estimation, finetune-or-not, quantisation, serving stack
+- [ ] Build-your-own-LLM path (tokenizer → transformer → pretraining → evaluation) with checkpoint tests
+- [ ] Free-GPU recipes (Colab/Kaggle) for LoRA/QLoRA
+
+## Phase 5 — Breadth and polish (v0.5)
+- [ ] Data analytics P0, ML engineering P0, agents & MCP P0, remaining frontend/3D P0
+- [ ] Design Arena: all 4 briefs; upstream-skill contestants; public leaderboard
+- [ ] MCP discovery server (`search_skills`, `get_skill`)
+- [ ] Docs site on GitHub Pages
+- [ ] Claude Code plugin marketplace manifest
+
+## v1.0 — Production-grade library
+- [ ] All P0 skills (~84) at Bronze or better; ≥ 40 at Gold
+- [ ] OWASP LLM Top 10 + Agentic Top 10 fully covered
+- [ ] Domain maintainers for ≥ 6 domains
+- [ ] Release process: semantic versions, changelog, signed release artefacts
+
+## After v1.0
+P1/P2 skills, community packs, translations of skill descriptions 🌐, more arena briefs, AI platform
+infrastructure on local Kubernetes.
+
+## How to help right now
+Pick an unchecked item or a catalogue entry marked P0, open a **Skill proposal** issue, and follow
+[CONTRIBUTING.md](../CONTRIBUTING.md).
