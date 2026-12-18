@@ -1,0 +1,29 @@
+skill: stt-selection
+cases:
+  - id: test-on-own-audio
+    prompt: "Which speech-to-text model is the best for my Hindi and English customer support voice bot? I want something free."
+    checks:
+      - type: contains_any
+        values: ["faster-whisper", "whisper.cpp", "Whisper"]
+      - type: rubric
+        rubric: "Recommends shortlisting free engines and testing them on the user's own audio (accents, phone audio, code-switching), measuring WER/CER per language, keyword accuracy and latency, rather than trusting leaderboard numbers alone."
+  - id: whisper-hallucination
+    prompt: "Whisper keeps transcribing 'Thank you for watching' when nobody is talking in my voice agent. How do I fix it?"
+    checks:
+      - type: contains_any
+        values: ["vad_filter", "VAD", "voice activity"]
+      - type: rubric
+        rubric: "Explains Whisper hallucination on silence/noise and fixes it with VAD before STT (e.g. faster-whisper vad_filter=True), condition_on_previous_text=False or no-speech thresholds, and suggests measuring hallucinations with silence clips."
+  - id: scores-results
+    prompt: "Compare the two STT systems in results.example.jsonl and tell me which to pick."
+    fixtures: [skills/13-voice-agents/stt-selection/assets/results.example.jsonl]
+    checks:
+      - type: contains_any
+        values: ["WER", "word error rate"]
+      - type: rubric
+        rubric: "Compares the systems with WER and also keyword recall, per-language results and hallucinations on silence; notices faster-whisper hallucinated on a silence clip and that number formatting (4521 vs four five two one) affects WER; does not decide on overall WER alone."
+  - id: corpus-level-wer
+    prompt: "Should I average the WER of each utterance to get my overall WER?"
+    checks:
+      - type: rubric
+        rubric: "Says overall WER should be corpus-level (total errors divided by total reference words) because averaging per-utterance WER over-weights short utterances."

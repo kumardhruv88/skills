@@ -1,0 +1,6 @@
+{"id": "u01", "lang": "en", "ref": "I'd like to book a table for four at seven pm", "hyps": {"faster-whisper-small-int8": "I'd like to book a table for four at seven p.m.", "vosk-small-en": "i like to book a table for for at seven p m"}, "keywords": ["four", "seven"]}
+{"id": "u02", "lang": "en", "ref": "my order number is four five two one", "hyps": {"faster-whisper-small-int8": "My order number is 4521.", "vosk-small-en": "my order number is four five two one"}, "keywords": ["four five two one"]}
+{"id": "u03", "lang": "en", "ref": "can you cancel my appointment with doctor Priya Sharma", "hyps": {"faster-whisper-small-int8": "Can you cancel my appointment with Dr. Priya Sharma?", "vosk-small-en": "can you cancel my appointment with doctor pre a sharma"}, "keywords": ["priya sharma"]}
+{"id": "u04", "lang": "hi", "ref": "मुझे कल सुबह की अपॉइंटमेंट चाहिए", "hyps": {"faster-whisper-small-int8": "मुझे कल सुबह की अपॉइंटमेंट चाहिए।", "vosk-small-en": "mujhe kal subah ki appointment chahiye"}}
+{"id": "u05", "lang": "en", "ref": "", "hyps": {"faster-whisper-small-int8": "Thank you for watching.", "vosk-small-en": ""}}
+{"id": "u06", "lang": "en", "ref": "", "hyps": {"faster-whisper-small-int8": "", "vosk-small-en": ""}}
