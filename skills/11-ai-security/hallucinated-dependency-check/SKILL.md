@@ -12,7 +12,7 @@ metadata:
   tags: security,supply-chain,dependencies,slopsquatting,pypi,npm,code-review
   owasp-llm: LLM09,LLM03
   owasp-agentic: ASI04
-  atlas: AML.T0010
+  atlas: AML.T0010,AML.T0060
   verified: "2026-12-18"
   version: "0.1.0"
 ---
