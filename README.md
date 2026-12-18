@@ -154,7 +154,10 @@ python tools/skillctl/eval.py --skill prompt-injection-defense --adapter ollama 
 python tools/skillctl/eval.py --skill rag-access-control --adapter command --command "claude -p {prompt}"
 ```
 
-Reports are written to `reports/evals/`.
+Reports are written to `reports/evals/`. Besides `{prompt}`, the command template accepts `{prompt_file}` (a temp
+file holding the prompt) and `--stdin`; on Windows use one of those for npm-installed `.cmd` CLIs, which cut a
+`{prompt}` argument at the first newline. Trials where the agent itself fails are reported as errors, separately
+from pass/fail, and are left out of pass rates.
 
 ## Try the Design Arena
 

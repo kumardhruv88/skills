@@ -54,6 +54,12 @@ skills/                                  ← this repo
   needed privileges).
 - Never executes skill scripts during install. Prints a summary of what each installed skill can run.
 - Verifies a checksum manifest (`registry/index.json`) to detect tampering.
+- Verifies every requested skill before copying any, stages each copy in a hidden sibling folder and swaps it
+  in, and records each skill in `.ai-eng-skills.json` as soon as it lands, so a failure never leaves unrecorded files.
+- `--uninstall` works from that manifest (skills that left the index can still be removed), never expands
+  `requires`, and removes `--link` installs by unlinking: the source checkout is never touched.
+- OS junk (`.DS_Store`, `Thumbs.db`, `desktop.ini`, `__pycache__`, `*.pyc`, `node_modules`, `.git`) is skipped by
+  both the checksum and the copy (`IGNORE` in `common.py`).
 
 ## 3. Tooling (all free)
 
