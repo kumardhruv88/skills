@@ -71,6 +71,10 @@ def build_index() -> Dict[str, object]:
             "tier": meta.get("tier", ""),
             "hardware": meta.get("hardware", ""),
             "tags": sorted(t.strip() for t in meta.get("tags", "").split(",") if t.strip()),
+            "requires": sorted(t.strip() for t in meta.get("requires", "").split(",") if t.strip()),
+            "owasp_llm": sorted(t.strip() for t in meta.get("owasp-llm", "").split(",") if t.strip()),
+            "owasp_agentic": sorted(t.strip() for t in meta.get("owasp-agentic", "").split(",") if t.strip()),
+            "atlas": sorted(t.strip() for t in meta.get("atlas", "").split(",") if t.strip()),
             "version": meta.get("version", ""),
             "verified": meta.get("verified", ""),
             "description": s.frontmatter.get("description", ""),
@@ -81,6 +85,9 @@ def build_index() -> Dict[str, object]:
     dupes = sorted({n for n in names if names.count(n) > 1})
     if dupes:
         raise SystemExit(f"duplicate skill names: {', '.join(dupes)}")
+    missing = sorted({f"{s['name']} -> {r}" for s in skills for r in s["requires"] if r not in names})
+    if missing:
+        raise SystemExit(f"unknown required skills: {', '.join(missing)}")
     return {"schema": SCHEMA_VERSION, "repo": "kumardhruv88/skills", "count": len(skills),
             "skills": sorted(skills, key=lambda s: (s["domain"], s["name"]))}
 

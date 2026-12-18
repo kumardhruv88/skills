@@ -16,6 +16,10 @@
         "meta",
         "skills"
       ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
       "version": "0.1.0",
       "verified": "2026-12-18",
       "description": "Write a new agent skill (SKILL.md folder) that triggers reliably, encodes real judgment and ships with eval cases, following the open Agent Skills spec. Use when the user wants to create, improve or review a skill, turn a workflow or runbook into a skill, fix a skill that never triggers or triggers too often, or contribute a skill to this repo.",
@@ -36,6 +40,16 @@
         "skills",
         "supply-chain"
       ],
+      "requires": [],
+      "owasp_llm": [
+        "LLM01",
+        "LLM03"
+      ],
+      "owasp_agentic": [
+        "ASI01",
+        "ASI04"
+      ],
+      "atlas": [],
       "version": "0.1.0",
       "verified": "2026-12-18",
       "description": "Security-review an agent skill, plugin, MCP server config or instruction bundle BEFORE installing or merging it. Detects hidden Unicode instructions, prompt-injection phrases, remote-code execution, secret access, undeclared network use and over-broad tool permissions, then gives an install/reject verdict. Use when the user wants to install a third-party skill, review a skill pull request, vet a SKILL.md, CLAUDE.md/AGENTS.md or plugin, or asks \"is this skill safe?\".",
@@ -56,6 +70,10 @@
         "qa",
         "wcag"
       ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
       "version": "0.1.0",
       "verified": "2026-12-18",
       "description": "Audit and fix a web page or component for WCAG 2.2 AA accessibility, combining automated axe-core checks with the manual checks automation misses (keyboard, focus, headings, labels, contrast, zoom/reflow, motion, target size). Use when the user asks about accessibility, a11y, WCAG, screen readers, keyboard navigation, colour contrast, an accessibility audit, or before shipping any UI.",
@@ -78,6 +96,10 @@
         "typography",
         "ui"
       ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
       "version": "0.1.0",
       "verified": "2026-12-18",
       "description": "Choose and commit to a deliberate visual direction (purpose, tone, type, colour, layout, motion) BEFORE writing UI code, then turn it into design tokens, so websites and apps don't look generic or \"AI-generated\". Use when the user asks to build or redesign a landing page, website, portfolio, dashboard or app UI, says it \"looks generic/boring/AI-made\", or wants it to look professional, premium or distinctive.",
@@ -99,6 +121,10 @@
         "responsive",
         "testing"
       ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
       "version": "0.1.0",
       "verified": "2026-12-18",
       "description": "Verify a web page in a real headless browser before calling UI work done. Checks console and page errors, failed requests, broken images, horizontal overflow and small tap targets at mobile, tablet and desktop widths, runs an axe-core accessibility scan and saves screenshots. Use when the user asks to test, check or QA a website or UI, after building or changing a page, when layout \"breaks on mobile\", or before a release or demo.",
