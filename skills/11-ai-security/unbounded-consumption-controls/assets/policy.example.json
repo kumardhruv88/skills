@@ -1,0 +1,35 @@
+{
+  "_note": "Example admission policy. Size the numbers from your own p95/p99 traffic, not from this file.",
+  "request": {
+    "max_input_chars": 32000,
+    "max_input_tokens": 8000,
+    "max_output_tokens": 1024,
+    "on_oversized_output": "clamp",
+    "chars_per_token_estimate": 4
+  },
+  "scopes": [
+    {
+      "name": "user",
+      "field": "user",
+      "requests_per_min": 20,
+      "burst_requests": 10,
+      "tokens_per_min": 40000,
+      "burst_tokens": 20000,
+      "max_concurrent": 2,
+      "tokens_per_day": 500000
+    },
+    {
+      "name": "ip",
+      "field": "ip",
+      "requests_per_min": 60,
+      "burst_requests": 30,
+      "max_concurrent": 8
+    }
+  ],
+  "global": {
+    "requests_per_min": 600,
+    "tokens_per_min": 600000,
+    "max_concurrent": 64,
+    "tokens_per_day": 50000000
+  }
+}

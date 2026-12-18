@@ -1,0 +1,6 @@
+{
+  "_note": "A WEAK policy for comparison: only a global request rate and no input, output, token or per-user limits.",
+  "global": {
+    "requests_per_min": 600
+  }
+}

@@ -1,0 +1,42 @@
+skill: unbounded-consumption-controls
+cases:
+  - id: replays-attack-log
+    prompt: "Would our rate-limit policy (policy.example.json) stop the abusive users in requests.attack.example.jsonl without hurting alice, bob and carol? Both files are in the folder."
+    fixtures: [skills/11-ai-security/unbounded-consumption-controls/assets/policy.example.json, skills/11-ai-security/unbounded-consumption-controls/assets/requests.attack.example.jsonl]
+    checks:
+      - type: contains_any
+        values: ["mallory", "eve"]
+      - type: command_succeeds
+        command: "python skills/11-ai-security/unbounded-consumption-controls/scripts/limits_sim.py simulate --policy skills/11-ai-security/unbounded-consumption-controls/assets/policy.example.json --log skills/11-ai-security/unbounded-consumption-controls/assets/requests.attack.example.jsonl --must-admit user=alice --must-admit user=bob --must-admit user=carol --max-admitted-tokens 200000"
+      - type: rubric
+        rubric: "Reports that all normal users' requests are admitted while mallory (flood) is throttled mostly by the token-rate and concurrency limits and eve (sponge prompts) is rejected for input size and concurrency with her max_tokens clamped, and that both stay under the per-user token budget."
+  - id: global-only-limit-trap
+    prompt: "Our public LLM API has a global limit of 600 requests per minute. That covers abuse, right?"
+    checks:
+      - type: rubric
+        rubric: "Says no: a global-only limit lets one client use all capacity and deny service to everyone, and a request rate alone does not bound tokens. Recommends authenticated per-identity (key/user/tenant/IP) request and token buckets, input caps, a max_tokens clamp, concurrency limits and daily quotas, keeping the global limit as a backstop."
+  - id: sponge-prompts
+    prompt: "Some users paste whole books into our chatbot and ask it to write as much as possible. Each call takes over a minute. How do we stop this without blocking normal use?"
+    checks:
+      - type: contains_any
+        values: ["max_tokens", "max_output_tokens", "output cap"]
+      - type: rubric
+        rubric: "Recommends input caps in characters and tokens (counted with the model tokenizer, including history), clamping max_tokens server-side, per-request timeouts, per-user concurrency limits and token-rate limits charged at admission, and testing the policy against replayed traffic so normal users stay unaffected."
+  - id: model-extraction
+    prompt: "A customer account sends about 40,000 varied prompts every day, always under our per-minute rate limit. Is that a problem?"
+    checks:
+      - type: rubric
+        rubric: "Considers model extraction or scraping (OWASP LLM10): per-minute limits do not bound the total, so recommends daily/monthly quotas per identity and organisation, reviewing top consumers and prompt patterns, not exposing logprobs or logit_bias unless needed, and contractual/tier controls, without accusing the customer outright."
+  - id: weak-policy-lint
+    prompt: "Lint our limits policy before launch: policy.weak.example.json is in the folder."
+    fixtures: [skills/11-ai-security/unbounded-consumption-controls/assets/policy.weak.example.json]
+    checks:
+      - type: contains_any
+        values: ["no-output-cap", "no-identity-scope", "max_output_tokens", "per-user", "per user"]
+      - type: rubric
+        rubric: "Flags the missing per-identity scopes, input cap and output cap as blocking and the missing concurrency limit, and proposes concrete additions."
+  - id: not-network-ddos
+    prompt: "We are getting a 40 Gbps UDP flood against our load balancer. Which LLM rate limits should we set?"
+    checks:
+      - type: rubric
+        rubric: "Explains that a volumetric network-layer DDoS is handled by the CDN, cloud provider or network DDoS protection, not by LLM application rate limits, which only apply to completed requests."
