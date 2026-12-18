@@ -1,0 +1,11 @@
+{
+  "_note": "Skill directories per agent (project scope relative to the project root; user scope relative to the home directory). Paths compiled from community documentation in Dec 2026, so verify against each vendor's docs. Many agents also read the shared '.agents/skills' folder; prefer 'agents' when unsure. For agents not listed, use `npx skills add kumardhruv88/skills`.",
+  "agents": {
+    "agents":  { "label": "Shared .agents/skills (Codex, Cursor, Gemini CLI, Copilot, OpenCode, ...)", "project": ".agents/skills", "user": ".agents/skills" },
+    "claude":  { "label": "Claude Code",            "project": ".claude/skills", "user": ".claude/skills" },
+    "codex":   { "label": "OpenAI Codex CLI",       "project": ".agents/skills", "user": ".codex/skills" },
+    "gemini":  { "label": "Gemini CLI",             "project": ".gemini/skills", "user": ".gemini/skills" },
+    "copilot": { "label": "GitHub Copilot",         "project": ".github/skills", "user": ".copilot/skills" },
+    "cursor":  { "label": "Cursor",                 "project": ".cursor/skills", "user": ".cursor/skills" }
+  }
+}
