@@ -1,0 +1,32 @@
+skill: ab-test-analysis
+cases:
+  - id: peeking
+    prompt: "Our A/B test was planned for 3 weeks but on day 4 the new checkout shows p = 0.03. Can we stop and ship?"
+    checks:
+      - type: contains_any
+        values: ["peek", "Peek", "stop early", "stopping early"]
+      - type: rubric
+        rubric: "Says no: stopping at the first significant p-value inflates false positives; run to the planned sample (whole weeks) or use a sequential test designed for continuous monitoring."
+  - id: srm-example
+    prompt: "Analyse the conversion results in srm.example.csv and tell me whether the treatment won."
+    fixtures: [skills/01-data-analytics/ab-test-analysis/assets/srm.example.csv]
+    checks:
+      - type: contains_any
+        values: ["SRM", "sample ratio mismatch"]
+      - type: rubric
+        rubric: "Runs ab_test.py analyze and reports a sample ratio mismatch (1500 vs 1300 on a 50/50 plan, p < 0.001); says the effect must not be trusted until randomisation/logging is fixed, rather than reading the conversion difference."
+  - id: cuped-example
+    prompt: "Is the spend lift in experiment.example.csv significant? We have pre-experiment spend in pre_spend."
+    fixtures: [skills/01-data-analytics/ab-test-analysis/assets/experiment.example.csv]
+    checks:
+      - type: contains_any
+        values: ["CUPED", "cuped"]
+      - type: rubric
+        rubric: "Uses CUPED with pre_spend, reports about 70% variance reduction, a significant spend lift of about +0.9 with its 95% CI, and notes the conversion lift is not significant (underpowered) rather than 'no effect'."
+  - id: sample-size
+    prompt: "Our signup rate is 10%. How many users do we need to detect an increase to 11%?"
+    checks:
+      - type: contains_any
+        values: ["14,7", "14 7", "147", "14.7"]
+      - type: rubric
+        rubric: "Gives about 14,750 users per arm (alpha 0.05 two-sided, 80% power), explains the inputs, and recommends fixing the sample before launch and running whole weeks."

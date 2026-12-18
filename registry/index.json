@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "kumardhruv88/skills",
-  "count": 53,
+  "count": 54,
   "skills": [
     {
       "name": "skill-authoring",
@@ -55,6 +55,32 @@
       "description": "Security-review an agent skill, plugin, MCP server config or instruction bundle BEFORE installing or merging it. Detects hidden Unicode instructions, prompt-injection phrases, remote-code execution, secret access, undeclared network use and over-broad tool permissions, then gives an install/reject verdict. Use when the user wants to install a third-party skill, review a skill pull request, vet a SKILL.md, CLAUDE.md/AGENTS.md or plugin, or asks \"is this skill safe?\".",
       "files": 3,
       "sha256": "5802d91a5ffb11d8ec6d9561896f5fef1f905f466556b837444d1558da92edf4"
+    },
+    {
+      "name": "ab-test-analysis",
+      "path": "skills/01-data-analytics/ab-test-analysis",
+      "domain": "01-data-analytics",
+      "type": "playbook",
+      "tier": "bronze",
+      "hardware": "cpu",
+      "tags": [
+        "ab-testing",
+        "analytics",
+        "cuped",
+        "experimentation",
+        "power-analysis",
+        "srm",
+        "statistics"
+      ],
+      "requires": [],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "version": "0.1.0",
+      "verified": "2026-12-19",
+      "description": "Plan and analyse A/B tests correctly - sample size and power before launch, a sample ratio mismatch (SRM) check before reading results, Welch tests with confidence intervals, Holm correction for several variants, CUPED variance reduction with a pre-experiment metric, and no stopping early on a lucky p-value. Includes a standard-library script with power and analyze subcommands that works on a per-user CSV. Use when designing an experiment, asked \"is this A/B result significant\", when arm sizes look uneven, when a test is underpowered or was stopped early, or when results must be reported with intervals instead of a bare p-value.",
+      "files": 4,
+      "sha256": "7b1c17433eb8d1da348bc40d40303129b033c586c162b83b2669297a328dbcc6"
     },
     {
       "name": "gpu-oom-triage",
