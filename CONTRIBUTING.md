@@ -28,12 +28,15 @@ to merged skill.
 3. Write the body using the house structure (When to use → Inputs → Procedure → Verification → Security notes
    → Common mistakes → References).
 4. Add ≥ 3 eval cases in `evals/cases.yaml`: a happy path, a trap, and a should-not-trigger case.
-5. Run locally (once tooling lands in v0.1):
+5. Run locally (Python 3.10+, no installs):
    ```bash
    python tools/skillctl/lint.py skills/<domain>/<skill>
    python tools/skillctl/scan.py skills/<domain>/<skill>
-   python tools/skillctl/eval.py skills/<domain>/<skill> --agent ollama --model qwen2.5:7b --runs 5
+   python tools/skillctl/index.py                      # refresh registry/index.json and commit it
+   python -m unittest discover -s tools/skillctl/tests # if you changed tools or skill scripts
    ```
+   The eval harness (`tools/skillctl/eval.py`, with/without-skill comparison on Ollama) lands in v0.2.
+   Frontend skills can be exercised now with the Design Arena (`arena/README.md`).
 6. Open a PR using the template. Fill in the provenance section if you adapted external content.
 
 ## 4. Rules that are never waived
