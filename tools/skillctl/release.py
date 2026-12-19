@@ -124,6 +124,24 @@ def bundle_files(root: Path = REPO_ROOT) -> List[str]:
     return sorted(set(keep))
 
 
+def lf_paths(root: Path, paths: List[str]) -> set:
+    """Paths whose .gitattributes say `eol=lf`. Their CRLFs are normalised in the bundle, so a Windows
+    working copy with stray CRLF line endings builds the same bytes as a Linux CI checkout."""
+    if not paths:
+        return set()
+    try:
+        res = subprocess.run(["git", "check-attr", "-z", "--stdin", "text", "eol"], cwd=root, check=True,
+                             input="\0".join(paths).encode("utf-8") + b"\0", capture_output=True)
+    except (OSError, subprocess.CalledProcessError):
+        return set()
+    f = res.stdout.decode("utf-8").split("\0")
+    attrs: dict = {}
+    for k in range(0, len(f) - 2, 3):
+        attrs.setdefault(f[k], {})[f[k + 1]] = f[k + 2]
+    # `-text` files (e.g. CRLF test fixtures) keep their bytes even though they inherit eol=lf
+    return {p for p, a in attrs.items() if a.get("eol") == "lf" and a.get("text") != "unset"}
+
+
 def build(root: Path = REPO_ROOT, out: Optional[Path] = None) -> List[Path]:
     """Write <out>/aiforge-skills-<version>.zip and <out>/SHA256SUMS; return their paths."""
     version = read_version(root)
@@ -134,13 +152,17 @@ def build(root: Path = REPO_ROOT, out: Optional[Path] = None) -> List[Path]:
     files = bundle_files(root)
     if not any(f.startswith("skills/") for f in files):
         raise SystemExit("release: no skills found to bundle")
+    to_lf = lf_paths(root, files)
     with zipfile.ZipFile(zpath, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for rel in files:
             info = zipfile.ZipInfo(f"{prefix}/{rel}", date_time=ZIP_DATE)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             info.create_system = 3  # unix, so the mode bits are honoured on extraction
-            z.writestr(info, (root / rel).read_bytes())
+            data = (root / rel).read_bytes()
+            if rel in to_lf and b"\0" not in data[:8192]:
+                data = data.replace(b"\r\n", b"\n")
+            z.writestr(info, data)
     digest = hashlib.sha256(zpath.read_bytes()).hexdigest()
     sums = out / "SHA256SUMS"
     sums.write_text(f"{digest}  {zpath.name}\n", encoding="utf-8", newline="\n")

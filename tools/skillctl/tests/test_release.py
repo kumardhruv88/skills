@@ -107,6 +107,19 @@ class NotesTests(unittest.TestCase):
         self.assertIn("gh attestation verify aiforge-skills-1.2.3.zip", text)
 
 
+@unittest.skipIf(shutil.which("git") is None, "git not installed")
+class LineEndingTests(unittest.TestCase):
+    def test_lf_paths_respects_eol_and_minus_text(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            (root / ".gitattributes").write_text("* text=auto eol=lf\n*.sse -text\n*.ps1 text eol=crlf\n",
+                                                 encoding="utf-8")
+            paths = ["a.txt", "b.sse", "c.ps1"]
+            self.assertEqual(rel.lf_paths(root, paths), {"a.txt"})
+            self.assertEqual(rel.lf_paths(root, []), set())
+
+
 class BuildTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
