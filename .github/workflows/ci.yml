@@ -67,6 +67,8 @@ jobs:
         run: |
           python tools/skillctl/release.py check
           python tools/skillctl/release.py build --out "$RUNNER_TEMP/dist"
+      - name: Docs site builds
+        run: python tools/skillctl/site.py --out "$RUNNER_TEMP/site"
       - name: OWASP coverage report is up to date (and IDs are valid)
         run: python tools/skillctl/coverage.py --check
       - name: Eval cases are valid (types, fixtures, ids)

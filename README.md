@@ -27,7 +27,7 @@ RAG · evals · fine-tuning · serving · GPUs · AI security · agents & MCP ·
 **Works with** Claude Code · OpenAI Codex CLI · Gemini CLI · Cursor · GitHub Copilot · OpenCode · any
 [Agent Skills](https://agentskills.io)-compatible agent
 
-[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Install](#-installation) · [Catalogue](#-skill-catalogue) · [How it's tested](#-how-every-skill-is-tested) · [Contributing](#-contributing)
+[Docs site](https://kumardhruv88.github.io/skills/) · [Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Install](#-installation) · [Catalogue](#-skill-catalogue) · [How it's tested](#-how-every-skill-is-tested) · [Contributing](#-contributing)
 
 </div>
 
@@ -471,7 +471,9 @@ python skills/00-meta/skill-security-review/scripts/scan_skill.py path/to/third-
 </details>
 
 
-Machine-readable catalogue with checksums: [registry/index.json](registry/index.json).
+Browse and search every skill on the **[docs site](https://kumardhruv88.github.io/skills/)**, or build it
+locally with `python tools/skillctl/site.py` (opens from `_site/index.html`). Machine-readable catalogue with
+checksums: [registry/index.json](registry/index.json).
 
 ---
 
@@ -523,7 +525,7 @@ See [arena/README.md](arena/README.md) to benchmark your own agent.
 
 ```text
 skills/            86 skills in 16 domains (the product)
-tools/skillctl/    installer, linter, scanner, eval harness, index/coverage/marketplace generators, tests
+tools/skillctl/    installer, linter, scanner, eval harness, release + docs-site builders, generators, tests
 tools/mcp/         MCP discovery server
 fixtures/          deliberately vulnerable apps and test data used by security skills
 arena/             Design Arena briefs, scorer and leaderboard
@@ -544,8 +546,8 @@ bin/aiforge.mjs    the npx entry point
 | v0.1 – v0.3 | ✅ Tooling and CI on 3 OSes · security, evals and voice-agent skills · vulnerable fixtures · eval harness |
 | v0.4 | ✅ Training diagnostics, fine-tuning, quantisation, serving, free GPUs, build-your-own-LLM path |
 | v0.5 | ✅ Data analytics, ML leakage, MCP + tool design, frontend/3D/AI-UI · MCP discovery server · plugin marketplace |
-| v1.0 | ✅ All 86 priority skills at Bronze · ✅ full OWASP LLM + Agentic coverage · ✅ signed, reproducible releases · ⏳ ≥ 40 Gold skills |
-| Next | Public Design Arena leaderboard · docs site · AI-platform skills (local Kubernetes serving, registries, ML CI/CD) |
+| v1.0 | ✅ All 86 priority skills at Bronze · ✅ full OWASP LLM + Agentic coverage · ✅ signed, reproducible releases · ✅ docs site · ⏳ ≥ 40 Gold skills |
+| Next | Public Design Arena leaderboard · AI-platform skills (local Kubernetes serving, registries, ML CI/CD) |
 
 ---
 

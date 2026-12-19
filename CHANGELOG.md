@@ -58,6 +58,8 @@ scripts and eval cases), with full OWASP LLM Top 10 and OWASP Agentic Top 10 cov
 - **Design Arena**: briefs, Playwright + axe-core scorer, leaderboard aggregation and a self-test.
 - **Release process**: `VERSION`, this changelog, `tools/skillctl/release.py` (version checks, reproducible
   zip, SHA256SUMS) and a tag-triggered workflow that publishes signed build-provenance attestations.
+- **Docs site** (`tools/skillctl/site.py`): searchable catalogue and one page per skill, static HTML with
+  a strict Content-Security-Policy, deployed to GitHub Pages by `.github/workflows/pages.yml`.
 - CI on Ubuntu, macOS and Windows with 800+ unit tests.
 
 [Unreleased]: https://github.com/kumardhruv88/skills/compare/v1.0.0...HEAD

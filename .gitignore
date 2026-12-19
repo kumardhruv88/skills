@@ -42,6 +42,9 @@ Thumbs.db
 qa-report/
 reports/arena/*/screenshots/
 
+# Generated docs site (tools/skillctl/site.py)
+_site/
+
 # Internal planning notes: kept locally, not published
 /docs/
 /GOVERNANCE.md
