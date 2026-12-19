@@ -122,7 +122,7 @@ skills/08-rag/hybrid-retrieval/
 
 ## 🔧 Installation
 
-All methods work on **Windows, macOS and Linux**. The installers verify checksums from
+All methods work on **Windows, macOS and Linux**. Release history: [CHANGELOG.md](CHANGELOG.md). The installers verify checksums from
 [registry/index.json](registry/index.json), never run skill scripts, and never overwrite folders they didn't
 create.
 
@@ -195,7 +195,22 @@ Tools: `search_skills`, `get_skill` (SKILL.md or any text file in a skill), `lis
 </details>
 
 <details>
-<summary><b>6. Copy a folder</b></summary>
+<summary><b>6. Download a signed release</b> (offline, pinned)</summary>
+
+Each [GitHub release](https://github.com/kumardhruv88/skills/releases) ships a reproducible
+`aiforge-skills-X.Y.Z.zip` (skills, installer, MCP server, catalogue) with `SHA256SUMS` and a Sigstore-signed
+build-provenance attestation:
+
+```bash
+sha256sum -c SHA256SUMS
+gh attestation verify aiforge-skills-1.0.0.zip --repo kumardhruv88/skills
+unzip aiforge-skills-1.0.0.zip
+python aiforge-skills-1.0.0/tools/skillctl/install.py --agent claude --all --project-dir ./my-app
+```
+</details>
+
+<details>
+<summary><b>7. Copy a folder</b></summary>
 
 Copy any folder from `skills/<domain>/` into your agent's skills directory.
 </details>
@@ -513,6 +528,7 @@ tools/mcp/         MCP discovery server
 fixtures/          deliberately vulnerable apps and test data used by security skills
 arena/             Design Arena briefs, scorer and leaderboard
 registry/          index.json (catalogue + checksums), external.yaml (curated external skills)
+VERSION            library version (semver); CHANGELOG.md has the release notes
 reports/coverage/  generated OWASP coverage report
 templates/skill/   starting point for a new skill
 .claude-plugin/    Claude Code plugin marketplace (generated)
@@ -528,7 +544,7 @@ bin/aiforge.mjs    the npx entry point
 | v0.1 – v0.3 | ✅ Tooling and CI on 3 OSes · security, evals and voice-agent skills · vulnerable fixtures · eval harness |
 | v0.4 | ✅ Training diagnostics, fine-tuning, quantisation, serving, free GPUs, build-your-own-LLM path |
 | v0.5 | ✅ Data analytics, ML leakage, MCP + tool design, frontend/3D/AI-UI · MCP discovery server · plugin marketplace |
-| v1.0 | ✅ All 86 priority skills at Bronze · ✅ full OWASP LLM + Agentic coverage · ⏳ ≥ 40 Gold skills · ⏳ release process |
+| v1.0 | ✅ All 86 priority skills at Bronze · ✅ full OWASP LLM + Agentic coverage · ✅ signed, reproducible releases · ⏳ ≥ 40 Gold skills |
 | Next | Public Design Arena leaderboard · docs site · AI-platform skills (local Kubernetes serving, registries, ML CI/CD) |
 
 ---

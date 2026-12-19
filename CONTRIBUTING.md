@@ -140,5 +140,15 @@ authorisation gate · completes with free tools.
 - One skill per PR where possible. Skills that link to each other ship in the same PR.
 - CI runs every gate above on Linux, macOS and Windows.
 
+## 8. Releasing (maintainers)
+1. Move the `## [Unreleased]` entries in [CHANGELOG.md](CHANGELOG.md) under a new `## [X.Y.Z] - YYYY-MM-DD`
+   heading. MAJOR: a skill removed or renamed, or a breaking tooling change; MINOR: new skills or features;
+   PATCH: fixes only.
+2. Set the same version in `VERSION`, `package.json`, `package-lock.json` and `SERVER_INFO` in
+   `tools/mcp/aiforge_mcp.py`, then run `python tools/skillctl/release.py check`.
+3. Commit, then tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`. The Release workflow reruns every
+   gate, builds a reproducible zip with `SHA256SUMS`, attests its provenance with Sigstore and publishes the
+   GitHub release.
+
 By contributing you agree that your contributions are licensed under the MIT License and that you will follow
 the [Code of Conduct](CODE_OF_CONDUCT.md).

@@ -1,5 +1,6 @@
 {
   "name": "ai-engineering-skills",
+  "version": "1.0.0",
   "private": true,
   "description": "AIFORGE: AI engineering skills for coding agents, plus the installer, browser QA and Design Arena tooling.",
   "bin": {

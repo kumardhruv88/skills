@@ -1,0 +1,72 @@
+name: Release
+
+# Push a tag `vX.Y.Z` (matching VERSION and a dated CHANGELOG section) to publish a GitHub release with a
+# reproducible zip, SHA256SUMS and a Sigstore-signed build-provenance attestation. Run it by hand
+# (workflow_dispatch) to build and upload the artefacts without publishing anything.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write      # create the GitHub release
+      id-token: write      # Sigstore signing for the attestation
+      attestations: write  # store the attestation
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Release gates (same as CI)
+        run: |
+          python -m pip install --quiet pyyaml
+          python tools/skillctl/lint.py
+          python tools/skillctl/scan.py --fail-on high
+          python tools/skillctl/index.py --check
+          python tools/skillctl/coverage.py --check
+          python tools/skillctl/marketplace.py --check
+          python tools/skillctl/eval.py --validate
+          python -m unittest discover -s tools/skillctl/tests
+
+      - name: Version, package.json, MCP server and changelog agree
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            python tools/skillctl/release.py check --tag "${GITHUB_REF_NAME}"
+          else
+            python tools/skillctl/release.py check
+          fi
+
+      - name: Build artefacts and release notes
+        run: |
+          python tools/skillctl/release.py build --out dist
+          python tools/skillctl/release.py notes > dist/RELEASE_NOTES.md
+          cat dist/SHA256SUMS
+
+      - name: Attest build provenance
+        if: github.ref_type == 'tag'
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: dist/aiforge-skills-*.zip
+
+      - name: Upload artefacts (manual runs)
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v6
+        with:
+          name: aiforge-release-preview
+          path: dist/
+
+      - name: Publish GitHub release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/aiforge-skills-*.zip dist/SHA256SUMS \
+            --title "AIFORGE ${GITHUB_REF_NAME}" --notes-file dist/RELEASE_NOTES.md --verify-tag

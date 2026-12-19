@@ -28,7 +28,7 @@ import re
 import sys
 from pathlib import Path
 
-SERVER_INFO = {"name": "aiforge-skills", "title": "AIFORGE skills catalogue", "version": "0.5.0"}
+SERVER_INFO = {"name": "aiforge-skills", "title": "AIFORGE skills catalogue", "version": "1.0.0"}
 MODERN_VERSIONS = ["2026-07-28"]
 LEGACY_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
 META_VERSION = "io.modelcontextprotocol/protocolVersion"
