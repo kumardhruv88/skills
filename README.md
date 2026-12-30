@@ -581,4 +581,6 @@ Built on the open Agent Skills ecosystem. Upstream authors of adapted work are c
 
 If AIFORGE saves your agent from a silent mistake, a ⭐ helps others find it.
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/kumardhruv88-skills-jdayfk?v=58611f8f3849e8c79565ec3460b35610)](https://m8ven.ai/mcp/kumardhruv88-skills-jdayfk?s=readme)
+
 </div>
